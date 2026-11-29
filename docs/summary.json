@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T11:53:08.087Z",
+  "generatedAt": "2026-11-29T18:28:00.278Z",
   "rail": {
     "servicesTracked": 37134,
     "modelled": 13664,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-11-29T11:52:05.065Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 396
     },
     "tfl": {
       "tz": "UTC",
@@ -956,25 +956,25 @@
             0,
             0,
             0,
-            0,
-            0,
-            0,
+            54,
+            216,
+            90,
             0,
             0,
             0,
             0,
             0
           ],
-          "covered": 2
+          "covered": 5
         }
       ],
-      "lastRecord": "2026-11-29T07:47:34.448Z",
-      "minutesSinceLast": 246
+      "lastRecord": "2026-11-29T18:23:06.541Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 42774,
-    "usable": 12660,
+    "cells": 43066,
+    "usable": 12754,
     "ready": true,
     "examples": [
       {
@@ -1030,40 +1030,40 @@
   "coverage": {
     "days": 141,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-11-29T07:32:20.218Z",
-    "events": 19275,
-    "incidents": 2064,
-    "unplanned": 1993,
+    "lastEvent": "2026-11-29T18:25:54.245Z",
+    "events": 19295,
+    "incidents": 2066,
+    "unplanned": 1995,
     "planned": 71,
-    "runObservations": 1234824,
-    "modelCells": 204075
+    "runObservations": 1245494,
+    "modelCells": 207757
   },
   "storage": {
-    "eventsBytes": 7599732,
+    "eventsBytes": 7610087,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 40446224,
-    "perDayBytes": 361741
+    "crowdingBytes": 40516763,
+    "perDayBytes": 362314
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
-      "have": 900,
+      "have": 901,
       "need": 20,
-      "perDay": 6.38,
+      "perDay": 6.39,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
       "medianMin": 225,
-      "p90Min": 711
+      "p90Min": 695
     },
     {
       "cause": "signal-failure",
       "feature": "Signal failure — “how long will this last?”",
-      "have": 393,
+      "have": 394,
       "need": 20,
       "perDay": 2.79,
       "ready": true,
@@ -1071,8 +1071,8 @@
         0,
         0
       ],
-      "medianMin": 180,
-      "p90Min": 677
+      "medianMin": 183,
+      "p90Min": 700
     },
     {
       "cause": "other",
@@ -1232,67 +1232,67 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 181808,
+      "n": 183718,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 125064,
+      "n": 126489,
       "ready": true
     },
     {
       "line": "central",
-      "n": 123953,
+      "n": 125478,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 117759,
+      "n": 119239,
       "ready": true
     },
     {
       "line": "district",
-      "n": 110716,
+      "n": 112103,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 105892,
+      "n": 105900,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 78517,
+      "n": 78591,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 66114,
+      "n": 66446,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 64478,
+      "n": 64639,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 58691,
+      "n": 59176,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 54594,
+      "n": 55215,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 51194,
+      "n": 51827,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 32136,
+      "n": 32414,
       "ready": true
     },
     {
@@ -1302,12 +1302,12 @@
     },
     {
       "line": "lioness",
-      "n": 23344,
+      "n": 23550,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 12398,
+      "n": 12543,
       "ready": true
     },
     {
@@ -1330,27 +1330,27 @@
   },
   "windows": {
     "today": {
-      "incidents": 0,
-      "unplanned": 0,
-      "minorMin": 0,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstLine": null
+      "incidents": 2,
+      "unplanned": 2,
+      "minorMin": 1193,
+      "severeMin": 27,
+      "suspendedMin": 387,
+      "worstLine": "Northern"
     },
     "week": {
-      "incidents": 74,
-      "unplanned": 74,
-      "minorMin": 13288,
-      "severeMin": 16442,
-      "suspendedMin": 9309,
+      "incidents": 71,
+      "unplanned": 71,
+      "minorMin": 12301,
+      "severeMin": 16469,
+      "suspendedMin": 9696,
       "worstLine": "Northern"
     },
     "all": {
-      "incidents": 2064,
-      "unplanned": 1993,
-      "minorMin": 353510,
-      "severeMin": 172621,
-      "suspendedMin": 52144,
+      "incidents": 2066,
+      "unplanned": 1995,
+      "minorMin": 354703,
+      "severeMin": 172648,
+      "suspendedMin": 52531,
       "worstLine": "Central"
     }
   },
@@ -1412,8 +1412,8 @@
     {
       "line": "Jubilee",
       "lineId": "jubilee",
-      "incidents": 125,
-      "minorMin": 20410,
+      "incidents": 126,
+      "minorMin": 21047,
       "severeMin": 15812,
       "suspendedMin": 1371,
       "medianMin": 241
@@ -1437,6 +1437,15 @@
       "medianMin": 138
     },
     {
+      "line": "Northern",
+      "lineId": "northern",
+      "incidents": 118,
+      "minorMin": 17019,
+      "severeMin": 9484,
+      "suspendedMin": 3149,
+      "medianMin": 133
+    },
+    {
       "line": "Circle",
       "lineId": "circle",
       "incidents": 127,
@@ -1453,15 +1462,6 @@
       "severeMin": 10478,
       "suspendedMin": 1228,
       "medianMin": 166
-    },
-    {
-      "line": "Northern",
-      "lineId": "northern",
-      "incidents": 117,
-      "minorMin": 16463,
-      "severeMin": 9457,
-      "suspendedMin": 2762,
-      "medianMin": 129
     },
     {
       "line": "Windrush (Overground · Highbury–New Cross/Croydon/Crystal Palace)",
@@ -1528,6 +1528,101 @@
     }
   ],
   "recent": [
+    {
+      "line": "northern",
+      "lineName": "Northern",
+      "cause": "signal-failure",
+      "planned": false,
+      "start": "2026-11-29T00:38:02.295Z",
+      "end": "2026-11-29T16:47:50.960Z",
+      "minutes": 970,
+      "minorMin": 556,
+      "severeMin": 27,
+      "suspendedMin": 387,
+      "worstSev": 3,
+      "peakAfterMin": 0,
+      "reason": "Northern Line: No service between Stockwell and Kennington via Charing Cross northbound only due to a points failure at Kennington. GOOD SERVICE on the rest of the line. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-11-29T00:38:02.295Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-11-29T01:02:51.400Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-11-29T01:13:52.661Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-11-29T01:14:51.311Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-11-29T06:11:15.046Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-11-29T07:05:19.178Z",
+          "sev": 6
+        },
+        {
+          "t": "2026-11-29T07:32:20.218Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-11-29T16:47:50.960Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Morden → High Barnet",
+        "Morden → Edgware",
+        "Morden → Mill Hill East"
+      ]
+    },
+    {
+      "line": "jubilee",
+      "lineName": "Jubilee",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-11-29T06:11:15.046Z",
+      "end": "2026-11-29T16:47:50.960Z",
+      "minutes": 637,
+      "minorMin": 637,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Jubilee Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-11-29T06:11:15.046Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-11-29T16:47:50.960Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Stratford → Stanmore",
+        "Stanmore → Stratford"
+      ]
+    },
     {
       "line": "piccadilly",
       "lineName": "Piccadilly",
@@ -2465,103 +2560,20 @@
         "Barking → Hammersmith (H&C Line)",
         "Hammersmith (H&C Line) → Barking"
       ]
-    },
-    {
-      "line": "circle",
-      "lineName": "Circle",
-      "cause": "staff-shortage",
-      "planned": false,
-      "start": "2026-11-26T13:43:35.689Z",
-      "end": "2026-11-27T18:57:12.454Z",
-      "minutes": 1754,
-      "minorMin": 62,
-      "severeMin": 639,
-      "suspendedMin": 1053,
-      "worstSev": 2,
-      "peakAfterMin": 0,
-      "reason": "Circle Line: No service on the entire line due to strike action. Tube services on other lines will finish early tonight so please complete your journey by 21:00. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-26T13:43:35.689Z",
-          "sev": 2
-        },
-        {
-          "t": "2026-11-26T22:51:41.548Z",
-          "sev": 2
-        },
-        {
-          "t": "2026-11-27T07:16:37.648Z",
-          "sev": 6
-        },
-        {
-          "t": "2026-11-27T17:55:09.566Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-11-27T18:57:12.454Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Edgware Road (Circle Line) → Hammersmith (H&C Line)",
-        "Hammersmith (H&C Line) → Edgware Road (Circle Line)"
-      ]
-    },
-    {
-      "line": "central",
-      "lineName": "Central",
-      "cause": "staff-shortage",
-      "planned": false,
-      "start": "2026-11-27T18:43:12.508Z",
-      "end": "2026-11-27T18:57:12.454Z",
-      "minutes": 14,
-      "minorMin": 0,
-      "severeMin": 14,
-      "suspendedMin": 0,
-      "worstSev": 6,
-      "peakAfterMin": 0,
-      "reason": "Central Line: Severe delays due to strike action. Tickets will be accepted on London Buses, Liberty Line, Elizabeth Line, Chiltern Railways, Great Western Railways and Greater Anglia services via any reasonable route. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-27T18:43:12.508Z",
-          "sev": 6
-        },
-        {
-          "t": "2026-11-27T18:57:12.454Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Epping → West Ruislip",
-        "West Ruislip → Epping",
-        "Hainault → West Ruislip"
-      ]
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-11-28T22:09:51.332Z",
-    "days": 128,
-    "servicesSeen": 652737,
-    "cellsReady": 14366,
+    "generatedAt": "2026-11-29T12:01:02.340Z",
+    "days": 129,
+    "servicesSeen": 653646,
+    "cellsReady": 14157,
     "worst": [
       {
         "crs": "RMD",
         "std": "14:54",
         "destination": "Upminster Underground",
         "dayType": "wd",
-        "n": 6,
+        "n": 5.8,
         "p50Late": 0,
         "p90Late": 195,
         "cancelPct": 0,
@@ -2572,7 +2584,7 @@
         "std": "10:25",
         "destination": "Upminster Underground",
         "dayType": "wd",
-        "n": 6.3,
+        "n": 6.1,
         "p50Late": 0,
         "p90Late": 189,
         "cancelPct": 0,
@@ -2583,7 +2595,7 @@
         "std": "17:31",
         "destination": "Paris Nord",
         "dayType": "wd",
-        "n": 6,
+        "n": 5.8,
         "p50Late": 0,
         "p90Late": 113,
         "cancelPct": 0,
@@ -2594,7 +2606,7 @@
         "std": "23:38",
         "destination": "Brighton",
         "dayType": "wd",
-        "n": 5.6,
+        "n": 5.4,
         "p50Late": 0,
         "p90Late": 105,
         "cancelPct": 1,
@@ -2605,7 +2617,7 @@
         "std": "23:32",
         "destination": "Brighton",
         "dayType": "wd",
-        "n": 6.3,
+        "n": 6.1,
         "p50Late": 0,
         "p90Late": 99,
         "cancelPct": 0,
@@ -2616,7 +2628,7 @@
         "std": "08:21",
         "destination": "Bedford",
         "dayType": "wd",
-        "n": 5.2,
+        "n": 5,
         "p50Late": 10,
         "p90Late": 99,
         "cancelPct": 2,
@@ -2627,7 +2639,7 @@
         "std": "08:27",
         "destination": "Bedford",
         "dayType": "wd",
-        "n": 5.5,
+        "n": 5.3,
         "p50Late": 9,
         "p90Late": 99,
         "cancelPct": 2,
@@ -2638,7 +2650,7 @@
         "std": "08:36",
         "destination": "Bedford",
         "dayType": "wd",
-        "n": 5,
+        "n": 4.9,
         "p50Late": 9,
         "p90Late": 98,
         "cancelPct": 2,
@@ -2649,7 +2661,7 @@
         "std": "09:31",
         "destination": "Paris Nord",
         "dayType": "wd",
-        "n": 6,
+        "n": 5.8,
         "p50Late": 3,
         "p90Late": 96,
         "cancelPct": 0,
@@ -2660,7 +2672,7 @@
         "std": "00:24",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 9.7,
+        "n": 9.4,
         "p50Late": 0,
         "p90Late": 94,
         "cancelPct": 2,
@@ -2671,7 +2683,7 @@
         "std": "00:32",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 10.1,
+        "n": 9.8,
         "p50Late": 0,
         "p90Late": 93,
         "cancelPct": 2,
@@ -2682,7 +2694,7 @@
         "std": "23:54",
         "destination": "Brighton",
         "dayType": "wd",
-        "n": 6.3,
+        "n": 6.1,
         "p50Late": 0,
         "p90Late": 82,
         "cancelPct": 0,
