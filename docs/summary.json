@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T08:29:58.493Z",
+  "generatedAt": "2026-12-04T10:34:16.639Z",
   "rail": {
     "servicesTracked": 36712,
     "modelled": 12509,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-04T08:28:55.525Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 125
     },
     "tfl": {
       "tz": "UTC",
@@ -547,36 +547,6 @@
       "serviceHours": 16,
       "coveredFloor": 20,
       "days": [
-        {
-          "date": "2026-11-20",
-          "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            54,
-            216,
-            90,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            144,
-            216,
-            0,
-            0,
-            0,
-            0
-          ],
-          "covered": 5
-        },
         {
           "date": "2026-11-21",
           "counts": [
@@ -966,22 +936,52 @@
             0
           ],
           "covered": 3
+        },
+        {
+          "date": "2026-12-04",
+          "counts": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            36,
+            216,
+            108,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "covered": 3
         }
       ],
-      "lastRecord": "2026-12-03T16:16:39.039Z",
-      "minutesSinceLast": 973
+      "lastRecord": "2026-12-04T10:29:12.223Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 41885,
-    "usable": 11981,
+    "cells": 41626,
+    "usable": 11774,
     "ready": true,
     "examples": [
       {
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-20",
-        "n": 61,
+        "n": 60,
         "p50": 233,
         "p90": 548
       },
@@ -989,7 +989,7 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-21",
-        "n": 114,
+        "n": 111,
         "p50": 218,
         "p90": 503
       },
@@ -997,7 +997,7 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-22",
-        "n": 80,
+        "n": 79,
         "p50": 218,
         "p90": 548
       },
@@ -1005,7 +1005,7 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-23",
-        "n": 59,
+        "n": 57,
         "p50": 233,
         "p90": 578
       },
@@ -1013,59 +1013,59 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-00",
-        "n": 37,
+        "n": 36,
         "p50": 323,
-        "p90": 698
+        "p90": 683
       },
       {
         "line": "piccadilly",
         "station": "940GZZLUCAR",
         "band": "wd-21",
-        "n": 52,
+        "n": 50,
         "p50": 308,
         "p90": 578
       }
     ]
   },
   "coverage": {
-    "days": 145,
+    "days": 146,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-03T16:14:32.544Z",
-    "events": 19459,
-    "incidents": 2082,
-    "unplanned": 2011,
+    "lastEvent": "2026-12-04T10:09:04.416Z",
+    "events": 19483,
+    "incidents": 2085,
+    "unplanned": 2014,
     "planned": 71,
-    "runObservations": 1170192,
-    "modelCells": 192999
+    "runObservations": 1149020,
+    "modelCells": 188638
   },
   "storage": {
-    "eventsBytes": 7674370,
+    "eventsBytes": 7682875,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 40832017,
-    "perDayBytes": 354937
+    "crowdingBytes": 40890685,
+    "perDayBytes": 352966
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
-      "have": 909,
+      "have": 911,
       "need": 20,
-      "perDay": 6.27,
+      "perDay": 6.24,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 225,
-      "p90Min": 714
+      "medianMin": 224,
+      "p90Min": 712
     },
     {
       "cause": "signal-failure",
       "feature": "Signal failure — “how long will this last?”",
       "have": 396,
       "need": 20,
-      "perDay": 2.73,
+      "perDay": 2.71,
       "ready": true,
       "etaDays": [
         0,
@@ -1079,7 +1079,7 @@
       "feature": "Unclassified disruption",
       "have": 306,
       "need": 20,
-      "perDay": 2.11,
+      "perDay": 2.1,
       "ready": true,
       "etaDays": [
         0,
@@ -1107,7 +1107,7 @@
       "feature": "Trespass — “is it worth waiting?”",
       "have": 75,
       "need": 20,
-      "perDay": 0.52,
+      "perDay": 0.51,
       "ready": true,
       "etaDays": [
         0,
@@ -1147,7 +1147,7 @@
     {
       "cause": "power-failure",
       "feature": "Power failure — “how long will this last?”",
-      "have": 26,
+      "have": 27,
       "need": 20,
       "perDay": 0.18,
       "ready": true,
@@ -1155,8 +1155,8 @@
         0,
         0
       ],
-      "medianMin": 193,
-      "p90Min": 576
+      "medianMin": 198,
+      "p90Min": 777
     },
     {
       "cause": "obstruction",
@@ -1194,8 +1194,8 @@
       "perDay": 0.03,
       "ready": false,
       "etaDays": [
-        342,
-        818
+        345,
+        823
       ],
       "medianMin": 366,
       "p90Min": 3946
@@ -1208,8 +1208,8 @@
       "perDay": 0.02,
       "ready": false,
       "etaDays": [
-        495,
-        1148
+        498,
+        1156
       ],
       "medianMin": 520,
       "p90Min": 650
@@ -1222,8 +1222,8 @@
       "perDay": 0.01,
       "ready": false,
       "etaDays": [
-        801,
-        1809
+        806,
+        1822
       ],
       "medianMin": 732,
       "p90Min": 1201
@@ -1232,92 +1232,92 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 172570,
+      "n": 169106,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 118294,
+      "n": 116067,
       "ready": true
     },
     {
       "line": "central",
-      "n": 116731,
+      "n": 114363,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 111886,
+      "n": 109433,
       "ready": true
     },
     {
       "line": "district",
-      "n": 104976,
+      "n": 103341,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 100395,
+      "n": 98910,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 74294,
+      "n": 73204,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 62795,
+      "n": 61853,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 60844,
+      "n": 59775,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 56173,
+      "n": 55415,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 51509,
+      "n": 50441,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 48295,
+      "n": 47120,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 30721,
+      "n": 30264,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 25292,
+      "n": 24833,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 22403,
+      "n": 22066,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 12001,
+      "n": 11848,
       "ready": true
     },
     {
       "line": "waterloo-city",
-      "n": 522,
+      "n": 498,
       "ready": false
     },
     {
       "line": "liberty",
-      "n": 490,
+      "n": 484,
       "ready": false
     }
   ],
@@ -1330,27 +1330,27 @@
   },
   "windows": {
     "today": {
-      "incidents": 0,
-      "unplanned": 0,
-      "minorMin": 0,
+      "incidents": 2,
+      "unplanned": 2,
+      "minorMin": 96,
       "severeMin": 0,
       "suspendedMin": 0,
-      "worstLine": null
+      "worstLine": "Jubilee"
     },
     "week": {
-      "incidents": 38,
-      "unplanned": 38,
-      "minorMin": 13380,
+      "incidents": 41,
+      "unplanned": 41,
+      "minorMin": 13476,
       "severeMin": 3374,
-      "suspendedMin": 4396,
+      "suspendedMin": 5398,
       "worstLine": "Piccadilly"
     },
     "all": {
-      "incidents": 2082,
-      "unplanned": 2011,
-      "minorMin": 364921,
+      "incidents": 2085,
+      "unplanned": 2014,
+      "minorMin": 365017,
       "severeMin": 173632,
-      "suspendedMin": 55779,
+      "suspendedMin": 56781,
       "worstLine": "Central"
     }
   },
@@ -1403,8 +1403,8 @@
     {
       "line": "Jubilee",
       "lineId": "jubilee",
-      "incidents": 127,
-      "minorMin": 21794,
+      "incidents": 128,
+      "minorMin": 21869,
       "severeMin": 16624,
       "suspendedMin": 1371,
       "medianMin": 241
@@ -1457,8 +1457,8 @@
     {
       "line": "Hammersmith & City",
       "lineId": "hammersmith-city",
-      "incidents": 136,
-      "minorMin": 21293,
+      "incidents": 137,
+      "minorMin": 21314,
       "severeMin": 10478,
       "suspendedMin": 1231,
       "medianMin": 166
@@ -1473,6 +1473,15 @@
       "medianMin": 200
     },
     {
+      "line": "Weaver (Overground · Liverpool St–Chingford/Enfield/Cheshunt)",
+      "lineId": "weaver",
+      "incidents": 34,
+      "minorMin": 5320,
+      "severeMin": 4535,
+      "suspendedMin": 4884,
+      "medianMin": 184
+    },
+    {
       "line": "Suffragette (Overground · Gospel Oak–Barking Riverside)",
       "lineId": "suffragette",
       "incidents": 53,
@@ -1480,15 +1489,6 @@
       "severeMin": 2387,
       "suspendedMin": 5422,
       "medianMin": 75
-    },
-    {
-      "line": "Weaver (Overground · Liverpool St–Chingford/Enfield/Cheshunt)",
-      "lineId": "weaver",
-      "incidents": 33,
-      "minorMin": 5320,
-      "severeMin": 4535,
-      "suspendedMin": 3882,
-      "medianMin": 183
     },
     {
       "line": "Lioness (Overground · Euston–Watford)",
@@ -1528,6 +1528,112 @@
     }
   ],
   "recent": [
+    {
+      "line": "jubilee",
+      "lineName": "Jubilee",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-04T08:54:01.794Z",
+      "end": "2026-12-04T10:09:04.416Z",
+      "minutes": 75,
+      "minorMin": 75,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Jubilee Line: Minor delays due to an earlier faulty train at Willesden Green. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-04T08:54:01.794Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-04T10:09:04.416Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Stratford → Stanmore",
+        "Stanmore → Stratford"
+      ]
+    },
+    {
+      "line": "hammersmith-city",
+      "lineName": "Hammersmith & City",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-04T08:54:01.794Z",
+      "end": "2026-12-04T09:15:03.097Z",
+      "minutes": 21,
+      "minorMin": 21,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Hammersmith and City Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-04T08:54:01.794Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-04T09:15:03.097Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Barking → Hammersmith (H&C Line)",
+        "Hammersmith (H&C Line) → Barking"
+      ]
+    },
+    {
+      "line": "weaver",
+      "lineName": "Weaver (Overground · Liverpool St–Chingford/Enfield/Cheshunt)",
+      "cause": "power-failure",
+      "planned": false,
+      "start": "2026-12-03T16:11:32.003Z",
+      "end": "2026-12-04T08:54:01.794Z",
+      "minutes": 1002,
+      "minorMin": 0,
+      "severeMin": 0,
+      "suspendedMin": 1002,
+      "worstSev": 3,
+      "peakAfterMin": 0,
+      "reason": "Weaver Line: No service between Hackney Downs and Enfield Town/Cheshunt due to a power supply failure. GOOD SERVICE on the rest of the line. London Underground are accepting tickets via any reasonable route. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-03T16:11:32.003Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-12-04T08:54:01.794Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Cheshunt → London Liverpool Street",
+        "London Liverpool Street → Cheshunt",
+        "Enfield Town → London Liverpool Street"
+      ]
+    },
     {
       "line": "elizabeth",
       "lineName": "Elizabeth line",
@@ -2417,134 +2523,20 @@
         "Morden → High Barnet",
         "Edgware → Morden"
       ]
-    },
-    {
-      "line": "central",
-      "lineName": "Central",
-      "cause": "train-fault",
-      "planned": false,
-      "start": "2026-11-28T18:00:03.599Z",
-      "end": "2026-11-29T00:10:01.963Z",
-      "minutes": 370,
-      "minorMin": 370,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Central Line: Minor delays between White City and Ealing Broadway/West Ruislip, and between Leytonstone and Epping/Hainault via Newbury Park due to train cancellations. GOOD SERVICE on the rest of the line. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-28T18:00:03.599Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-11-28T23:34:59.721Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-11-29T00:01:00.885Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-11-29T00:10:01.963Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Epping → West Ruislip",
-        "West Ruislip → Epping",
-        "Hainault → West Ruislip"
-      ]
-    },
-    {
-      "line": "mildmay",
-      "lineName": "Mildmay (Overground · Richmond/Clapham Jn–Stratford)",
-      "cause": "other",
-      "planned": false,
-      "start": "2026-11-28T23:34:59.721Z",
-      "end": "2026-11-28T23:45:59.819Z",
-      "minutes": 11,
-      "minorMin": 11,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 7,
-      "peakAfterMin": 0,
-      "reason": "MILDMAY LINE: Saturday 28 November, the 2104 and 2234 Clapham Junction to Stratford trains terminate at Willesden Junction. The 2319 Clapham Junction to Willesden Junction train will not run.",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-28T23:34:59.721Z",
-          "sev": 7
-        },
-        {
-          "t": "2026-11-28T23:45:59.819Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Richmond (London) → Stratford (London)",
-        "Clapham Junction → Stratford (London)"
-      ]
-    },
-    {
-      "line": "piccadilly",
-      "lineName": "Piccadilly",
-      "cause": "weather",
-      "planned": false,
-      "start": "2026-11-28T18:00:03.599Z",
-      "end": "2026-11-28T23:34:59.721Z",
-      "minutes": 335,
-      "minorMin": 0,
-      "severeMin": 0,
-      "suspendedMin": 335,
-      "worstSev": 3,
-      "peakAfterMin": 0,
-      "reason": "Piccadilly Line: No service between Uxbridge and Rayners Lane to prevent damage to train wheels caused by significant leaf fall expected during severe weather conditions. Tickets are being accepted on London Buses. GOOD SERVICE on the rest of the line. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-28T18:00:03.599Z",
-          "sev": 3
-        },
-        {
-          "t": "2026-11-28T23:34:59.721Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Cockfosters → Uxbridge",
-        "Uxbridge → Cockfosters"
-      ]
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-03T11:39:47.759Z",
-    "days": 133,
-    "servicesSeen": 660792,
-    "cellsReady": 13535,
+    "generatedAt": "2026-12-04T08:45:19.347Z",
+    "days": 134,
+    "servicesSeen": 662368,
+    "cellsReady": 13349,
     "worst": [
       {
         "crs": "RMD",
         "std": "14:54",
         "destination": "Upminster Underground",
         "dayType": "wd",
-        "n": 5.1,
+        "n": 4.9,
         "p50Late": 0,
         "p90Late": 195,
         "cancelPct": 0,
@@ -2555,7 +2547,7 @@
         "std": "10:25",
         "destination": "Upminster Underground",
         "dayType": "wd",
-        "n": 5.3,
+        "n": 5.1,
         "p50Late": 0,
         "p90Late": 189,
         "cancelPct": 0,
@@ -2566,7 +2558,7 @@
         "std": "18:14",
         "destination": "Upminster Underground",
         "dayType": "we",
-        "n": 3.9,
+        "n": 3.7,
         "p50Late": 0,
         "p90Late": 189,
         "cancelPct": 1,
@@ -2577,7 +2569,7 @@
         "std": "17:31",
         "destination": "Paris Nord",
         "dayType": "wd",
-        "n": 5.1,
+        "n": 4.9,
         "p50Late": 0,
         "p90Late": 113,
         "cancelPct": 0,
@@ -2588,7 +2580,7 @@
         "std": "23:38",
         "destination": "Brighton",
         "dayType": "wd",
-        "n": 4.7,
+        "n": 4.6,
         "p50Late": 0,
         "p90Late": 105,
         "cancelPct": 1,
@@ -2599,7 +2591,7 @@
         "std": "23:32",
         "destination": "Brighton",
         "dayType": "wd",
-        "n": 5.3,
+        "n": 5.2,
         "p50Late": 0,
         "p90Late": 99,
         "cancelPct": 0,
@@ -2610,7 +2602,7 @@
         "std": "09:31",
         "destination": "Paris Nord",
         "dayType": "wd",
-        "n": 5,
+        "n": 4.9,
         "p50Late": 3,
         "p90Late": 96,
         "cancelPct": 0,
@@ -2621,7 +2613,7 @@
         "std": "00:24",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 8.2,
+        "n": 8,
         "p50Late": 0,
         "p90Late": 94,
         "cancelPct": 2,
@@ -2632,7 +2624,7 @@
         "std": "00:32",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 8.6,
+        "n": 8.3,
         "p50Late": 0,
         "p90Late": 93,
         "cancelPct": 2,
@@ -2640,36 +2632,36 @@
       },
       {
         "crs": "STP",
-        "std": "23:54",
-        "destination": "Brighton",
+        "std": "07:25",
+        "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 5.4,
-        "p50Late": 0,
-        "p90Late": 82,
-        "cancelPct": 0,
-        "unknownPct": 0
-      },
-      {
-        "crs": "ECR",
-        "std": "08:53",
-        "destination": "Portsmouth Harbour",
-        "dayType": "wd",
-        "n": 3.9,
-        "p50Late": 0,
-        "p90Late": 78,
-        "cancelPct": 0,
+        "n": 8.6,
+        "p50Late": 2,
+        "p90Late": 86,
+        "cancelPct": 2,
         "unknownPct": 0
       },
       {
         "crs": "BFR",
-        "std": "00:02",
-        "destination": "Brighton",
+        "std": "07:34",
+        "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 6.4,
+        "n": 7.4,
         "p50Late": 0,
-        "p90Late": 77,
+        "p90Late": 85,
+        "cancelPct": 3,
+        "unknownPct": 0
+      },
+      {
+        "crs": "LBG",
+        "std": "07:40",
+        "destination": "Three Bridges",
+        "dayType": "wd",
+        "n": 6.7,
+        "p50Late": 0,
+        "p90Late": 85,
         "cancelPct": 2,
-        "unknownPct": 8
+        "unknownPct": 0
       }
     ]
   }
