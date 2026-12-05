@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T12:13:23.309Z",
+  "generatedAt": "2026-12-05T14:41:05.822Z",
   "rail": {
     "servicesTracked": 36135,
     "modelled": 12426,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-05T12:12:20.966Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 149
     },
     "tfl": {
       "tz": "UTC",
@@ -953,8 +953,8 @@
             0,
             0,
             0,
-            0,
-            0,
+            216,
+            144,
             0,
             0,
             0,
@@ -965,16 +965,16 @@
             0,
             0
           ],
-          "covered": 0
+          "covered": 2
         }
       ],
-      "lastRecord": "2026-12-05T03:54:56.156Z",
-      "minutesSinceLast": 498
+      "lastRecord": "2026-12-05T14:36:05.112Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 41164,
-    "usable": 11567,
+    "cells": 41342,
+    "usable": 11735,
     "ready": true,
     "examples": [
       {
@@ -1030,34 +1030,34 @@
   "coverage": {
     "days": 147,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-05T02:19:16.739Z",
-    "events": 19524,
-    "incidents": 2095,
-    "unplanned": 2024,
+    "lastEvent": "2026-12-05T14:34:56.321Z",
+    "events": 19555,
+    "incidents": 2098,
+    "unplanned": 2027,
     "planned": 71,
-    "runObservations": 1129070,
-    "modelCells": 182379
+    "runObservations": 1141334,
+    "modelCells": 186147
   },
   "storage": {
-    "eventsBytes": 7698141,
+    "eventsBytes": 7710040,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 40978647,
-    "perDayBytes": 351267
+    "crowdingBytes": 41039345,
+    "perDayBytes": 351761
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
-      "have": 916,
+      "have": 917,
       "need": 20,
-      "perDay": 6.23,
+      "perDay": 6.24,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 225,
+      "medianMin": 224,
       "p90Min": 714
     },
     {
@@ -1105,15 +1105,15 @@
     {
       "cause": "trespass",
       "feature": "Trespass — “is it worth waiting?”",
-      "have": 75,
+      "have": 77,
       "need": 20,
-      "perDay": 0.51,
+      "perDay": 0.52,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 90,
+      "medianMin": 88,
       "p90Min": 548
     },
     {
@@ -1232,82 +1232,82 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 167139,
+      "n": 169055,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 113835,
+      "n": 115265,
       "ready": true
     },
     {
       "line": "central",
-      "n": 112187,
+      "n": 113634,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 107440,
+      "n": 108802,
       "ready": true
     },
     {
       "line": "district",
-      "n": 101365,
+      "n": 102711,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 97355,
+      "n": 98322,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 72076,
+      "n": 72142,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 60955,
+      "n": 61397,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 58649,
+      "n": 59193,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 54573,
+      "n": 55093,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 49276,
+      "n": 50053,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 45889,
+      "n": 46474,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 29775,
+      "n": 30018,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 24210,
+      "n": 24486,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 21719,
+      "n": 21925,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 11664,
+      "n": 11800,
       "ready": true
     },
     {
@@ -1317,7 +1317,7 @@
     },
     {
       "line": "liberty",
-      "n": 475,
+      "n": 476,
       "ready": false
     }
   ],
@@ -1330,26 +1330,26 @@
   },
   "windows": {
     "today": {
-      "incidents": 0,
-      "unplanned": 0,
-      "minorMin": 0,
-      "severeMin": 0,
+      "incidents": 3,
+      "unplanned": 3,
+      "minorMin": 94,
+      "severeMin": 83,
       "suspendedMin": 0,
-      "worstLine": null
+      "worstLine": "Northern"
     },
     "week": {
-      "incidents": 38,
-      "unplanned": 38,
-      "minorMin": 23402,
-      "severeMin": 3134,
+      "incidents": 41,
+      "unplanned": 41,
+      "minorMin": 23496,
+      "severeMin": 3217,
       "suspendedMin": 5568,
       "worstLine": "Northern"
     },
     "all": {
-      "incidents": 2095,
-      "unplanned": 2024,
-      "minorMin": 376362,
-      "severeMin": 174625,
+      "incidents": 2098,
+      "unplanned": 2027,
+      "minorMin": 376456,
+      "severeMin": 174708,
       "suspendedMin": 57375,
       "worstLine": "Central"
     }
@@ -1385,9 +1385,9 @@
     {
       "line": "District",
       "lineId": "district",
-      "incidents": 187,
+      "incidents": 189,
       "minorMin": 26129,
-      "severeMin": 12914,
+      "severeMin": 12997,
       "suspendedMin": 4698,
       "medianMin": 83
     },
@@ -1430,11 +1430,11 @@
     {
       "line": "Northern",
       "lineId": "northern",
-      "incidents": 120,
-      "minorMin": 22708,
+      "incidents": 121,
+      "minorMin": 22802,
       "severeMin": 9526,
       "suspendedMin": 3149,
-      "medianMin": 139
+      "medianMin": 137
     },
     {
       "line": "Bakerloo",
@@ -1528,6 +1528,118 @@
     }
   ],
   "recent": [
+    {
+      "line": "northern",
+      "lineName": "Northern",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-05T13:00:52.925Z",
+      "end": "2026-12-05T14:34:56.321Z",
+      "minutes": 94,
+      "minorMin": 94,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Northern Line: Minor delays due to an earlier faulty train at Clapham South. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-05T13:00:52.925Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-05T14:34:56.321Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "High Barnet → Morden",
+        "Morden → High Barnet",
+        "Edgware → Morden"
+      ]
+    },
+    {
+      "line": "district",
+      "lineName": "District",
+      "cause": "trespass",
+      "planned": false,
+      "start": "2026-12-05T14:00:54.573Z",
+      "end": "2026-12-05T14:30:55.876Z",
+      "minutes": 30,
+      "minorMin": 0,
+      "severeMin": 30,
+      "suspendedMin": 0,
+      "worstSev": 6,
+      "peakAfterMin": 0,
+      "reason": "District Line: Severe delays between Earl's Court and Ealing Broadway due to an earlier trespasser at Barking. Tickets will be accepted on London Buses. GOOD SERVICE on the rest of the line. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-05T14:00:54.573Z",
+          "sev": 6
+        },
+        {
+          "t": "2026-12-05T14:30:55.876Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Upminster → Ealing Broadway",
+        "Ealing Broadway → Upminster",
+        "Upminster → Richmond"
+      ]
+    },
+    {
+      "line": "district",
+      "lineName": "District",
+      "cause": "trespass",
+      "planned": false,
+      "start": "2026-12-05T13:00:52.925Z",
+      "end": "2026-12-05T13:53:54.671Z",
+      "minutes": 53,
+      "minorMin": 0,
+      "severeMin": 53,
+      "suspendedMin": 0,
+      "worstSev": 6,
+      "peakAfterMin": 0,
+      "reason": "District Line: Severe delays between Barking and Upminster due to an earlier trespasser on the track in the Barking area. Tickets are being accepted on London Buses, DLR and C2C services. GOOD SERVICE on the rest of the line.  ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-05T13:00:52.925Z",
+          "sev": 6
+        },
+        {
+          "t": "2026-12-05T13:04:53.079Z",
+          "sev": 6
+        },
+        {
+          "t": "2026-12-05T13:53:54.671Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Upminster → Ealing Broadway",
+        "Ealing Broadway → Upminster",
+        "Upminster → Richmond"
+      ]
+    },
     {
       "line": "windrush",
       "lineName": "Windrush (Overground · Highbury–New Cross/Croydon/Crystal Palace)",
@@ -2408,128 +2520,10 @@
         "West Ruislip → Epping",
         "Hainault → West Ruislip"
       ]
-    },
-    {
-      "line": "mildmay",
-      "lineName": "Mildmay (Overground · Richmond/Clapham Jn–Stratford)",
-      "cause": "train-fault",
-      "planned": false,
-      "start": "2026-11-30T21:41:30.652Z",
-      "end": "2026-12-01T11:31:59.493Z",
-      "minutes": 830,
-      "minorMin": 766,
-      "severeMin": 64,
-      "suspendedMin": 0,
-      "worstSev": 6,
-      "peakAfterMin": 766,
-      "reason": "Mildmay Line: Minor delays between Willesden Junction and Clapham Junction due to an earlier faulty train at Shepherd's Bush. GOOD SERVICE on the rest of the line. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-30T21:41:30.652Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-01T10:27:57.353Z",
-          "sev": 6
-        },
-        {
-          "t": "2026-12-01T11:31:59.493Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Clapham Junction → Stratford (London)",
-        "Stratford (London) → Clapham Junction"
-      ]
-    },
-    {
-      "line": "jubilee",
-      "lineName": "Jubilee",
-      "cause": "signal-failure",
-      "planned": false,
-      "start": "2026-11-30T08:28:58.213Z",
-      "end": "2026-12-01T10:27:57.353Z",
-      "minutes": 1559,
-      "minorMin": 747,
-      "severeMin": 812,
-      "suspendedMin": 0,
-      "worstSev": 6,
-      "peakAfterMin": 747,
-      "reason": "Jubilee Line: Minor delays westbound only while we help a person ill on a train at London Bridge GOOD SERVICE on the rest of the line. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-30T08:28:58.213Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-11-30T20:55:28.994Z",
-          "sev": 6
-        },
-        {
-          "t": "2026-12-01T10:27:57.353Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Stratford → Stanmore",
-        "Stanmore → Stratford"
-      ]
-    },
-    {
-      "line": "northern",
-      "lineName": "Northern",
-      "cause": "signal-failure",
-      "planned": false,
-      "start": "2026-11-30T06:51:54.257Z",
-      "end": "2026-11-30T22:01:44.693Z",
-      "minutes": 910,
-      "minorMin": 910,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Northern Line: Minor delays due to a points failure at Kennington and train cancellations. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-11-30T06:51:54.257Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-11-30T20:55:28.994Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-11-30T22:01:44.693Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "High Barnet → Morden",
-        "Morden → High Barnet",
-        "Edgware → Morden"
-      ]
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-05T02:56:24.980Z",
+    "generatedAt": "2026-12-05T12:02:13.294Z",
     "days": 135,
     "servicesSeen": 664205,
     "cellsReady": 13188,
