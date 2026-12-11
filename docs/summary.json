@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T03:06:29.843Z",
+  "generatedAt": "2026-12-11T19:26:56.973Z",
   "rail": {
     "servicesTracked": 35390,
     "modelled": 10993,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-11T03:04:25.977Z",
-      "minutesSinceLast": 2
+      "minutesSinceLast": 983
     },
     "tfl": {
       "tz": "UTC",
@@ -957,24 +957,24 @@
             0,
             0,
             0,
-            0,
-            0,
-            0,
+            54,
+            216,
+            90,
             0,
             0,
             0,
             0
           ],
-          "covered": 0
+          "covered": 3
         }
       ],
-      "lastRecord": "2026-12-10T09:03:53.906Z",
-      "minutesSinceLast": 1083
+      "lastRecord": "2026-12-11T19:21:57.268Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 39797,
-    "usable": 10758,
+    "cells": 40008,
+    "usable": 10815,
     "ready": true,
     "examples": [
       {
@@ -1030,20 +1030,20 @@
   "coverage": {
     "days": 153,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-11T02:26:18.232Z",
-    "events": 19919,
+    "lastEvent": "2026-12-11T17:46:26.356Z",
+    "events": 19938,
     "incidents": 2131,
     "unplanned": 2060,
     "planned": 71,
-    "runObservations": 1039667,
-    "modelCells": 167663
+    "runObservations": 1055082,
+    "modelCells": 171854
   },
   "storage": {
-    "eventsBytes": 7851666,
+    "eventsBytes": 7855345,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 41502891,
-    "perDayBytes": 341922
+    "crowdingBytes": 41543057,
+    "perDayBytes": 342208
   },
   "readiness": [
     {
@@ -1232,92 +1232,92 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 154921,
+      "n": 157401,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 104659,
+      "n": 106040,
       "ready": true
     },
     {
       "line": "central",
-      "n": 100690,
+      "n": 102433,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 99980,
+      "n": 101445,
       "ready": true
     },
     {
       "line": "district",
-      "n": 92716,
+      "n": 94385,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 90950,
+      "n": 92109,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 65127,
+      "n": 65861,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 56488,
+      "n": 57393,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 54259,
+      "n": 54944,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 50652,
+      "n": 51314,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 45366,
+      "n": 46183,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 41809,
+      "n": 42486,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 27862,
+      "n": 28201,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 22436,
+      "n": 22748,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 19984,
+      "n": 20196,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 10986,
+      "n": 11127,
       "ready": true
     },
     {
       "line": "liberty",
-      "n": 426,
+      "n": 430,
       "ready": false
     },
     {
       "line": "waterloo-city",
-      "n": 356,
+      "n": 386,
       "ready": false
     }
   ],
@@ -1338,12 +1338,12 @@
       "worstLine": null
     },
     "week": {
-      "incidents": 39,
-      "unplanned": 39,
-      "minorMin": 11995,
-      "severeMin": 3569,
-      "suspendedMin": 1457,
-      "worstLine": "Mildmay (Overground · Richmond/Clapham Jn–Stratford)"
+      "incidents": 36,
+      "unplanned": 36,
+      "minorMin": 14864,
+      "severeMin": 5527,
+      "suspendedMin": 2664,
+      "worstLine": "Central"
     },
     "all": {
       "incidents": 2131,
@@ -2538,17 +2538,17 @@
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-10T09:43:20.052Z",
-    "days": 140,
-    "servicesSeen": 676541,
-    "cellsReady": 12932,
+    "generatedAt": "2026-12-11T07:38:30.838Z",
+    "days": 141,
+    "servicesSeen": 676594,
+    "cellsReady": 12641,
     "worst": [
       {
         "crs": "RMD",
         "std": "14:54",
         "destination": "Upminster Underground",
         "dayType": "wd",
-        "n": 4.1,
+        "n": 3.9,
         "p50Late": 0,
         "p90Late": 195,
         "cancelPct": 0,
@@ -2559,21 +2559,10 @@
         "std": "10:25",
         "destination": "Upminster Underground",
         "dayType": "wd",
-        "n": 4.2,
+        "n": 4.1,
         "p50Late": 0,
         "p90Late": 189,
         "cancelPct": 0,
-        "unknownPct": 0
-      },
-      {
-        "crs": "RMD",
-        "std": "18:14",
-        "destination": "Upminster Underground",
-        "dayType": "we",
-        "n": 3.1,
-        "p50Late": 0,
-        "p90Late": 189,
-        "cancelPct": 1,
         "unknownPct": 0
       },
       {
@@ -2581,7 +2570,7 @@
         "std": "23:38",
         "destination": "Brighton",
         "dayType": "wd",
-        "n": 3.8,
+        "n": 3.6,
         "p50Late": 0,
         "p90Late": 105,
         "cancelPct": 1,
@@ -2592,7 +2581,7 @@
         "std": "23:32",
         "destination": "Brighton",
         "dayType": "wd",
-        "n": 4.2,
+        "n": 4.1,
         "p50Late": 0,
         "p90Late": 99,
         "cancelPct": 0,
@@ -2603,7 +2592,7 @@
         "std": "09:31",
         "destination": "Paris Nord",
         "dayType": "wd",
-        "n": 4,
+        "n": 3.9,
         "p50Late": 3,
         "p90Late": 96,
         "cancelPct": 0,
@@ -2614,7 +2603,7 @@
         "std": "00:24",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 6.5,
+        "n": 6.3,
         "p50Late": 0,
         "p90Late": 94,
         "cancelPct": 2,
@@ -2625,7 +2614,7 @@
         "std": "00:32",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 6.8,
+        "n": 6.6,
         "p50Late": 0,
         "p90Late": 93,
         "cancelPct": 2,
@@ -2636,7 +2625,7 @@
         "std": "07:25",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 7,
+        "n": 6.8,
         "p50Late": 2,
         "p90Late": 86,
         "cancelPct": 2,
@@ -2647,7 +2636,7 @@
         "std": "07:34",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 7.1,
+        "n": 6.9,
         "p50Late": 0,
         "p90Late": 85,
         "cancelPct": 2,
@@ -2658,7 +2647,7 @@
         "std": "07:40",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 6.5,
+        "n": 6.3,
         "p50Late": 0,
         "p90Late": 85,
         "cancelPct": 2,
@@ -2669,10 +2658,21 @@
         "std": "07:54",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 6.1,
+        "n": 5.9,
         "p50Late": 0,
         "p90Late": 85,
         "cancelPct": 2,
+        "unknownPct": 0
+      },
+      {
+        "crs": "STP",
+        "std": "23:54",
+        "destination": "Brighton",
+        "dayType": "wd",
+        "n": 4.1,
+        "p50Late": 0,
+        "p90Late": 82,
+        "cancelPct": 0,
         "unknownPct": 0
       }
     ]
