@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:33:58.925Z",
+  "generatedAt": "2026-12-19T18:20:16.580Z",
   "rail": {
     "servicesTracked": 34986,
     "modelled": 9828,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-19T13:32:55.993Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 287
     },
     "tfl": {
       "tz": "UTC",
@@ -956,25 +956,25 @@
             54,
             0,
             0,
-            0,
-            0,
-            0,
+            72,
+            216,
+            72,
             0,
             0,
             0,
             0,
             0
           ],
-          "covered": 3
+          "covered": 6
         }
       ],
-      "lastRecord": "2026-12-19T05:55:46.869Z",
-      "minutesSinceLast": 458
+      "lastRecord": "2026-12-19T18:15:19.313Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 39316,
-    "usable": 10123,
+    "cells": 39598,
+    "usable": 10334,
     "ready": true,
     "examples": [
       {
@@ -1030,26 +1030,26 @@
   "coverage": {
     "days": 161,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-19T11:38:08.294Z",
-    "events": 20375,
-    "incidents": 2191,
-    "unplanned": 2119,
+    "lastEvent": "2026-12-19T18:13:08.722Z",
+    "events": 20400,
+    "incidents": 2193,
+    "unplanned": 2121,
     "planned": 72,
-    "runObservations": 990373,
-    "modelCells": 171890
+    "runObservations": 1003912,
+    "modelCells": 175987
   },
   "storage": {
-    "eventsBytes": 7990574,
+    "eventsBytes": 7999537,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 42349130,
-    "perDayBytes": 331051
+    "crowdingBytes": 42413762,
+    "perDayBytes": 331508
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
-      "have": 959,
+      "have": 960,
       "need": 20,
       "perDay": 5.96,
       "ready": true,
@@ -1063,9 +1063,9 @@
     {
       "cause": "signal-failure",
       "feature": "Signal failure — “how long will this last?”",
-      "have": 411,
+      "have": 412,
       "need": 20,
-      "perDay": 2.55,
+      "perDay": 2.56,
       "ready": true,
       "etaDays": [
         0,
@@ -1232,92 +1232,92 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 148958,
+      "n": 150957,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 98605,
+      "n": 99939,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 96476,
+      "n": 98115,
       "ready": true
     },
     {
       "line": "central",
-      "n": 95275,
+      "n": 96824,
       "ready": true
     },
     {
       "line": "district",
-      "n": 89883,
+      "n": 91390,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 85808,
+      "n": 86847,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 61989,
+      "n": 62714,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 53861,
+      "n": 54557,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 52028,
+      "n": 52578,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 47362,
+      "n": 47903,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 42529,
+      "n": 43009,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 39140,
+      "n": 39688,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 26289,
+      "n": 26552,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 21972,
+      "n": 22290,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 18891,
+      "n": 19098,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 10536,
+      "n": 10674,
       "ready": true
     },
     {
       "line": "liberty",
-      "n": 390,
+      "n": 395,
       "ready": false
     },
     {
       "line": "waterloo-city",
-      "n": 380,
+      "n": 381,
       "ready": false
     }
   ],
@@ -1330,33 +1330,25 @@
   },
   "windows": {
     "today": {
-      "incidents": 1,
-      "unplanned": 1,
-      "minorMin": 0,
+      "incidents": 3,
+      "unplanned": 3,
+      "minorMin": 121,
       "severeMin": 366,
       "suspendedMin": 0,
-      "worstLine": null
+      "worstLine": "Piccadilly"
     },
     "week": {
-      "incidents": 50,
-      "unplanned": 49,
-      "minorMin": 13541,
-      "severeMin": 6071,
-      "suspendedMin": 2185,
-      "worstLine": "Central"
-    },
-    "week": {
-      "incidents": 51,
-      "unplanned": 50,
-      "minorMin": 13541,
+      "incidents": 53,
+      "unplanned": 52,
+      "minorMin": 13662,
       "severeMin": 6437,
       "suspendedMin": 2185,
       "worstLine": "Central"
     },
     "all": {
-      "incidents": 2191,
-      "unplanned": 2119,
-      "minorMin": 407665,
+      "incidents": 2193,
+      "unplanned": 2121,
+      "minorMin": 407786,
       "severeMin": 189456,
       "suspendedMin": 63207,
       "worstLine": "Central"
@@ -1375,11 +1367,11 @@
     {
       "line": "Metropolitan",
       "lineId": "metropolitan",
-      "incidents": 268,
-      "minorMin": 45387,
+      "incidents": 269,
+      "minorMin": 45433,
       "severeMin": 18184,
       "suspendedMin": 2409,
-      "medianMin": 98
+      "medianMin": 97
     },
     {
       "line": "Piccadilly",
@@ -1456,11 +1448,11 @@
     {
       "line": "Circle",
       "lineId": "circle",
-      "incidents": 134,
-      "minorMin": 19842,
+      "incidents": 135,
+      "minorMin": 19917,
       "severeMin": 8277,
       "suspendedMin": 3893,
-      "medianMin": 171
+      "medianMin": 168
     },
     {
       "line": "Hammersmith & City",
@@ -1536,6 +1528,77 @@
     }
   ],
   "recent": [
+    {
+      "line": "circle",
+      "lineName": "Circle",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-19T16:40:05.722Z",
+      "end": "2026-12-19T17:55:08.720Z",
+      "minutes": 75,
+      "minorMin": 75,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Circle Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-19T16:40:05.722Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-19T17:55:08.720Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Edgware Road (Circle Line) → Hammersmith (H&C Line)",
+        "Hammersmith (H&C Line) → Edgware Road (Circle Line)"
+      ]
+    },
+    {
+      "line": "metropolitan",
+      "lineName": "Metropolitan",
+      "cause": "signal-failure",
+      "planned": false,
+      "start": "2026-12-19T16:50:05.713Z",
+      "end": "2026-12-19T17:36:07.494Z",
+      "minutes": 46,
+      "minorMin": 46,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Metropolitan Line: Minor delays between Moor Park and Amersham due to an earlier signalling failure. After the 16:48 departure from Amersham, the next southbound train will be at 17:48. GOOD SERVICE on the rest of the line. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-19T16:50:05.713Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-19T17:36:07.494Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Amersham → Aldgate",
+        "Aldgate → Chesham",
+        "Aldgate → Amersham"
+      ]
+    },
     {
       "line": "piccadilly",
       "lineName": "Piccadilly",
@@ -2423,83 +2486,13 @@
         "Heathrow Terminal 5 → Shenfield",
         "Shenfield → Heathrow Terminal 4"
       ]
-    },
-    {
-      "line": "waterloo-city",
-      "lineName": "Waterloo & City",
-      "cause": "fire-alert",
-      "planned": false,
-      "start": "2026-12-17T13:01:08.379Z",
-      "end": "2026-12-17T13:06:09.603Z",
-      "minutes": 5,
-      "minorMin": 0,
-      "severeMin": 0,
-      "suspendedMin": 5,
-      "worstSev": 2,
-      "peakAfterMin": 0,
-      "reason": "Waterloo and City Line: No service on the entire line while we respond to a fire alert at Waterloo.   ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-17T13:01:08.379Z",
-          "sev": 2
-        },
-        {
-          "t": "2026-12-17T13:06:09.603Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Bank → Waterloo",
-        "Waterloo → Bank"
-      ]
-    },
-    {
-      "line": "waterloo-city",
-      "lineName": "Waterloo & City",
-      "cause": "fire-alert",
-      "planned": false,
-      "start": "2026-12-17T12:43:07.361Z",
-      "end": "2026-12-17T12:59:08.529Z",
-      "minutes": 16,
-      "minorMin": 0,
-      "severeMin": 0,
-      "suspendedMin": 16,
-      "worstSev": 2,
-      "peakAfterMin": 0,
-      "reason": "Waterloo and City Line: No service on the entire line while we respond to a fire alert at Waterloo. Tickets are being accepted on London Buses. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-17T12:43:07.361Z",
-          "sev": 2
-        },
-        {
-          "t": "2026-12-17T12:59:08.529Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Bank → Waterloo",
-        "Waterloo → Bank"
-      ]
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-19T09:17:43.323Z",
+    "generatedAt": "2026-12-19T15:04:52.797Z",
     "days": 149,
-    "servicesSeen": 693759,
-    "cellsReady": 9983,
+    "servicesSeen": 695125,
+    "cellsReady": 10039,
     "worst": [
       {
         "crs": "RMD",
