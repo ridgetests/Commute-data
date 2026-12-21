@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:00:56.890Z",
+  "generatedAt": "2026-12-21T16:11:46.296Z",
   "rail": {
     "servicesTracked": 36359,
     "modelled": 9707,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-21T06:59:54.083Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 552
     },
     "tfl": {
       "tz": "UTC",
@@ -954,9 +954,9 @@
             0,
             0,
             0,
-            0,
-            0,
-            0,
+            108,
+            216,
+            36,
             0,
             0,
             0,
@@ -965,16 +965,16 @@
             0,
             0
           ],
-          "covered": 0
+          "covered": 3
         }
       ],
-      "lastRecord": "2026-12-21T00:45:10.913Z",
-      "minutesSinceLast": 376
+      "lastRecord": "2026-12-21T16:06:44.175Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 40218,
-    "usable": 10458,
+    "cells": 40466,
+    "usable": 10529,
     "ready": true,
     "examples": [
       {
@@ -1030,20 +1030,20 @@
   "coverage": {
     "days": 163,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-21T06:05:51.895Z",
-    "events": 20580,
-    "incidents": 2207,
-    "unplanned": 2135,
+    "lastEvent": "2026-12-21T15:03:33.019Z",
+    "events": 20600,
+    "incidents": 2208,
+    "unplanned": 2136,
     "planned": 72,
-    "runObservations": 1005902,
-    "modelCells": 181471
+    "runObservations": 1020097,
+    "modelCells": 184687
   },
   "storage": {
-    "eventsBytes": 8051130,
+    "eventsBytes": 8054408,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 42722419,
-    "perDayBytes": 329651
+    "crowdingBytes": 42762586,
+    "perDayBytes": 329917
   },
   "readiness": [
     {
@@ -1063,9 +1063,9 @@
     {
       "cause": "signal-failure",
       "feature": "Signal failure — “how long will this last?”",
-      "have": 413,
+      "have": 414,
       "need": 20,
-      "perDay": 2.53,
+      "perDay": 2.54,
       "ready": true,
       "etaDays": [
         0,
@@ -1232,92 +1232,92 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 151747,
+      "n": 153860,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 100337,
+      "n": 101667,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 98703,
+      "n": 100256,
       "ready": true
     },
     {
       "line": "central",
-      "n": 97047,
+      "n": 98864,
       "ready": true
     },
     {
       "line": "district",
-      "n": 92296,
+      "n": 93791,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 85996,
+      "n": 86901,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 62677,
+      "n": 63403,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 54575,
+      "n": 55178,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 53367,
+      "n": 54127,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 47166,
+      "n": 47768,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 42491,
+      "n": 43217,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 39735,
+      "n": 40333,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 26513,
+      "n": 26784,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 22816,
+      "n": 23137,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 19058,
+      "n": 19272,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 10640,
+      "n": 10778,
       "ready": true
     },
     {
       "line": "liberty",
-      "n": 394,
+      "n": 398,
       "ready": false
     },
     {
       "line": "waterloo-city",
-      "n": 343,
+      "n": 362,
       "ready": false
     }
   ],
@@ -1330,9 +1330,9 @@
   },
   "windows": {
     "today": {
-      "incidents": 1,
-      "unplanned": 1,
-      "minorMin": 45,
+      "incidents": 2,
+      "unplanned": 2,
+      "minorMin": 77,
       "severeMin": 0,
       "suspendedMin": 0,
       "worstLine": "Metropolitan"
@@ -1340,15 +1340,15 @@
     "week": {
       "incidents": 58,
       "unplanned": 57,
-      "minorMin": 12559,
-      "severeMin": 7619,
+      "minorMin": 11359,
+      "severeMin": 6331,
       "suspendedMin": 1589,
-      "worstLine": "Bakerloo"
+      "worstLine": "Central"
     },
     "all": {
-      "incidents": 2207,
-      "unplanned": 2135,
-      "minorMin": 410372,
+      "incidents": 2208,
+      "unplanned": 2136,
+      "minorMin": 410404,
       "severeMin": 192334,
       "suspendedMin": 63480,
       "worstLine": "Central"
@@ -1367,8 +1367,8 @@
     {
       "line": "Metropolitan",
       "lineId": "metropolitan",
-      "incidents": 271,
-      "minorMin": 45519,
+      "incidents": 272,
+      "minorMin": 45551,
       "severeMin": 18184,
       "suspendedMin": 2409,
       "medianMin": 96
@@ -1528,6 +1528,41 @@
     }
   ],
   "recent": [
+    {
+      "line": "metropolitan",
+      "lineName": "Metropolitan",
+      "cause": "signal-failure",
+      "planned": false,
+      "start": "2026-12-21T14:31:31.917Z",
+      "end": "2026-12-21T15:03:33.019Z",
+      "minutes": 32,
+      "minorMin": 32,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Metropolitan Line: Minor delays between Rickmansworth and Amersham/Chesham northbound only while we fix a signal failure at Chorleywood. GOOD SERVICE on the rest of the line. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-21T14:31:31.917Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-21T15:03:33.019Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Aldgate → Chesham",
+        "Aldgate → Amersham"
+      ]
+    },
     {
       "line": "metropolitan",
       "lineName": "Metropolitan",
@@ -2468,53 +2503,13 @@
         "Harrow & Wealdstone → Elephant & Castle",
         "Elephant & Castle → Harrow & Wealdstone"
       ]
-    },
-    {
-      "line": "district",
-      "lineName": "District",
-      "cause": "other",
-      "planned": false,
-      "start": "2026-12-18T12:10:14.383Z",
-      "end": "2026-12-18T13:35:18.277Z",
-      "minutes": 85,
-      "minorMin": 68,
-      "severeMin": 17,
-      "suspendedMin": 0,
-      "worstSev": 6,
-      "peakAfterMin": 0,
-      "reason": "District Line: Severe delays due to an earlier track inspection at Aldgate. Tickets being accepted on London Buses, Mildmay line, DLR, Elizabeth line, C2C and Southwestern railway via any reasonable route. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-18T12:10:14.383Z",
-          "sev": 6
-        },
-        {
-          "t": "2026-12-18T12:27:14.366Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-18T13:35:18.277Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Upminster → Ealing Broadway",
-        "Ealing Broadway → Upminster",
-        "Upminster → Richmond"
-      ]
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-21T00:25:52.482Z",
-    "days": 150,
-    "servicesSeen": 700864,
-    "cellsReady": 9380,
+    "generatedAt": "2026-12-21T10:41:46.643Z",
+    "days": 151,
+    "servicesSeen": 702171,
+    "cellsReady": 9471,
     "worst": [
       {
         "crs": "RMD",
