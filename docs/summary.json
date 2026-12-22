@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T16:37:11.856Z",
+  "generatedAt": "2026-12-22T00:32:43.316Z",
   "rail": {
     "servicesTracked": 36592,
     "modelled": 9974,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-21T16:36:09.020Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 477
     },
     "tfl": {
       "tz": "UTC",
@@ -547,36 +547,6 @@
       "serviceHours": 16,
       "coveredFloor": 20,
       "days": [
-        {
-          "date": "2026-12-08",
-          "counts": [
-            0,
-            0,
-            0,
-            0,
-            0,
-            108,
-            108,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            36,
-            216,
-            108,
-            0,
-            0,
-            0,
-            0
-          ],
-          "covered": 4
-        },
         {
           "date": "2026-12-09",
           "counts": [
@@ -962,19 +932,49 @@
             0,
             0,
             0,
+            36,
+            216
+          ],
+          "covered": 3
+        },
+        {
+          "date": "2026-12-22",
+          "counts": [
+            108,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
             0,
             0
           ],
-          "covered": 3
+          "covered": 0
         }
       ],
-      "lastRecord": "2026-12-21T06:04:18.792Z",
-      "minutesSinceLast": 633
+      "lastRecord": "2026-12-22T00:27:49.418Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 40466,
-    "usable": 10529,
+    "cells": 40661,
+    "usable": 10627,
     "ready": true,
     "examples": [
       {
@@ -997,7 +997,7 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-22",
-        "n": 61,
+        "n": 62,
         "p50": 218,
         "p90": 533
       },
@@ -1005,17 +1005,17 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-23",
-        "n": 52,
-        "p50": 248,
+        "n": 58,
+        "p50": 263,
         "p90": 578
       },
       {
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-00",
-        "n": 28,
-        "p50": 323,
-        "p90": 668
+        "n": 31,
+        "p50": 338,
+        "p90": 683
       },
       {
         "line": "piccadilly",
@@ -1028,36 +1028,36 @@
     ]
   },
   "coverage": {
-    "days": 163,
+    "days": 164,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-21T15:03:33.019Z",
-    "events": 20600,
-    "incidents": 2208,
-    "unplanned": 2136,
+    "lastEvent": "2026-12-22T00:29:37.896Z",
+    "events": 20623,
+    "incidents": 2211,
+    "unplanned": 2139,
     "planned": 72,
-    "runObservations": 1020097,
-    "modelCells": 184687
+    "runObservations": 1031205,
+    "modelCells": 186972
   },
   "storage": {
-    "eventsBytes": 8054408,
+    "eventsBytes": 8059407,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 42762586,
-    "perDayBytes": 329917
+    "crowdingBytes": 42803569,
+    "perDayBytes": 328186
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
-      "have": 970,
+      "have": 973,
       "need": 20,
-      "perDay": 5.95,
+      "perDay": 5.93,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 232,
+      "medianMin": 231,
       "p90Min": 749
     },
     {
@@ -1065,7 +1065,7 @@
       "feature": "Signal failure — “how long will this last?”",
       "have": 414,
       "need": 20,
-      "perDay": 2.54,
+      "perDay": 2.52,
       "ready": true,
       "etaDays": [
         0,
@@ -1079,7 +1079,7 @@
       "feature": "Unclassified disruption",
       "have": 331,
       "need": 20,
-      "perDay": 2.03,
+      "perDay": 2.02,
       "ready": true,
       "etaDays": [
         0,
@@ -1093,7 +1093,7 @@
       "feature": "Fire alert — “is it worth waiting?”",
       "have": 138,
       "need": 20,
-      "perDay": 0.85,
+      "perDay": 0.84,
       "ready": true,
       "etaDays": [
         0,
@@ -1149,7 +1149,7 @@
       "feature": "Power failure — “how long will this last?”",
       "have": 27,
       "need": 20,
-      "perDay": 0.17,
+      "perDay": 0.16,
       "ready": true,
       "etaDays": [
         0,
@@ -1191,11 +1191,11 @@
       "feature": "Weather — “how long will this last?”",
       "have": 9,
       "need": 20,
-      "perDay": 0.06,
+      "perDay": 0.05,
       "ready": false,
       "etaDays": [
         101,
-        298
+        300
       ],
       "medianMin": 795,
       "p90Min": 3946
@@ -1208,8 +1208,8 @@
       "perDay": 0.02,
       "ready": false,
       "etaDays": [
-        556,
-        1291
+        560,
+        1299
       ],
       "medianMin": 520,
       "p90Min": 650
@@ -1222,8 +1222,8 @@
       "perDay": 0.01,
       "ready": false,
       "etaDays": [
-        900,
-        2034
+        905,
+        2047
       ],
       "medianMin": 732,
       "p90Min": 1201
@@ -1232,82 +1232,82 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 153860,
+      "n": 155734,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 101667,
+      "n": 102638,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 100256,
+      "n": 101613,
       "ready": true
     },
     {
       "line": "central",
-      "n": 98864,
+      "n": 99944,
       "ready": true
     },
     {
       "line": "district",
-      "n": 93791,
+      "n": 95139,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 86901,
+      "n": 87488,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 63403,
+      "n": 63968,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 55178,
+      "n": 55671,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 54127,
+      "n": 54849,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 47768,
+      "n": 48058,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 43217,
+      "n": 43556,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 40333,
+      "n": 40941,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 26784,
+      "n": 26966,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 23137,
+      "n": 23552,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 19272,
+      "n": 19459,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 10778,
+      "n": 10860,
       "ready": true
     },
     {
@@ -1317,7 +1317,7 @@
     },
     {
       "line": "waterloo-city",
-      "n": 362,
+      "n": 370,
       "ready": false
     }
   ],
@@ -1330,25 +1330,25 @@
   },
   "windows": {
     "today": {
-      "incidents": 2,
-      "unplanned": 2,
-      "minorMin": 77,
+      "incidents": 0,
+      "unplanned": 0,
+      "minorMin": 0,
       "severeMin": 0,
       "suspendedMin": 0,
-      "worstLine": "Metropolitan"
+      "worstLine": null
     },
     "week": {
-      "incidents": 57,
-      "unplanned": 56,
-      "minorMin": 11327,
+      "incidents": 61,
+      "unplanned": 60,
+      "minorMin": 11919,
       "severeMin": 6331,
       "suspendedMin": 1589,
       "worstLine": "Central"
     },
     "all": {
-      "incidents": 2208,
-      "unplanned": 2136,
-      "minorMin": 410404,
+      "incidents": 2211,
+      "unplanned": 2139,
+      "minorMin": 410964,
       "severeMin": 192334,
       "suspendedMin": 63480,
       "worstLine": "Central"
@@ -1358,11 +1358,11 @@
     {
       "line": "Central",
       "lineId": "central",
-      "incidents": 230,
-      "minorMin": 86990,
+      "incidents": 231,
+      "minorMin": 87022,
       "severeMin": 18375,
       "suspendedMin": 1490,
-      "medianMin": 391
+      "medianMin": 390
     },
     {
       "line": "Metropolitan",
@@ -1430,11 +1430,11 @@
     {
       "line": "Bakerloo",
       "lineId": "bakerloo",
-      "incidents": 116,
-      "minorMin": 19035,
+      "incidents": 117,
+      "minorMin": 19536,
       "severeMin": 14447,
       "suspendedMin": 3693,
-      "medianMin": 197
+      "medianMin": 200
     },
     {
       "line": "Northern",
@@ -1457,11 +1457,11 @@
     {
       "line": "Hammersmith & City",
       "lineId": "hammersmith-city",
-      "incidents": 143,
-      "minorMin": 22180,
+      "incidents": 144,
+      "minorMin": 22207,
       "severeMin": 10875,
       "suspendedMin": 1231,
-      "medianMin": 166
+      "medianMin": 160
     },
     {
       "line": "Windrush (Overground · Highbury–New Cross/Croydon/Crystal Palace)",
@@ -1528,6 +1528,112 @@
     }
   ],
   "recent": [
+    {
+      "line": "hammersmith-city",
+      "lineName": "Hammersmith & City",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-21T23:52:36.773Z",
+      "end": "2026-12-22T00:19:37.517Z",
+      "minutes": 27,
+      "minorMin": 27,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Hammersmith and City Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-21T23:52:36.773Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-22T00:19:37.517Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Barking → Hammersmith (H&C Line)",
+        "Hammersmith (H&C Line) → Barking"
+      ]
+    },
+    {
+      "line": "central",
+      "lineName": "Central",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-21T22:52:33.088Z",
+      "end": "2026-12-21T23:24:35.741Z",
+      "minutes": 32,
+      "minorMin": 32,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Central Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-21T22:52:33.088Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-21T23:24:35.741Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Epping → West Ruislip",
+        "West Ruislip → Epping",
+        "Hainault → West Ruislip"
+      ]
+    },
+    {
+      "line": "bakerloo",
+      "lineName": "Bakerloo",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-21T14:31:31.917Z",
+      "end": "2026-12-21T22:52:33.088Z",
+      "minutes": 501,
+      "minorMin": 501,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Bakerloo Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-21T14:31:31.917Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-21T22:52:33.088Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Harrow & Wealdstone → Elephant & Castle",
+        "Elephant & Castle → Harrow & Wealdstone"
+      ]
+    },
     {
       "line": "metropolitan",
       "lineName": "Metropolitan",
@@ -2394,122 +2500,13 @@
         "West Ruislip → Epping",
         "Hainault → West Ruislip"
       ]
-    },
-    {
-      "line": "circle",
-      "lineName": "Circle",
-      "cause": "other",
-      "planned": false,
-      "start": "2026-12-18T19:13:04.212Z",
-      "end": "2026-12-18T19:52:05.584Z",
-      "minutes": 39,
-      "minorMin": 39,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Circle Line: Minor delays anti-clockwise due to the unavailability of train operators. GOOD SERVICE on the rest of the line. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-18T19:13:04.212Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-18T19:52:05.584Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Edgware Road (Circle Line) → Hammersmith (H&C Line)"
-      ]
-    },
-    {
-      "line": "piccadilly",
-      "lineName": "Piccadilly",
-      "cause": "other",
-      "planned": false,
-      "start": "2026-12-18T13:45:16.943Z",
-      "end": "2026-12-18T18:41:10.506Z",
-      "minutes": 296,
-      "minorMin": 296,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Piccadilly Line: Minor delays between Hammersmith and Arnos Grove eastbound only while we conduct a track inspection at King's Cross. GOOD SERVICE on the rest of the line. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-18T13:45:16.943Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-18T18:41:10.506Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Uxbridge → Cockfosters",
-        "Heathrow Terminal 4 → Cockfosters",
-        "Heathrow Terminal 5 → Cockfosters"
-      ]
-    },
-    {
-      "line": "bakerloo",
-      "lineName": "Bakerloo",
-      "cause": "train-fault",
-      "planned": false,
-      "start": "2026-12-18T12:10:14.383Z",
-      "end": "2026-12-18T18:41:10.506Z",
-      "minutes": 391,
-      "minorMin": 67,
-      "severeMin": 324,
-      "suspendedMin": 0,
-      "worstSev": 6,
-      "peakAfterMin": 67,
-      "reason": "Bakerloo Line: Minor delays due to train cancellations. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-18T12:10:14.383Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-18T13:17:16.702Z",
-          "sev": 6
-        },
-        {
-          "t": "2026-12-18T18:41:10.506Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Harrow & Wealdstone → Elephant & Castle",
-        "Elephant & Castle → Harrow & Wealdstone"
-      ]
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-21T10:41:46.643Z",
+    "generatedAt": "2026-12-21T22:39:36.271Z",
     "days": 151,
-    "servicesSeen": 702171,
-    "cellsReady": 9471,
+    "servicesSeen": 703582,
+    "cellsReady": 10211,
     "worst": [
       {
         "crs": "RMD",
