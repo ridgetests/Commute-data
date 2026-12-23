@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T13:02:57.868Z",
+  "generatedAt": "2026-12-23T18:45:30.376Z",
   "rail": {
     "servicesTracked": 36750,
     "modelled": 10031,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-23T13:01:55.358Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 344
     },
     "tfl": {
       "tz": "UTC",
@@ -957,24 +957,24 @@
             0,
             0,
             0,
-            0,
-            0,
+            198,
+            162,
             0,
             0,
             0,
             0,
             0
           ],
-          "covered": 2
+          "covered": 4
         }
       ],
-      "lastRecord": "2026-12-23T10:02:02.737Z",
-      "minutesSinceLast": 181
+      "lastRecord": "2026-12-23T18:40:34.605Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 41025,
-    "usable": 10480,
+    "cells": 41380,
+    "usable": 10583,
     "ready": true,
     "examples": [
       {
@@ -1030,28 +1030,28 @@
   "coverage": {
     "days": 165,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-23T10:06:49.753Z",
-    "events": 20739,
-    "incidents": 2220,
-    "unplanned": 2148,
+    "lastEvent": "2026-12-23T18:19:17.454Z",
+    "events": 20763,
+    "incidents": 2222,
+    "unplanned": 2150,
     "planned": 72,
-    "runObservations": 1029874,
-    "modelCells": 193792
+    "runObservations": 1045371,
+    "modelCells": 197859
   },
   "storage": {
-    "eventsBytes": 8100984,
+    "eventsBytes": 8107622,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 42962169,
-    "perDayBytes": 327410
+    "crowdingBytes": 43007985,
+    "perDayBytes": 327728
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
-      "have": 977,
+      "have": 978,
       "need": 20,
-      "perDay": 5.92,
+      "perDay": 5.93,
       "ready": true,
       "etaDays": [
         0,
@@ -1119,7 +1119,7 @@
     {
       "cause": "customer-incident",
       "feature": "Customer taken ill — “is it worth waiting?”",
-      "have": 77,
+      "have": 78,
       "need": 20,
       "perDay": 0.47,
       "ready": true,
@@ -1232,92 +1232,92 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 155340,
+      "n": 157623,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 102500,
+      "n": 104007,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 101692,
+      "n": 103326,
       "ready": true
     },
     {
       "line": "central",
-      "n": 99870,
+      "n": 101659,
       "ready": true
     },
     {
       "line": "district",
-      "n": 95449,
+      "n": 97188,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 87097,
+      "n": 88333,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 63646,
+      "n": 64325,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 55663,
+      "n": 56139,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 54612,
+      "n": 55242,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 47929,
+      "n": 48622,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 43701,
+      "n": 44661,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 41021,
+      "n": 41745,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 26803,
+      "n": 27166,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 23516,
+      "n": 23865,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 19354,
+      "n": 19612,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 10863,
+      "n": 11006,
       "ready": true
     },
     {
       "line": "waterloo-city",
-      "n": 415,
+      "n": 442,
       "ready": false
     },
     {
       "line": "liberty",
-      "n": 402,
+      "n": 409,
       "ready": false
     }
   ],
@@ -1330,9 +1330,9 @@
   },
   "windows": {
     "today": {
-      "incidents": 2,
-      "unplanned": 2,
-      "minorMin": 130,
+      "incidents": 4,
+      "unplanned": 4,
+      "minorMin": 162,
       "severeMin": 0,
       "suspendedMin": 0,
       "worstLine": "Central"
@@ -1340,15 +1340,15 @@
     "week": {
       "incidents": 67,
       "unplanned": 66,
-      "minorMin": 11691,
-      "severeMin": 7133,
+      "minorMin": 10861,
+      "severeMin": 6635,
       "suspendedMin": 754,
       "worstLine": "Central"
     },
     "all": {
-      "incidents": 2220,
-      "unplanned": 2148,
-      "minorMin": 411972,
+      "incidents": 2222,
+      "unplanned": 2150,
+      "minorMin": 412004,
       "severeMin": 193136,
       "suspendedMin": 63927,
       "worstLine": "Central"
@@ -1430,11 +1430,11 @@
     {
       "line": "Bakerloo",
       "lineId": "bakerloo",
-      "incidents": 117,
-      "minorMin": 19536,
+      "incidents": 118,
+      "minorMin": 19566,
       "severeMin": 14447,
       "suspendedMin": 3693,
-      "medianMin": 200
+      "medianMin": 197
     },
     {
       "line": "Northern",
@@ -1457,11 +1457,11 @@
     {
       "line": "Hammersmith & City",
       "lineId": "hammersmith-city",
-      "incidents": 144,
-      "minorMin": 22207,
+      "incidents": 145,
+      "minorMin": 22209,
       "severeMin": 10875,
       "suspendedMin": 1231,
-      "medianMin": 160
+      "medianMin": 154
     },
     {
       "line": "Windrush (Overground · Highbury–New Cross/Croydon/Crystal Palace)",
@@ -1528,6 +1528,76 @@
     }
   ],
   "recent": [
+    {
+      "line": "bakerloo",
+      "lineName": "Bakerloo",
+      "cause": "customer-incident",
+      "planned": false,
+      "start": "2026-12-23T17:49:16.234Z",
+      "end": "2026-12-23T18:19:17.454Z",
+      "minutes": 30,
+      "minorMin": 30,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Bakerloo Line: Minor delays between Stonebridge Park and Harrow & Wealdstone due to an earlier customer incident at Willesden Junction. GOOD SERVICE on the rest of the line. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-23T17:49:16.234Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-23T18:19:17.454Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Harrow & Wealdstone → Elephant & Castle",
+        "Elephant & Castle → Harrow & Wealdstone"
+      ]
+    },
+    {
+      "line": "hammersmith-city",
+      "lineName": "Hammersmith & City",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-23T17:04:54.223Z",
+      "end": "2026-12-23T17:06:54.637Z",
+      "minutes": 2,
+      "minorMin": 2,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Hammersmith and City Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-23T17:04:54.223Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-23T17:06:54.637Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Barking → Hammersmith (H&C Line)",
+        "Hammersmith (H&C Line) → Barking"
+      ]
+    },
     {
       "line": "central",
       "lineName": "Central",
@@ -2436,80 +2506,6 @@
       "segments": [
         "Walthamstow Central → Brixton",
         "Brixton → Walthamstow Central"
-      ]
-    },
-    {
-      "line": "windrush",
-      "lineName": "Windrush (Overground · Highbury–New Cross/Croydon/Crystal Palace)",
-      "cause": "signal-failure",
-      "planned": false,
-      "start": "2026-12-19T22:28:33.220Z",
-      "end": "2026-12-20T00:33:22.260Z",
-      "minutes": 125,
-      "minorMin": 0,
-      "severeMin": 125,
-      "suspendedMin": 0,
-      "worstSev": 6,
-      "peakAfterMin": 0,
-      "reason": "Windrush Line: Severe delays between Surrey Quays and Clapham Junction while we fix a signal failure at Denmark Hill. GOOD SERVICE on the rest of the line.  ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-19T22:28:33.220Z",
-          "sev": 6
-        },
-        {
-          "t": "2026-12-20T00:33:22.260Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Clapham Junction → Highbury & Islington",
-        "Highbury & Islington → Clapham Junction"
-      ]
-    },
-    {
-      "line": "hammersmith-city",
-      "lineName": "Hammersmith & City",
-      "cause": "train-fault",
-      "planned": false,
-      "start": "2026-12-19T18:13:08.722Z",
-      "end": "2026-12-20T00:33:22.260Z",
-      "minutes": 380,
-      "minorMin": 380,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Hammersmith and City Line: Minor delays due to train cancellations. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-19T18:13:08.722Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-19T20:58:22.849Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-20T00:33:22.260Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Barking → Hammersmith (H&C Line)",
-        "Hammersmith (H&C Line) → Barking"
       ]
     }
   ],
