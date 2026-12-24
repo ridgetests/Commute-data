@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:23:14.702Z",
+  "generatedAt": "2026-12-24T15:07:29.312Z",
   "rail": {
     "servicesTracked": 37022,
     "modelled": 9975,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-24T10:22:12.432Z",
-      "minutesSinceLast": 1
+      "minutesSinceLast": 285
     },
     "tfl": {
       "tz": "UTC",
@@ -953,9 +953,9 @@
             0,
             0,
             0,
-            0,
-            0,
-            0,
+            126,
+            216,
+            18,
             0,
             0,
             0,
@@ -965,16 +965,16 @@
             0,
             0
           ],
-          "covered": 1
+          "covered": 3
         }
       ],
-      "lastRecord": "2026-12-24T06:52:46.471Z",
-      "minutesSinceLast": 210
+      "lastRecord": "2026-12-24T15:02:33.272Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 41404,
-    "usable": 10444,
+    "cells": 41643,
+    "usable": 10510,
     "ready": true,
     "examples": [
       {
@@ -1030,20 +1030,20 @@
   "coverage": {
     "days": 166,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-24T06:30:39.864Z",
-    "events": 20808,
+    "lastEvent": "2026-12-24T14:50:22.315Z",
+    "events": 20829,
     "incidents": 2226,
     "unplanned": 2154,
     "planned": 72,
-    "runObservations": 1037002,
-    "modelCells": 198732
+    "runObservations": 1051115,
+    "modelCells": 202030
   },
   "storage": {
-    "eventsBytes": 8118125,
+    "eventsBytes": 8125913,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 43101535,
-    "perDayBytes": 326380
+    "crowdingBytes": 43158110,
+    "perDayBytes": 326768
   },
   "readiness": [
     {
@@ -1232,92 +1232,92 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 156539,
+      "n": 158539,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 103093,
+      "n": 104598,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 102602,
+      "n": 104210,
       "ready": true
     },
     {
       "line": "central",
-      "n": 100673,
+      "n": 102300,
       "ready": true
     },
     {
       "line": "district",
-      "n": 96821,
+      "n": 98328,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 87441,
+      "n": 88329,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 63785,
+      "n": 64516,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 55632,
+      "n": 56176,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 54966,
+      "n": 55602,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 47969,
+      "n": 48534,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 44047,
+      "n": 44830,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 41400,
+      "n": 42079,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 26936,
+      "n": 27219,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 23887,
+      "n": 24258,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 19478,
+      "n": 19699,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 10893,
+      "n": 11037,
       "ready": true
     },
     {
       "line": "waterloo-city",
-      "n": 437,
+      "n": 447,
       "ready": false
     },
     {
       "line": "liberty",
-      "n": 404,
+      "n": 415,
       "ready": false
     }
   ],
@@ -1338,11 +1338,11 @@
       "worstLine": "Metropolitan"
     },
     "week": {
-      "incidents": 58,
-      "unplanned": 58,
-      "minorMin": 8017,
-      "severeMin": 6937,
-      "suspendedMin": 741,
+      "incidents": 52,
+      "unplanned": 52,
+      "minorMin": 7869,
+      "severeMin": 5632,
+      "suspendedMin": 720,
       "worstLine": "Central"
     },
     "all": {
@@ -2479,10 +2479,10 @@
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-24T01:30:49.475Z",
-    "days": 153,
-    "servicesSeen": 711605,
-    "cellsReady": 10050,
+    "generatedAt": "2026-12-24T10:28:25.651Z",
+    "days": 154,
+    "servicesSeen": 713150,
+    "cellsReady": 10656,
     "worst": [
       {
         "crs": "RMD",
@@ -2492,6 +2492,17 @@
         "n": 3.4,
         "p50Late": 0,
         "p90Late": 195,
+        "cancelPct": 0,
+        "unknownPct": 0
+      },
+      {
+        "crs": "STP",
+        "std": "09:31",
+        "destination": "Paris Nord",
+        "dayType": "wd",
+        "n": 3.5,
+        "p50Late": 0,
+        "p90Late": 96,
         "cancelPct": 0,
         "unknownPct": 0
       },
@@ -2602,17 +2613,6 @@
         "n": 4.5,
         "p50Late": 4,
         "p90Late": 70,
-        "cancelPct": 0,
-        "unknownPct": 0
-      },
-      {
-        "crs": "PAD",
-        "std": "15:04",
-        "destination": "Abbey Wood",
-        "dayType": "wd",
-        "n": 4.1,
-        "p50Late": 3,
-        "p90Late": 69,
         "cancelPct": 0,
         "unknownPct": 0
       }
