@@ -41,23 +41,26 @@ export type LiftFeed =
   // means "all lifts working", and that is a claim we cannot make.
   | { ok: false; reason: string; fetchedAt: number };
 
+// WHAT TfL ACTUALLY SENDS (v2): a list of
+//   { stationUniqueId, disruptedLiftUniqueIds: [...], message }
+// one record per station, possibly several lifts. The first version of this file
+// guessed other field names, matched nothing, and dropped every broken lift for
+// five months while logging "0 changes". So a record we cannot read is now an
+// ERROR: it must never look like "all lifts working".
 export function parseLifts(raw: any): LiftOutage[] {
-  const list = Array.isArray(raw) ? raw : (raw?.disruptions ?? []);
-  return list
-    .map((d: any) => {
-      const naptan = String(d.icsCode ?? d.naptanCode ?? d.stopPointId ?? d.id ?? '');
-      const station = String(d.stationName ?? d.commonName ?? d.name ?? '');
-      const lift = String(d.liftName ?? d.description ?? d.title ?? 'Lift');
-      if (!naptan && !station) return null;
-      return {
-        naptan,
-        station,
-        lift,
-        message: d.message ? String(d.message) : undefined,
-        since: d.outageStartArea ?? d.startDate ?? undefined,
-      } as LiftOutage;
-    })
-    .filter((x: LiftOutage | null): x is LiftOutage => Boolean(x));
+  const list = Array.isArray(raw) ? raw : raw?.disruptions;
+  if (!Array.isArray(list)) throw new Error('lift feed: not a list');
+  return list.flatMap((d: any): LiftOutage[] => {
+    const naptan = String(d?.stationUniqueId ?? d?.icsCode ?? d?.naptanCode ?? d?.stopPointId ?? '');
+    const station = String(d?.stationName ?? d?.commonName ?? '');
+    if (!naptan && !station) {
+      throw new Error(`lift feed: unreadable record, fields: ${Object.keys(d ?? {}).join(', ')}`);
+    }
+    const message = d.message ? String(d.message) : undefined;
+    const ids: string[] = Array.isArray(d.disruptedLiftUniqueIds) && d.disruptedLiftUniqueIds.length
+      ? d.disruptedLiftUniqueIds.map(String) : [String(d.liftName ?? 'Lift')];
+    return ids.map((lift) => ({ naptan, station, lift, message, since: d.startDate ?? undefined }));
+  });
 }
 
 // Fingerprint for the event log: write only when the set of broken lifts changes.
@@ -70,12 +73,15 @@ export interface LiftEvent {
   lift: string;
   state: 'out' | 'restored';
   message?: string;
+  // true = already broken when this run started looking, so the start time is unknown.
+  alreadyOut?: boolean;
 }
 
 export function diffLifts(
   prev: Map<string, LiftOutage>,
   next: LiftOutage[],
   now: Date,
+  firstLook = false,
 ): LiftEvent[] {
   const out: LiftEvent[] = [];
   const seen = new Set<string>();
@@ -87,6 +93,7 @@ export function diffLifts(
       out.push({
         t: now.toISOString(), station: o.station, naptan: o.naptan,
         lift: o.lift, state: 'out', message: o.message,
+        ...(firstLook ? { alreadyOut: true } : {}),
       });
     }
   }

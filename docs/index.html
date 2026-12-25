@@ -198,8 +198,11 @@ const when = (iso) => new Date(iso).toLocaleString('en-GB',
 const mb = (b) => b >= 1e6 ? (b/1e6).toFixed(1)+' MB' : (b/1e3).toFixed(0)+' KB';
 
 fetch('summary.json?'+Date.now()).then(r=>r.json()).then(render)
-  .catch(()=>{ $('readiness').innerHTML =
-    '<div class="empty">No summary yet. The archiver writes one after its first run.</div>'; });
+  .catch((e)=>{ console.error(e);
+    // Say it broke. Never overwrite good panels, and never claim there is no data.
+    const n=document.createElement('div'); n.className='empty';
+    n.textContent='Part of this page failed to load: '+(e&&e.message||e);
+    $('readiness').before(n); });
 
 function render(d){
   const c = d.coverage;
@@ -243,9 +246,9 @@ function render(d){
       <div>
         <div class="rd-f">${r.ready?'✅':'⚠️'} ${r.feature}</div>
         <div class="rd-s">
-          <b>${r.have} of ~${r.need} incidents</b> · arriving ${r.perDay}/day
+          <b>${r.have} seen start to finish</b> (need ${r.need})${r.logged!=null?` · ${r.logged} logged`:''}
           ${r.ready && r.medianMin!=null
-            ? ` · median <b class="mono">${r.medianMin} min</b>, 9-in-10 under <b class="mono">${r.p90Min} min</b>`
+            ? ` · median <b class="mono">${r.medianMin} min</b>, ${r.p90Min!=null?`9-in-10 under <b class="mono">${r.p90Min} min</b>`:'worst case not known yet'}`
             : ' · not enough to trust a median yet'}
         </div>
         <div class="bar"><span style="width:${pct}%"></span></div>
@@ -471,30 +474,6 @@ function render(d){
       ${i.reason ? `<div class="why">“${i.reason}”</div>` : ''}
     </div>`;
   }).join('') : '<div class="empty">No completed incidents yet.</div>';
-
-  // ---- BY LINE ----
-  const wl = d.worstLines || [];
-  const maxTot = Math.max(1, ...wl.map(l=>l.suspendedMin+l.severeMin+l.minorMin));
-  $('lines').innerHTML = wl.length ? `<table>
-    <tr><th>Line</th><th>Incidents</th><th>Median</th><th style="text-align:left;padding-left:18px">Severity split</th></tr>
-    ${wl.map(l=>{
-      const tot = l.suspendedMin+l.severeMin+l.minorMin;
-      const w = 110*tot/maxTot;
-      return `<tr>
-        <td>${l.line}</td>
-        <td class="n">${l.incidents}</td>
-        <td class="n">${l.medianMin} min</td>
-        <td style="text-align:left;padding-left:18px">
-          <span class="sbar" style="width:${Math.max(12,w)}px">
-            <i style="background:var(--red);flex:${l.suspendedMin||0}"></i>
-            <i style="background:var(--amber);flex:${l.severeMin||0}"></i>
-            <i style="background:rgba(233,162,59,.4);flex:${l.minorMin||0}"></i>
-          </span>
-          <span class="n" style="margin-left:9px;font-size:11.5px">${tot} min</span>
-        </td>
-      </tr>`;
-    }).join('')}
-  </table>` : '<div class="empty">Nothing to rank yet.</div>';
 
   // ---- STORAGE ----
   const s = d.storage || {};
