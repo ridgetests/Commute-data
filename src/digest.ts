@@ -2,6 +2,7 @@ import { readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, statSy
 import { join } from 'node:path';
 import { loadModel, statsFor, percentile, type RunModel } from './model';
 import { classify, isPlanned } from './taxonomy';
+import { watches, recovery, type Watch } from './recovery';
 import { loadPlatformModel, predictions, benchmark } from './platformModel';
 import { loadHeadwayModel, percentile as hwPercentile } from './headway';
 
@@ -396,21 +397,31 @@ function main() {
     byCause.set(i.cause, l);
   }
 
+  // HOW LONG THEY LAST comes only from disruptions we watched start (recovery.ts).
+  // The crowding log is the heartbeat: it says when the collector was alive.
+  const heartbeats = readJsonl<{ t?: string }>('crowding')
+    .map((r) => r.t).filter((t): t is string => Boolean(t));
+  const watched = watches(events, heartbeats, isDisruption)
+    .filter((w) => !isPlanned((w.event as Event).reason));
+  const recoveryWhere = (pick: (w: Watch) => boolean) => recovery(watched.filter(pick));
+
   const readiness = [...byCause.entries()].map(([cause, list]) => {
-    const n = list.length;
+    const seen = recoveryWhere((w) => (classify((w.event as Event).reason) ?? 'other') === cause);
+    // Only a disruption seen from start to finish counts towards the bar.
+    const n = seen.ended;
     const perDay = n / nDays;
     const eta = forecastDays(Math.max(0, MIN_INCIDENTS - n), perDay);
-    const mins = list.map((i) => i.minutes);
     return {
       cause,
       feature: FEATURE[cause] ?? cause,
       have: n,
+      logged: list.length,
       need: MIN_INCIDENTS,
       perDay: Number(perDay.toFixed(2)),
       ready: n >= MIN_INCIDENTS,
       etaDays: eta,
-      medianMin: n ? median(mins) : null,
-      p90Min: n ? quantile(mins, 0.9) : null,
+      medianMin: seen.medianMin,
+      p90Min: seen.p90Min,
     };
   }).sort((a, b) => (a.ready === b.ready ? b.have - a.have : a.ready ? -1 : 1));
 
@@ -660,7 +671,10 @@ function main() {
         minorMin: list.reduce((a, b) => a + b.minorMin, 0),
         severeMin: list.reduce((a, b) => a + b.severeMin, 0),
         suspendedMin: list.reduce((a, b) => a + b.suspendedMin, 0),
-        medianMin: median(list.map((i) => i.minutes)),
+        ...(() => {
+          const r = recoveryWhere((w) => w.event.line === line);
+          return { seenToEnd: r.ended, medianMin: r.ended >= MIN_INCIDENTS ? r.medianMin : null };
+        })(),
       };
     }).sort((a, b) =>
       (b.suspendedMin * 3 + b.severeMin * 2 + b.minorMin)

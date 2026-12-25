@@ -62,6 +62,8 @@ async function main() {
   const prevLifts = new Map<string, LiftOutage>();
   let liftEvents = 0;
   let liftFailures = 0;
+  let liftReads = 0;
+  let liftError = '';
   const LIFT_EVERY = Number(process.env.LIFT_EVERY_POLLS ?? 5);
   // Crowding moves slowly; TfL's own live feed updates every 5 min. Match it.
   const CROWD_EVERY = Number(process.env.CROWD_EVERY_POLLS ?? 5);
@@ -139,12 +141,14 @@ async function main() {
           try { raw = await get(LIFTS_V2.replace('https://api.tfl.gov.uk', '')); }
           catch { raw = await get(LIFTS_V1.replace('https://api.tfl.gov.uk', '')); }
           const outages = parseLifts(raw);
-          const evts = diffLifts(prevLifts, outages, new Date());
+          const evts = diffLifts(prevLifts, outages, new Date(), liftReads === 0);
+          liftReads++;
           if (evts.length) { write('lifts', evts); liftEvents += evts.length; }
           prevLifts.clear();
           for (const o of outages) prevLifts.set(`${o.naptan || o.station}~${o.lift}`, o);
-        } catch {
+        } catch (e) {
           liftFailures++;
+          liftError = (e as Error).message;
         }
       }
 
@@ -188,8 +192,9 @@ async function main() {
     JSON.stringify(exportHeadways(hw)),
   );
   console.log(`Headways: +${hwAdded} gaps → ${Object.keys(hw.cells).length} cells`);
-  console.log(`Lifts: ${liftEvents} change(s)` +
-    (liftFailures ? ` · ⚠️ ${liftFailures} failed calls (endpoint is flaky)` : ''));
+  console.log(`Lifts: ${liftReads} good reads · ${prevLifts.size} out now · ${liftEvents} change(s)` +
+    (liftFailures ? ` · ⚠️ ${liftFailures} failed (last: ${liftError})` : ''));
+  if (liftReads === 0) console.log('::warning::Lifts: not one good read this run. Lift data is being lost.');
 
   // ---- RAW: cold archive, object storage, never git. ----
   const stamp = new Date().toISOString().slice(0, 13);
