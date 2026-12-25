@@ -39,13 +39,20 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write   # lets a finished run start the next one
 
 jobs:
   rail:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 355
     steps:
+      - run: echo "STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      # ref: main = the tip when the run STARTS, not when it was queued. A run
+      # that waited in the queue would otherwise load an old model and overwrite
+      # what the previous run learned.
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -55,7 +62,7 @@ jobs:
         run: npx tsx src/railPoll.ts
         env:
           RAIL_API_KEY: ${{ secrets.RAIL_API_KEY }}
-          RUN_MINUTES: "100"
+          RUN_MINUTES: "320"   # GitHub kills a job at 360; leaves room to save
           POLL_SECONDS: "60"
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -84,3 +91,22 @@ jobs:
             git pull --rebase -X theirs && git push && break
             git rebase --abort 2>/dev/null || true
           done
+
+      # THE RELAY. GitHub's scheduler starts only 1-5 of the 12 runs a day we ask
+      # for (measured Aug-Dec 2026: 27% of the clock recorded), so each run
+      # starts the next one itself. The schedule above is only the safety net
+      # that restarts a broken chain. Must stay LAST: the next run has to see
+      # this run's pushed data. A run that died in under 30 min does not hand
+      # over, so a dead key cannot spin in a tight loop.
+      # TO STOP IT: Actions tab -> this workflow -> "..." -> Disable workflow.
+      - name: Hand over to the next run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ran=$(( ($(date +%s) - STARTED) / 60 ))
+          if [ "$ran" -lt 30 ]; then
+            echo "Only ran ${ran} min - not handing over; the schedule will retry."
+            exit 0
+          fi
+          gh workflow run rail.yml --repo "$GITHUB_REPOSITORY" --ref main
