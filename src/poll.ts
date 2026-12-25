@@ -4,6 +4,7 @@ import { toStates, diff, type LineState } from './events';
 import { RunTracker, toPredictions } from './runtimes';
 import { toCrowdSample, shouldRecord, CROWD_STATIONS, type CrowdRecord } from './crowding';
 import { putRaw, sinkConfigured } from './sink';
+import { putRelease } from './release';
 import { refreshBankHolidays } from './calendar';
 import { LIFTS_V2, LIFTS_V1, parseLifts, diffLifts, type LiftOutage } from './lifts';
 import { loadHeadwayModel, mergeHeadways, saveHeadwayModel,
@@ -196,14 +197,17 @@ async function main() {
     (liftFailures ? ` · ⚠️ ${liftFailures} failed (last: ${liftError})` : ''));
   if (liftReads === 0) console.log('::warning::Lifts: not one good read this run. Lift data is being lost.');
 
-  // ---- RAW: cold archive, object storage, never git. ----
-  const stamp = new Date().toISOString().slice(0, 13);
-  const r = await putRaw(`raw/runtimes/${stamp}.jsonl.gz`, rawRuns);
-  const rp = await putRaw(`raw/platforms/${stamp}.jsonl.gz`, rawPlatforms);
-  console.log(`Raw: ${((r.bytes + rp.bytes) / 1e6).toFixed(2)} MB → ${r.where}`);
-  if (!sinkConfigured()) {
-    console.log('  ⚠️  Set R2_ACCOUNT_ID / R2_ACCESS_KEY_ID / R2_SECRET_ACCESS_KEY / R2_BUCKET');
-    console.log('     to keep the raw archive. The model is safe either way.');
+  // ---- RAW: kept as GitHub release files (free, outside git history), or in R2
+  //      if someone sets that up. TfL data only: see release.ts. ----
+  const endedAt = new Date();
+  const stamp = endedAt.toISOString().slice(0, 13);
+  const keep = (kind: string, rows: unknown[]) => (sinkConfigured()
+    ? putRaw(`raw/${kind}/${stamp}.jsonl.gz`, rows)
+    : putRelease(kind, rows, endedAt));
+  for (const [kind, rows] of [['runtimes', rawRuns], ['platforms', rawPlatforms]] as const) {
+    const r = await keep(kind, rows);
+    console.log(`Raw ${kind}: ${rows.length} records, ${(r.bytes / 1e6).toFixed(2)} MB → ${r.where}`);
+    if (!r.ok) console.log(`::warning::Raw ${kind} records were lost this run: ${r.where}`);
   }
 
   console.log(`\nDone. ${polls} polls · ${events} events · ${runs} run times · ` +

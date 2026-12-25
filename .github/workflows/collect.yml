@@ -42,6 +42,8 @@ jobs:
         run: npx tsx src/poll.ts
         env:
           TFL_APP_KEY: ${{ secrets.TFL_APP_KEY }}
+          # Lets the run save its raw records as release files on this repo.
+          GITHUB_TOKEN: ${{ github.token }}
           # Cold archive. Without these the run still works — the MODEL is always
           # written to the repo — but the raw movements are discarded rather than
           # kept for future re-analysis.
