@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:44:16.664Z",
+  "generatedAt": "2026-12-25T15:53:53.387Z",
   "rail": {
     "servicesTracked": 37408,
     "modelled": 10068,
@@ -536,7 +536,7 @@
         }
       ],
       "lastRecord": "2026-12-25T00:14:01.912Z",
-      "minutesSinceLast": 390
+      "minutesSinceLast": 940
     },
     "tfl": {
       "tz": "UTC",
@@ -950,12 +950,12 @@
             0,
             0,
             0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
+            108,
+            216,
+            216,
+            216,
+            216,
+            180,
             0,
             0,
             0,
@@ -965,15 +965,15 @@
             0,
             0
           ],
-          "covered": 1
+          "covered": 7
         }
       ],
-      "lastRecord": "2026-12-25T06:39:23.758Z",
+      "lastRecord": "2026-12-25T15:48:52.622Z",
       "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 41510,
+    "cells": 41512,
     "usable": 10314,
     "ready": true,
     "examples": [
@@ -1030,138 +1030,87 @@
   "coverage": {
     "days": 167,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-25T05:04:09.207Z",
-    "events": 20918,
+    "lastEvent": "2026-12-25T10:32:54.451Z",
+    "events": 20937,
     "incidents": 2231,
     "unplanned": 2159,
     "planned": 72,
-    "runObservations": 1031051,
-    "modelCells": 197295
+    "runObservations": 1031083,
+    "modelCells": 197323
   },
   "storage": {
-    "eventsBytes": 8173162,
+    "eventsBytes": 8187210,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 43370183,
-    "perDayBytes": 326364
+    "crowdingBytes": 43730550,
+    "perDayBytes": 328606
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
-      "have": 982,
+      "have": 203,
+      "logged": 982,
       "need": 20,
-      "perDay": 5.88,
+      "perDay": 1.22,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 232,
-      "p90Min": 749
+      "medianMin": 84,
+      "p90Min": null
     },
     {
       "cause": "signal-failure",
       "feature": "Signal failure — “how long will this last?”",
-      "have": 416,
+      "have": 102,
+      "logged": 416,
       "need": 20,
-      "perDay": 2.49,
+      "perDay": 0.61,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 191,
-      "p90Min": 737
+      "medianMin": 75,
+      "p90Min": null
     },
     {
       "cause": "other",
       "feature": "Unclassified disruption",
-      "have": 334,
+      "have": 91,
+      "logged": 334,
       "need": 20,
-      "perDay": 2,
+      "perDay": 0.54,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 143,
-      "p90Min": 918
+      "medianMin": 63,
+      "p90Min": null
     },
     {
       "cause": "fire-alert",
       "feature": "Fire alert — “is it worth waiting?”",
-      "have": 140,
+      "have": 53,
+      "logged": 140,
       "need": 20,
-      "perDay": 0.84,
+      "perDay": 0.32,
       "ready": true,
       "etaDays": [
         0,
         0
       ],
-      "medianMin": 94,
-      "p90Min": 691
-    },
-    {
-      "cause": "trespass",
-      "feature": "Trespass — “is it worth waiting?”",
-      "have": 82,
-      "need": 20,
-      "perDay": 0.49,
-      "ready": true,
-      "etaDays": [
-        0,
-        0
-      ],
-      "medianMin": 91,
-      "p90Min": 525
+      "medianMin": 50,
+      "p90Min": null
     },
     {
       "cause": "customer-incident",
       "feature": "Customer taken ill — “is it worth waiting?”",
-      "have": 78,
-      "need": 20,
-      "perDay": 0.47,
-      "ready": true,
-      "etaDays": [
-        0,
-        0
-      ],
-      "medianMin": 68,
-      "p90Min": 451
-    },
-    {
-      "cause": "security-alert",
-      "feature": "Security alert — “is it worth waiting?”",
-      "have": 41,
-      "need": 20,
-      "perDay": 0.25,
-      "ready": true,
-      "etaDays": [
-        0,
-        0
-      ],
-      "medianMin": 196,
-      "p90Min": 808
-    },
-    {
-      "cause": "power-failure",
-      "feature": "Power failure — “how long will this last?”",
-      "have": 27,
-      "need": 20,
-      "perDay": 0.16,
-      "ready": true,
-      "etaDays": [
-        0,
-        0
-      ],
-      "medianMin": 198,
-      "p90Min": 777
-    },
-    {
-      "cause": "obstruction",
-      "feature": "obstruction",
       "have": 23,
+      "logged": 78,
       "need": 20,
       "perDay": 0.14,
       "ready": true,
@@ -1169,13 +1118,14 @@
         0,
         0
       ],
-      "medianMin": 55,
-      "p90Min": 591
+      "medianMin": 44,
+      "p90Min": null
     },
     {
-      "cause": "staff-shortage",
-      "feature": "Staff shortage — “how long will this last?”",
-      "have": 22,
+      "cause": "trespass",
+      "feature": "Trespass — “is it worth waiting?”",
+      "have": 21,
+      "logged": 82,
       "need": 20,
       "perDay": 0.13,
       "ready": true,
@@ -1183,50 +1133,107 @@
         0,
         0
       ],
-      "medianMin": 651,
-      "p90Min": 1692
+      "medianMin": 84,
+      "p90Min": null
     },
     {
-      "cause": "weather",
-      "feature": "Weather — “how long will this last?”",
-      "have": 9,
+      "cause": "security-alert",
+      "feature": "Security alert — “is it worth waiting?”",
+      "have": 13,
+      "logged": 41,
       "need": 20,
-      "perDay": 0.05,
+      "perDay": 0.08,
       "ready": false,
       "etaDays": [
-        103,
-        305
+        34,
+        146
       ],
-      "medianMin": 795,
-      "p90Min": 3946
+      "medianMin": null,
+      "p90Min": null
     },
     {
-      "cause": "earlier-incident",
-      "feature": "Knock-on from an earlier incident",
-      "have": 3,
+      "cause": "power-failure",
+      "feature": "Power failure — “how long will this last?”",
+      "have": 6,
+      "logged": 27,
+      "need": 20,
+      "perDay": 0.04,
+      "ready": false,
+      "etaDays": [
+        219,
+        560
+      ],
+      "medianMin": null,
+      "p90Min": null
+    },
+    {
+      "cause": "obstruction",
+      "feature": "obstruction",
+      "have": 5,
+      "logged": 23,
+      "need": 20,
+      "perDay": 0.03,
+      "ready": false,
+      "etaDays": [
+        289,
+        713
+      ],
+      "medianMin": null,
+      "p90Min": null
+    },
+    {
+      "cause": "staff-shortage",
+      "feature": "Staff shortage — “how long will this last?”",
+      "have": 4,
+      "logged": 22,
       "need": 20,
       "perDay": 0.02,
       "ready": false,
       "etaDays": [
-        570,
-        1323
+        394,
+        942
       ],
-      "medianMin": 520,
-      "p90Min": 650
+      "medianMin": null,
+      "p90Min": null
     },
     {
-      "cause": "engineering",
-      "feature": "Engineering work",
-      "have": 2,
+      "cause": "weather",
+      "feature": "Weather — “how long will this last?”",
+      "have": 1,
+      "logged": 9,
       "need": 20,
       "perDay": 0.01,
       "ready": false,
       "etaDays": [
-        922,
-        2084
+        1979,
+        4367
       ],
-      "medianMin": 732,
-      "p90Min": 1201
+      "medianMin": null,
+      "p90Min": null
+    },
+    {
+      "cause": "earlier-incident",
+      "feature": "Knock-on from an earlier incident",
+      "have": 0,
+      "logged": 3,
+      "need": 20,
+      "perDay": 0,
+      "ready": false,
+      "etaDays": null,
+      "medianMin": null,
+      "p90Min": null
+    },
+    {
+      "cause": "engineering",
+      "feature": "Engineering work",
+      "have": 0,
+      "logged": 2,
+      "need": 20,
+      "perDay": 0,
+      "ready": false,
+      "etaDays": null,
+      "medianMin": null,
+      "p90Min": null
     }
   ],
   "runReadiness": [
@@ -1237,7 +1244,7 @@
     },
     {
       "line": "piccadilly",
-      "n": 102580,
+      "n": 102583,
       "ready": true
     },
     {
@@ -1287,7 +1294,7 @@
     },
     {
       "line": "bakerloo",
-      "n": 41299,
+      "n": 41328,
       "ready": true
     },
     {
@@ -1338,10 +1345,10 @@
       "worstLine": null
     },
     "week": {
-      "incidents": 51,
-      "unplanned": 51,
-      "minorMin": 8343,
-      "severeMin": 6861,
+      "incidents": 45,
+      "unplanned": 45,
+      "minorMin": 7185,
+      "severeMin": 6489,
       "suspendedMin": 1162,
       "worstLine": "Central"
     },
@@ -1362,7 +1369,8 @@
       "minorMin": 88479,
       "severeMin": 18718,
       "suspendedMin": 1490,
-      "medianMin": 390
+      "seenToEnd": 32,
+      "medianMin": null
     },
     {
       "line": "Metropolitan",
@@ -1371,7 +1379,8 @@
       "minorMin": 46044,
       "severeMin": 18519,
       "suspendedMin": 2409,
-      "medianMin": 95
+      "seenToEnd": 87,
+      "medianMin": 63
     },
     {
       "line": "Piccadilly",
@@ -1380,7 +1389,8 @@
       "minorMin": 14847,
       "severeMin": 12796,
       "suspendedMin": 12216,
-      "medianMin": 183
+      "seenToEnd": 36,
+      "medianMin": 85
     },
     {
       "line": "Victoria",
@@ -1389,7 +1399,8 @@
       "minorMin": 38798,
       "severeMin": 17733,
       "suspendedMin": 393,
-      "medianMin": 241
+      "seenToEnd": 24,
+      "medianMin": 113
     },
     {
       "line": "District",
@@ -1398,7 +1409,8 @@
       "minorMin": 29630,
       "severeMin": 14943,
       "suspendedMin": 4698,
-      "medianMin": 84
+      "seenToEnd": 60,
+      "medianMin": 53
     },
     {
       "line": "Mildmay (Overground · Richmond/Clapham Jn–Stratford)",
@@ -1407,7 +1419,8 @@
       "minorMin": 25099,
       "severeMin": 15576,
       "suspendedMin": 5358,
-      "medianMin": 240
+      "seenToEnd": 21,
+      "medianMin": 77
     },
     {
       "line": "Jubilee",
@@ -1416,7 +1429,8 @@
       "minorMin": 23726,
       "severeMin": 18498,
       "suspendedMin": 1378,
-      "medianMin": 245
+      "seenToEnd": 29,
+      "medianMin": 84
     },
     {
       "line": "Elizabeth line",
@@ -1425,7 +1439,8 @@
       "minorMin": 21644,
       "severeMin": 18755,
       "suspendedMin": 1873,
-      "medianMin": 212
+      "seenToEnd": 27,
+      "medianMin": null
     },
     {
       "line": "Bakerloo",
@@ -1434,7 +1449,8 @@
       "minorMin": 19566,
       "severeMin": 14447,
       "suspendedMin": 3693,
-      "medianMin": 197
+      "seenToEnd": 30,
+      "medianMin": 127
     },
     {
       "line": "Northern",
@@ -1443,7 +1459,8 @@
       "minorMin": 24712,
       "severeMin": 9626,
       "suspendedMin": 3175,
-      "medianMin": 140
+      "seenToEnd": 35,
+      "medianMin": 78
     },
     {
       "line": "Circle",
@@ -1452,7 +1469,8 @@
       "minorMin": 19967,
       "severeMin": 8277,
       "suspendedMin": 3893,
-      "medianMin": 162
+      "seenToEnd": 35,
+      "medianMin": 88
     },
     {
       "line": "Hammersmith & City",
@@ -1461,7 +1479,8 @@
       "minorMin": 22209,
       "severeMin": 10875,
       "suspendedMin": 1231,
-      "medianMin": 154
+      "seenToEnd": 32,
+      "medianMin": 68
     },
     {
       "line": "Windrush (Overground · Highbury–New Cross/Croydon/Crystal Palace)",
@@ -1470,7 +1489,8 @@
       "minorMin": 8998,
       "severeMin": 5864,
       "suspendedMin": 7615,
-      "medianMin": 219
+      "seenToEnd": 14,
+      "medianMin": null
     },
     {
       "line": "Suffragette (Overground · Gospel Oak–Barking Riverside)",
@@ -1479,7 +1499,8 @@
       "minorMin": 9417,
       "severeMin": 2387,
       "suspendedMin": 5422,
-      "medianMin": 119
+      "seenToEnd": 11,
+      "medianMin": null
     },
     {
       "line": "Weaver (Overground · Liverpool St–Chingford/Enfield/Cheshunt)",
@@ -1488,7 +1509,8 @@
       "minorMin": 5320,
       "severeMin": 4535,
       "suspendedMin": 4884,
-      "medianMin": 184
+      "seenToEnd": 7,
+      "medianMin": null
     },
     {
       "line": "Lioness (Overground · Euston–Watford)",
@@ -1497,7 +1519,8 @@
       "minorMin": 11709,
       "severeMin": 2189,
       "suspendedMin": 1480,
-      "medianMin": 140
+      "seenToEnd": 19,
+      "medianMin": null
     },
     {
       "line": "Waterloo & City",
@@ -1506,7 +1529,8 @@
       "minorMin": 960,
       "severeMin": 383,
       "suspendedMin": 2288,
-      "medianMin": 92
+      "seenToEnd": 4,
+      "medianMin": null
     },
     {
       "line": "DLR",
@@ -1515,7 +1539,8 @@
       "minorMin": 3686,
       "severeMin": 565,
       "suspendedMin": 403,
-      "medianMin": 46
+      "seenToEnd": 18,
+      "medianMin": null
     },
     {
       "line": "Liberty (Overground · Romford–Upminster)",
@@ -1524,7 +1549,8 @@
       "minorMin": 0,
       "severeMin": 45,
       "suspendedMin": 470,
-      "medianMin": 45
+      "seenToEnd": 1,
+      "medianMin": null
     }
   ],
   "recent": [
