@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pit wall — London Underground disruption archive</title>
+<title>Pit wall — can the app keep its promises?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -102,6 +102,22 @@
     white-space:nowrap;text-align:left}
   .cont-c{height:13px;border-radius:2px;background:rgba(255,255,255,.035)}
   .cont-c.gap{background:rgba(212,85,63,.22);box-shadow:inset 0 0 0 1px rgba(212,85,63,.7)}
+  /* THE PROMISE CARDS — the page's first answer. */
+  .pc{background:var(--panel);border-radius:16px;padding:18px 18px 16px;margin:0 0 14px}
+  .pc-h{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:500;line-height:1.25}
+  .pc-b{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+    padding:4px 11px;border-radius:99px;flex-shrink:0}
+  .pc-b.yes{background:rgba(78,158,122,.16);color:var(--green)}
+  .pc-b.part{background:rgba(233,162,59,.15);color:var(--amber)}
+  .pc-b.no{background:rgba(212,85,63,.16);color:var(--red)}
+  .pc-q{color:var(--amber);font-size:14px;margin:9px 0 2px}
+  .pc ul{list-style:none;margin:8px 0 0;padding:0}
+  .pc li{display:flex;gap:10px;font-size:14px;line-height:1.45;color:#C9C7C0;padding:4px 0}
+  .pc li i{font-style:normal;font-family:'IBM Plex Mono',monospace;width:12px;flex-shrink:0;text-align:center}
+  .pc li.y i{color:var(--green)} .pc li.p i{color:var(--amber)} .pc li.n i{color:var(--red)}
+  details.detail{margin-top:30px;border-top:1px solid var(--hair);padding-top:6px}
+  details.detail>summary{cursor:pointer;font-family:'IBM Plex Mono',monospace;font-size:12px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--grey);padding:14px 0;min-height:44px}
   footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--hair);
     font-size:11.5px;color:var(--dim);line-height:1.9}
   @media(max-width:560px){h1{font-size:21px}.rd{grid-template-columns:1fr}}
@@ -111,13 +127,15 @@
 <div class="wrap">
   <header>
     <div class="eyebrow">Pit wall</div>
-    <h1>What breaks on the Underground — and can we predict it yet?</h1>
-    <p class="sub">Not a museum. This page answers two questions: <b>what should I build
-      next</b>, and <b>is the data any good yet</b>. Everything here is measured from a
-      minute-resolution archive of the live network — none of it is published
-      retrospectively, so it only exists because it's being recorded.</p>
-    <div class="cov" id="cov"></div>
+    <h1>Can the app keep its promises?</h1>
+    <p class="sub" id="asof">One card per promise. Green tick: done. Amber: part done. Red cross: not yet.</p>
   </header>
+
+  <div id="promises"><div class="empty">Loading…</div></div>
+
+  <details class="detail">
+  <summary>The detail behind the cards</summary>
+  <div class="cov" id="cov"></div>
 
   <div class="tabs">
     <button class="tabbtn on" id="tb-tfl" onclick="showPane('tfl')">TfL &middot; Underground</button>
@@ -170,6 +188,7 @@
   </div>
   <h2>Storage</h2>
   <div id="storage"></div>
+  </details>
 
   <footer>
     Powered by TfL Open Data. Contains OS data © Crown copyright and database rights 2016.<br>
@@ -502,6 +521,111 @@ function render(d){
 .tag{border-color:rgba(255,255,255,.65)}
 </style>
 <script>
+// ---- THE PROMISE CARDS ----
+// Each line is a tick (y), part (p) or cross (n). Lines about the DATA are
+// worked out from the published files every time the page loads. Lines about
+// what the APP does are facts, written here by hand, as of APP_AS_OF.
+const APP_AS_OF = '26 Dec 2026';
+(async function promises(){
+  const get = (f) => fetch(f + '?' + Date.now()).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const [d, ps, rs] = await Promise.all([get('summary.json'), get('platform-score.json'), get('runtime-score.json')]);
+  const box = document.getElementById('promises');
+  if (!d) { box.innerHTML = '<div class="empty">The summary file did not load, so the cards cannot be filled in.</div>'; return; }
+  const num = (x) => Number(x).toLocaleString('en-GB');
+  const day = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const NAMES = { WAT: 'Waterloo', VIC: 'Victoria', LST: 'Liverpool Street', PAD: 'Paddington', KGX: "King's Cross",
+    EUS: 'Euston', STP: 'St Pancras', CHX: 'Charing Cross', MYB: 'Marylebone', LBG: 'London Bridge', CST: 'Cannon Street',
+    FST: 'Fenchurch Street', BFR: 'Blackfriars', CLJ: 'Clapham Junction', SRA: 'Stratford', VXH: 'Vauxhall',
+    ECR: 'East Croydon', WIM: 'Wimbledon', SUR: 'Surbiton', RMD: 'Richmond', EAD: 'Earlsfield', PUT: 'Putney', AON: 'Alton' };
+
+  // -- Data coming in: the last full day, and how stale the newest record is.
+  const feed = (name, c) => {
+    if (!c || !c.days || c.days.length < 2) return ['n', name + ': no record of what was collected'];
+    const hoursOld = Math.round((Date.now() - new Date(c.lastRecord).getTime()) / 3600000);
+    if (hoursOld > 12) return ['n', `${name}: nothing new for ${hoursOld} hours`];
+    const y = c.days[c.days.length - 2];
+    const txt = `${name}: ${y.covered} of ${c.serviceHours} daytime hours recorded on ${day(y.date)}`;
+    return [y.covered >= c.serviceHours - 1 ? 'y' : y.covered >= c.serviceHours / 2 ? 'p' : 'n', txt];
+  };
+  const tfl = feed('Underground', d.continuity && d.continuity.tfl);
+  const rail = feed('National Rail', d.continuity && d.continuity.rail);
+  const dataBadge = tfl[0] === 'y' && rail[0] === 'y' ? 'yes' : tfl[0] === 'n' && rail[0] === 'n' ? 'no' : 'part';
+
+  // -- Delay lengths: how many causes have enough finished incidents.
+  const causes = d.readiness || [];
+  const known = causes.filter((r) => r.ready && r.medianMin != null);
+  const delayLine = known.length
+    ? ['p', `How long a delay lasts: known for ${known.length} of ${causes.length} causes, not yet used by the app`]
+    : ['n', 'How long a delay lasts: not known for any cause yet'];
+
+  // -- Tube times scored against what the trains then did.
+  let t = { n: 0, in90: 0 };
+  for (const lines of Object.values((rs && rs.days) || {})) for (const x of Object.values(lines)) { t.n += x.n; t.in90 += x.in90; }
+  const pct90 = t.n ? Math.floor(100 * t.in90 / t.n) : 0;
+  const scoreLine = !rs ? ['n', 'Tube times: not scored against real trains yet']
+    : t.n < 2000 ? ['p', `Tube times: scoring has started. ${num(t.n)} trains checked, too few to judge`]
+    : [pct90 >= 88 ? 'y' : pct90 >= 80 ? 'p' : 'n',
+       `Tube times: ${pct90} in 100 trains came in within our slow-train time. The aim is 90 (${num(t.n)} checked)`];
+  const lines18 = d.runReadiness || [];
+  const linesReady = lines18.filter((r) => r.ready).length;
+
+  // -- Platforms scored.
+  let platLine = ['n', 'Usual platform: not scored against real days yet'], weakLine = null;
+  if (ps && ps.all && ps.all.spoke > 0) {
+    const r = Math.floor(100 * ps.all.right / ps.all.spoke);
+    platLine = [r >= 95 ? 'y' : r >= 85 ? 'p' : 'n', `Usual platform: right ${r} times in 100 (${num(ps.all.spoke)} trains checked)`];
+    const weak = Object.entries(ps.stations || {}).filter(([, x]) => x.spoke >= 500)
+      .map(([crs, x]) => [crs, Math.floor(100 * x.right / x.spoke)]).sort((a, b) => a[1] - b[1])[0];
+    if (weak && weak[1] < 90) weakLine = ['p', `Weakest station: ${NAMES[weak[0]] || weak[0]}, right ${weak[1]} times in 100`];
+  }
+  const lead = d.rail && d.rail.darwinLeadMin;
+  const beat = (d.leadTime && d.leadTime.n) || 0;
+  const gaps = (d.headway && d.headway.usable) || 0;
+
+  const cards = [
+    ['Data coming in', dataBadge, null, [tfl, rail]],
+    ['1. Stick or twist', 'part', '“Wait, or go another way?”', [
+      ['y', 'Both options side by side. Live in the app'],
+      delayLine,
+      ['n', 'What a delay costs your journey. The app guesses 8, 25 or 45 min'],
+    ]],
+    ['2. The surest route', 'part', '“Leave by 08:38 to be there by 9”', [
+      [linesReady === lines18.length && linesReady ? 'y' : 'p', `Train times measured on ${linesReady} of ${lines18.length} lines`],
+      [gaps ? 'y' : 'n', gaps ? `Waiting times measured at ${num(gaps)} platform-hours, and used to pick routes` : 'Waiting times not measured yet'],
+      ['y', 'Arrive-by: the app says when to leave. Live in the app'],
+      scoreLine,
+      ['n', 'No odds yet. “9 times in 10” needs a few weeks of scores'],
+    ]],
+    ['3. Platform before the board', 'part', '“Platform 5, not the usual 12”', [
+      ['y', 'Train tab shows the usual platform and how late each train runs. Live in the app'],
+      platLine,
+      ...(weakLine ? [weakLine] : []),
+      ...(lead ? [['p', `The boards give about ${Math.round(lead)} min of notice. That is the bar to beat`]] : []),
+      ['n', 'Not live yet, so no “not the usual platform” alert'],
+    ]],
+    ['4. Step-free you can trust', 'part', null, [
+      ['y', 'Broken lifts shown. Live in the app'],
+      ['n', 'Step-free unknown at 404 of 459 stations'],
+    ]],
+    ['5. Too full to board', 'no', '“Trains are bunching. Expect a queue”', [
+      [gaps ? 'p' : 'n', gaps ? 'Normal gap between trains is measured' : 'Normal gap between trains not measured yet'],
+      ['n', 'Not compared with the live gap yet'],
+    ]],
+    ['6. The story for the press', 'no', null, [
+      [beat ? 'p' : 'n', `Beating TfL to the news: ${beat} cases so far`],
+      ['n', 'Worst-lines table: totals still too high'],
+    ]],
+  ];
+  const MARK = { y: '✓', p: '~', n: '✕' }, WORD = { yes: 'YES', part: 'PART', no: 'NO' };
+  box.innerHTML = cards.map(([title, badge, quote, rows]) =>
+    `<div class="pc"><div class="pc-h"><span class="pc-b ${badge}">${WORD[badge]}</span><span>${title}</span></div>`
+    + (quote ? `<div class="pc-q">${quote}</div>` : '')
+    + `<ul>${rows.map(([k, text]) => `<li class="${k}"><i>${MARK[k]}</i><span>${text}</span></li>`).join('')}</ul></div>`).join('');
+  document.getElementById('asof').textContent = 'One card per promise. Data as of '
+    + new Date(d.generatedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
+    + '. What the app does, as of ' + APP_AS_OF + '.';
+})();
+
 function showPane(w){
   document.getElementById('pane-tfl').style.display=w==='tfl'?'':'none';
   document.getElementById('pane-rail').style.display=w==='rail'?'':'none';
