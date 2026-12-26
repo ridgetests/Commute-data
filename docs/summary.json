@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T08:11:40.158Z",
+  "generatedAt": "2026-12-26T13:37:48.620Z",
   "rail": {
     "servicesTracked": 36750,
     "modelled": 9296,
@@ -535,8 +535,8 @@
           "covered": 2
         }
       ],
-      "lastRecord": "2026-12-25T00:14:01.912Z",
-      "minutesSinceLast": 1918
+      "lastRecord": "2026-12-26T08:10:04.791Z",
+      "minutesSinceLast": 328
     },
     "tfl": {
       "tz": "UTC",
@@ -948,12 +948,12 @@
             216,
             216,
             216,
-            36,
-            0,
-            0,
-            0,
-            0,
-            0,
+            198,
+            216,
+            216,
+            216,
+            216,
+            126,
             0,
             0,
             0,
@@ -965,16 +965,16 @@
             0,
             0
           ],
-          "covered": 3
+          "covered": 8
         }
       ],
-      "lastRecord": "2026-12-26T08:08:37.456Z",
-      "minutesSinceLast": 3
+      "lastRecord": "2026-12-26T13:32:51.272Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 41178,
-    "usable": 10043,
+    "cells": 41998,
+    "usable": 10406,
     "ready": true,
     "examples": [
       {
@@ -1030,20 +1030,20 @@
   "coverage": {
     "days": 168,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-26T07:01:29.055Z",
-    "events": 21037,
-    "incidents": 2231,
+    "lastEvent": "2026-12-26T09:25:22.927Z",
+    "events": 21058,
+    "incidents": 2232,
     "unplanned": 2159,
-    "planned": 72,
-    "runObservations": 1002308,
-    "modelCells": 190485
+    "planned": 73,
+    "runObservations": 1030372,
+    "modelCells": 199535
   },
   "storage": {
-    "eventsBytes": 8246662,
+    "eventsBytes": 8257429,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 44604978,
-    "perDayBytes": 332209
+    "crowdingBytes": 44885132,
+    "perDayBytes": 333941
   },
   "readiness": [
     {
@@ -1239,27 +1239,27 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 150859,
+      "n": 156247,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 99578,
+      "n": 103938,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 98666,
+      "n": 101467,
       "ready": true
     },
     {
       "line": "central",
-      "n": 97086,
+      "n": 101040,
       "ready": true
     },
     {
       "line": "district",
-      "n": 93618,
+      "n": 95983,
       "ready": true
     },
     {
@@ -1269,32 +1269,32 @@
     },
     {
       "line": "windrush",
-      "n": 62002,
+      "n": 62812,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 53913,
+      "n": 55965,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 53086,
+      "n": 54346,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 46673,
+      "n": 47261,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 42270,
+      "n": 43674,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 40047,
+      "n": 41859,
       "ready": true
     },
     {
@@ -1304,7 +1304,7 @@
     },
     {
       "line": "circle",
-      "n": 23010,
+      "n": 24279,
       "ready": true
     },
     {
@@ -1319,7 +1319,7 @@
     },
     {
       "line": "waterloo-city",
-      "n": 425,
+      "n": 426,
       "ready": false
     },
     {
@@ -1337,27 +1337,27 @@
   },
   "windows": {
     "today": {
-      "incidents": 0,
+      "incidents": 1,
       "unplanned": 0,
       "minorMin": 0,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstLine": null
+      "severeMin": 25,
+      "suspendedMin": 119,
+      "worstLine": "Bakerloo"
     },
     "week": {
-      "incidents": 40,
-      "unplanned": 40,
-      "minorMin": 7146,
-      "severeMin": 5275,
-      "suspendedMin": 1162,
+      "incidents": 37,
+      "unplanned": 36,
+      "minorMin": 6236,
+      "severeMin": 3020,
+      "suspendedMin": 1281,
       "worstLine": "Central"
     },
     "all": {
-      "incidents": 2231,
+      "incidents": 2232,
       "unplanned": 2159,
       "minorMin": 414811,
-      "severeMin": 194731,
-      "suspendedMin": 64369,
+      "severeMin": 194756,
+      "suspendedMin": 64488,
       "worstLine": "Central"
     }
   },
@@ -1445,10 +1445,10 @@
     {
       "line": "Bakerloo",
       "lineId": "bakerloo",
-      "incidents": 118,
+      "incidents": 119,
       "minorMin": 19566,
-      "severeMin": 14447,
-      "suspendedMin": 3693,
+      "severeMin": 14472,
+      "suspendedMin": 3812,
       "seenToEnd": 30,
       "medianMin": 127
     },
@@ -1554,6 +1554,49 @@
     }
   ],
   "recent": [
+    {
+      "line": "bakerloo",
+      "lineName": "Bakerloo",
+      "cause": "engineering",
+      "planned": true,
+      "start": "2026-12-26T07:01:29.055Z",
+      "end": "2026-12-26T09:25:22.927Z",
+      "minutes": 144,
+      "minorMin": 0,
+      "severeMin": 25,
+      "suspendedMin": 119,
+      "worstSev": 3,
+      "peakAfterMin": 0,
+      "reason": "Bakerloo Line: No service between Stonebridge Park and Harrow & Wealdstone due to a late finish of Network Rail engineering work at Harrow & Wealdstone. Tickets will be accepted on London Buses. GOOD SERVICE on the rest of the line. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-26T07:01:29.055Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-12-26T08:17:19.989Z",
+          "sev": 3
+        },
+        {
+          "t": "2026-12-26T09:00:21.802Z",
+          "sev": 6
+        },
+        {
+          "t": "2026-12-26T09:25:22.927Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Harrow & Wealdstone → Elephant & Castle",
+        "Elephant & Castle → Harrow & Wealdstone"
+      ]
+    },
     {
       "line": "central",
       "lineName": "Central",
@@ -2494,41 +2537,6 @@
       ],
       "segments": [
         "Aldgate → Chesham",
-        "Aldgate → Amersham"
-      ]
-    },
-    {
-      "line": "metropolitan",
-      "lineName": "Metropolitan",
-      "cause": "train-fault",
-      "planned": false,
-      "start": "2026-12-21T05:20:50.384Z",
-      "end": "2026-12-21T06:05:51.895Z",
-      "minutes": 45,
-      "minorMin": 45,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Metropolitan Line: Minor delays between Chalfont & Latimer and Amersham due to train cancellations. GOOD SERVICE on the rest of the line. ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-21T05:20:50.384Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-21T06:05:51.895Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Amersham → Aldgate",
         "Aldgate → Amersham"
       ]
     }
