@@ -1,5 +1,7 @@
 /**
- * backtest.ts — READ-ONLY. Changes nothing. Writes no files.
+ * backtest.ts — READ-ONLY. Changes nothing. Writes no files, unless asked to
+ * with `--json <path>`, which saves the per-station track record the app shows
+ * beside its platform predictions.
  *
  * Answers, from data already in the archive, for EVERY station at once:
  *
@@ -48,6 +50,8 @@ const HALF_LIFE_DAYS = 21;      // aligned with platformModel.ts (read 2026-08-0
 const WARMUP_DAYS = 7;          // no predictions before this much history exists
 const HEADLINE_MIN_N = 5;       // the existing publishing bar
 const HEADLINE_MIN_SHARE = 0.7;
+const APP_MIN_N = 5;            // the bar the app speaks at: src/platformModel.ts
+const APP_MIN_SHARE = 0.8;      // predictions(minN = 5), and "confident" = 0.8
 const N_SWEEP = [3, 5, 8, 12];
 const SHARE_SWEEP = [0.5, 0.6, 0.7, 0.8, 0.9];
 const TOP_STATIONS = 25;
@@ -490,6 +494,30 @@ try {
   console.log(`- Decay half-life is a guess until aligned with \`platformModel.ts\`.`);
   console.log(`- Service date is taken from the observation timestamp, so ` +
     `post-midnight departures may split across two dates.`);
+
+  // ── the track record, for the app ──
+  // Scored at the bar the app speaks at (5 sightings, 80% on one platform).
+  const jsonAt = process.argv.indexOf("--json");
+  if (jsonAt > 0 && process.argv[jsonAt + 1]) {
+    const byStation = new Map<string, Score>();
+    const all = runSweep(instances, APP_MIN_N, APP_MIN_SHARE, byStation);
+    const row = (x: Score) => ({
+      scored: x.eligible, spoke: x.spoke, right: x.correct, wrong: x.confidentWrong,
+    });
+    fs.writeFileSync(process.argv[jsonAt + 1], JSON.stringify({
+      generatedAt: new Date().toISOString(),
+      note: "How often the usual platform, as it would have been said on the day " +
+        "from earlier days only, matched the platform the train really used. " +
+        "scored = departures with a known platform; spoke = those where the bar " +
+        "was met; right / wrong = of those. A simplified replay of the model: no " +
+        "drift guard, so slightly pessimistic.",
+      bar: { minSightings: APP_MIN_N, minShare: APP_MIN_SHARE },
+      range: { from: dates[0], to: dates[dates.length - 1], days: dates.length },
+      all: row(all),
+      stations: Object.fromEntries(
+        [...byStation.entries()].sort().map(([crs, x]) => [crs, row(x)])),
+    }, null, 1) + "\n");
+  }
 } catch (e) {
   console.log(`# Back-test could not run\n`);
   console.log(`\`\`\`\n${(e as Error).message}\n\`\`\`\n`);

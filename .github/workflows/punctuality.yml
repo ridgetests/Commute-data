@@ -16,6 +16,11 @@ jobs:
           node-version: "20"
       - run: npm install
       - run: npx tsx src/punctuality.ts
+      # How often the usual platform has been right, per station. Read-only
+      # replay of the rail log. If it fails the lateness model still commits.
+      - name: Score the platform predictions
+        continue-on-error: true
+        run: npx tsx backtest.ts --json docs/platform-score.json > /dev/null
       - name: Commit the model
         run: |
           git config user.name "archive-bot"
@@ -28,6 +33,7 @@ jobs:
             exit 0
           fi
           git add data/model/rail-reliability.json
+          git add docs/platform-score.json 2>/dev/null || true
           git commit -m "punctuality model rebuild" || exit 0
           for i in 1 2 3; do
             git push && break
