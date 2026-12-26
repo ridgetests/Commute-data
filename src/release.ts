@@ -53,7 +53,7 @@ async function monthRelease(month: string): Promise<{ id: number; upload: string
   return { id: r.id, upload: r.upload_url.replace(/\{.*$/, '') };
 }
 
-// kind: 'runtimes' | 'platforms'. at: when the run finished.
+// kind: 'runtimes' | 'platforms' | 'arrivals'. at: when the run finished.
 export async function putRelease(kind: string, rows: unknown[], at: Date): Promise<SinkResult> {
   if (!rows.length) return { ok: true, bytes: 0, where: 'nothing to write' };
   const body = gzipSync(Buffer.from(rows.map((r) => JSON.stringify(r)).join('\n') + '\n', 'utf8'));

@@ -2,6 +2,7 @@ import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { toStates, diff, type LineState } from './events';
 import { RunTracker, toPredictions } from './runtimes';
+import { ArrivalLog, type Arrival } from './arrivals';
 import { toCrowdSample, shouldRecord, CROWD_STATIONS, type CrowdRecord } from './crowding';
 import { putRaw, sinkConfigured } from './sink';
 import { putRelease } from './release';
@@ -53,6 +54,8 @@ async function main() {
 
   const prev = new Map<string, LineState>();
   const tracker = new RunTracker();
+  const arrivalLog = new ArrivalLog();
+  const rawArrivals: Arrival[] = [];
   const deadline = Date.now() + RUN_MINUTES * 60_000;
   let polls = 0, events = 0, runs = 0, plats = 0, crowds = 0;
   const rawRuns: any[] = [];
@@ -94,6 +97,7 @@ async function main() {
         catch (e) { /* one line failing shouldn't kill the poll */ }
       }
       const out = tracker.ingest(preds);
+      rawArrivals.push(...arrivalLog.ingest(preds));
       // RAW RUN TIMES NO LONGER GO INTO GIT. They accumulate in memory for this
       // job, then: the MODEL (histograms) is merged into the repo, and the RAW is
       // pushed to object storage. Git is not a time-series database, and raw
@@ -213,12 +217,13 @@ async function main() {
 
   // ---- RAW: kept as GitHub release files (free, outside git history), or in R2
   //      if someone sets that up. TfL data only: see release.ts. ----
+  rawArrivals.push(...arrivalLog.flush());
   const endedAt = new Date();
   const stamp = endedAt.toISOString().slice(0, 13);
   const keep = (kind: string, rows: unknown[]) => (sinkConfigured()
     ? putRaw(`raw/${kind}/${stamp}.jsonl.gz`, rows)
     : putRelease(kind, rows, endedAt));
-  for (const [kind, rows] of [['runtimes', rawRuns], ['platforms', rawPlatforms]] as const) {
+  for (const [kind, rows] of [['runtimes', rawRuns], ['platforms', rawPlatforms], ['arrivals', rawArrivals]] as const) {
     const r = await keep(kind, rows);
     console.log(`Raw ${kind}: ${rows.length} records, ${(r.bytes / 1e6).toFixed(2)} MB → ${r.where}`);
     if (!r.ok) console.log(`::warning::Raw ${kind} records were lost this run: ${r.where}`);
