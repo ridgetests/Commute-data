@@ -10,6 +10,7 @@ import { LIFTS_V2, LIFTS_V1, parseLifts, diffLifts, type LiftOutage } from './li
 import { loadHeadwayModel, mergeHeadways, saveHeadwayModel,
   exportForApp as exportHeadways } from './headway';
 import { loadModel, mergeObservations, saveModel, exportForApp } from './model';
+import { loadScore, scoreRuns, saveScore } from './scoreRuns';
 
 // One long-running collector. GitHub Actions caps a job at 6 hours, so we run four
 // a day, each polling for ~5h50m at 60-second cadence. That sidesteps GitHub's
@@ -169,6 +170,19 @@ async function main() {
   // ---- MODEL: histograms into git. Bounded, and gets BETTER not BIGGER. ----
   const modelPath = join(process.cwd(), 'data', 'model', 'runtimes.json');
   const model = loadModel(modelPath);
+
+  // SCORE FIRST, then learn. Each new run time is checked against what the model
+  // said before it had seen that train. Never allowed to stop the collector.
+  try {
+    const scorePath = join(process.cwd(), 'docs', 'runtime-score.json');
+    const score = loadScore(scorePath);
+    const checked = scoreRuns(score, model, rawRuns);
+    saveScore(scorePath, score);
+    console.log(`Score: ${checked} of ${rawRuns.length} run times checked against the model`);
+  } catch (e) {
+    console.log(`::warning::Scoring the run times failed: ${(e as Error).message}`);
+  }
+
   const added = mergeObservations(model, rawRuns);
   saveModel(modelPath, model);
 
