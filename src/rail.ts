@@ -42,6 +42,9 @@ export const DEFAULT_CRS = [
   'WAT', 'VIC', 'LST', 'PAD', 'KGX', 'EUS', 'STP', 'CHX', 'CST', 'FST',
   'LBG', 'MYB', 'BFR', 'CLJ', 'ECR', 'SRA', 'WIM', 'SUR', 'RMD', 'VXH',
   'EAD', 'PUT',
+  // AON (Alton): the far end of the Waterloo–Alton line, so the trains INTO
+  // London are recorded too. Not ALT, which is Altrincham.
+  'AON',
 ];
 
 export interface Service {
