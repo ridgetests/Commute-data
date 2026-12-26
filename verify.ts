@@ -4,6 +4,8 @@ import { toStates, diff, classifyCause, extractSegments, type LineState } from '
 import { RunTracker, type Prediction } from './src/runtimes';
 import { parseLifts, diffLifts, type LiftOutage } from './src/lifts';
 import { watches, recovery } from './src/recovery';
+import { emptyModel, mergeObservations } from './src/model';
+import { emptyScore, scoreRuns, SCORE_KEEP_DAYS } from './src/scoreRuns';
 
 // Proves the whole pipeline offline — no key, no network.
 
@@ -108,6 +110,30 @@ const mk = (minutes: number, ended: boolean) => ({ minutes, ended, event: { t: '
 ok('median, all seen', recovery([10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((m) => mk(m, true))).medianMin === 50);
 ok('too few left to call the worst case', recovery([10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((m) => mk(m, true))).p90Min === null);
 ok('no ends seen = no answer', recovery([mk(50, false), mk(60, false)]).medianMin === null);
+
+console.log('\nScoring the run times');
+{
+  const dep = (d: number, h = 8) => `2026-07-${String(d).padStart(2, '0')}T${String(h).padStart(2, '0')}:10:00.000Z`;
+  const run = (sec: number, d = 14, line = 'x') => ({ line, from: 'A', to: 'B', dep: dep(d), sec });
+  const m = emptyModel();
+  // 100 past trains on a weekday: 85 take 2 min, 15 take 5 min.
+  mergeObservations(m, [...Array(85).fill(0).map(() => run(120, 13)), ...Array(15).fill(0).map(() => run(300, 13))]);
+  const sc = emptyScore();
+  const n = scoreRuns(sc, m, [run(118), run(125), run(200), run(310), run(400), run(-1), { ...run(120), to: 'Z' }]);
+  const x = sc.days['2026-07-14']?.x;
+  ok('checks only stretches the model speaks for', n === 5 && x?.n === 5, [n, x]);
+  ok('typical time: 2 of 5 within', x?.in50 === 2, x);
+  ok('bad-day time: 4 of 5 within, the 400 s train is over', x?.in90 === 4 && (x?.over ?? 0) > 90, x);
+  const before = JSON.stringify(m.cells);
+  ok('scoring does not teach the model', JSON.stringify(m.cells) === before && m.cells['x|A|B|wd-09'].n > 99, Object.keys(m.cells));
+  const thin = emptyModel();
+  mergeObservations(thin, Array(19).fill(0).map(() => run(120, 13)));
+  ok('under 20 past trains: nothing scored', scoreRuns(emptyScore(), thin, [run(120)]) === 0);
+  const long = emptyScore();
+  for (let d = 0; d < SCORE_KEEP_DAYS + 30; d++) long.days[new Date(Date.UTC(2026, 0, 1 + d)).toISOString().slice(0, 10)] = {};
+  scoreRuns(long, m, [run(120)]);
+  ok('keeps a bounded number of days, newest kept', Object.keys(long.days).length === SCORE_KEEP_DAYS && !!long.days['2026-07-14'], Object.keys(long.days).length);
+}
 
 console.log(bad === 0 ? '\n✓ all checks passed\n' : `\n✗ ${bad} FAILED\n`);
 process.exitCode = bad ? 1 : 0;
