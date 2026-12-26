@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pit wall — can the app keep its promises?</title>
+<title>Pit wall — is the data any good?</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@
     white-space:nowrap;text-align:left}
   .cont-c{height:13px;border-radius:2px;background:rgba(255,255,255,.035)}
   .cont-c.gap{background:rgba(212,85,63,.22);box-shadow:inset 0 0 0 1px rgba(212,85,63,.7)}
-  /* THE PROMISE CARDS — the page's first answer. */
+  /* THE DATA CARDS — the page's first answer. */
   .pc{background:var(--panel);border-radius:16px;padding:18px 18px 16px;margin:0 0 14px}
   .pc-h{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:500;line-height:1.25}
   .pc-b{font-family:'IBM Plex Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;
@@ -127,11 +127,11 @@
 <div class="wrap">
   <header>
     <div class="eyebrow">Pit wall</div>
-    <h1>Can the app keep its promises?</h1>
-    <p class="sub" id="asof">One card per promise. Green tick: done. Amber: part done. Red cross: not yet.</p>
+    <h1>Is the data any good?</h1>
+    <p class="sub" id="asof">One card per kind of data. Green tick: good. Amber: part way. Red cross: not yet.</p>
   </header>
 
-  <div id="promises"><div class="empty">Loading…</div></div>
+  <div id="cards"><div class="empty">Loading…</div></div>
 
   <details class="detail">
   <summary>The detail behind the cards</summary>
@@ -155,31 +155,22 @@
 
 
 
-  <h2>Can we make the call yet?</h2>
-  <p class="note">Each row is a feature the app can't honestly ship until the data
-    supports it. <b>~20 incidents per cause</b> before a median stops being noise —
+  <h2>Enough incidents to measure?</h2>
+  <p class="note"><b>About 20 incidents per cause</b> before a median stops being noise:
     a rule of thumb, not a law. Forecasts assume incidents keep arriving at the rate
-    they have so far; real life is bursty, so read the range, not the number.</p>
+    they have so far.</p>
   <div id="readiness"></div>
 
-  <h2>Lead time over TfL — the moat, and the number that could prove us wrong</h2>
-  <p class="note">TfL's status feed is human-curated and therefore <b>lagging</b>: someone
-    decides the line is bad and updates it. Train movements are the <b>leading</b> indicator.
-    Two signals — trains running slow, and trains not running at all. <b>Absence is the
-    stronger one</b>: in a suspension trains don't slow down, they stop, and the gap in
-    the data <i>is</i> the event. If this number isn't positive, the thesis is weaker
-    than we think.</p>
+  <h2>Lead time over TfL&rsquo;s status feed</h2>
+  <p class="note">How long before TfL&rsquo;s status changes the train movements already
+    show a problem: trains running slow, or not running at all.</p>
   <div id="lead"></div>
 
   </div>
   <div id="pane-rail" style="display:none">
-  <h2>National Rail — can we beat the departure board?</h2>
-  <p class="note">Darwin announces the platform only a few minutes before departure.
-    <b>That's the number to beat.</b> If we can say it with confidence twenty minutes out,
-    we've given someone sixteen minutes of standing in the right place — which is most of
-    what Realtime Trains does with a signalling feed we don't have, from history nobody
-    else bothers to keep. Platform allocations are <b>ephemeral and unpublished</b>: HSP
-    keeps punctuality, not platforms.</p>
+  <h2>National Rail — platforms</h2>
+  <p class="note">The boards announce a platform only a few minutes before departure.
+    This counts how many services have a usual platform on record.</p>
   <div id="rail"></div>
   <div id="railcont"></div>
   <div id="board"></div>
@@ -246,10 +237,8 @@ function render(d){
     rows.push(`<div class="rd ${ready?'ready':''}">
       <div>
         <div class="rd-f">${ready?'✅':'⚠️'} <b>“How long is this journey, really?”</b></div>
-        <div class="rd-s">Journey times in the app are still straight-line distance ÷ an assumed
-          speed — a fiction. ${totalRuns.toLocaleString()} real observed run times recorded;
+        <div class="rd-s">${totalRuns.toLocaleString()} real run times recorded;
           <b>${runReady} of ${rr.length} lines</b> past the ${d.minRunsReady.toLocaleString()} needed.
-          ${ready?'<b style="color:var(--green)">Biggest accuracy win available. Build it next.</b>':''}
         </div>
         <div class="bar"><span style="width:${Math.min(100, 100*runReady/Math.max(1,rr.length))}%"></span></div>
       </div>
@@ -521,15 +510,12 @@ function render(d){
 .tag{border-color:rgba(255,255,255,.65)}
 </style>
 <script>
-// ---- THE PROMISE CARDS ----
-// Each line is a tick (y), part (p) or cross (n). Lines about the DATA are
-// worked out from the published files every time the page loads. Lines about
-// what the APP does are facts, written here by hand, as of APP_AS_OF.
-const APP_AS_OF = '26 Dec 2026';
-(async function promises(){
+// ---- THE DATA CARDS ----
+// Every line is worked out from the published files each time the page loads.
+(async function cards(){
   const get = (f) => fetch(f + '?' + Date.now()).then((r) => r.ok ? r.json() : null).catch(() => null);
   const [d, ps, rs] = await Promise.all([get('summary.json'), get('platform-score.json'), get('runtime-score.json')]);
-  const box = document.getElementById('promises');
+  const box = document.getElementById("cards");
   if (!d) { box.innerHTML = '<div class="empty">The summary file did not load, so the cards cannot be filled in.</div>'; return; }
   const num = (x) => Number(x).toLocaleString('en-GB');
   const day = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -555,7 +541,7 @@ const APP_AS_OF = '26 Dec 2026';
   const causes = d.readiness || [];
   const known = causes.filter((r) => r.ready && r.medianMin != null);
   const delayLine = known.length
-    ? ['p', `How long a delay lasts: known for ${known.length} of ${causes.length} causes, not yet used by the app`]
+    ? ['p', `How long a delay lasts: known for ${known.length} of ${causes.length} causes`]
     : ['n', 'How long a delay lasts: not known for any cause yet'];
 
   // -- Tube times scored against what the trains then did.
@@ -579,51 +565,35 @@ const APP_AS_OF = '26 Dec 2026';
     if (weak && weak[1] < 90) weakLine = ['p', `Weakest station: ${NAMES[weak[0]] || weak[0]}, right ${weak[1]} times in 100`];
   }
   const lead = d.rail && d.rail.darwinLeadMin;
-  const beat = (d.leadTime && d.leadTime.n) || 0;
   const gaps = (d.headway && d.headway.usable) || 0;
 
+  const worst = (lines) => lines.some((l) => l[0] === 'n') ? (lines.some((l) => l[0] !== 'n') ? 'part' : 'no')
+    : lines.every((l) => l[0] === 'y') ? 'yes' : 'part';
+  const card = (title, lines) => [title, worst(lines), null, lines];
   const cards = [
     ['Data coming in', dataBadge, null, [tfl, rail]],
-    ['1. Stick or twist', 'part', '“Wait, or go another way?”', [
-      ['y', 'Both options side by side. Live in the app'],
-      delayLine,
-      ['n', 'What a delay costs your journey. The app guesses 8, 25 or 45 min'],
-    ]],
-    ['2. The surest route', 'part', '“Leave by 08:38 to be there by 9”', [
-      [linesReady === lines18.length && linesReady ? 'y' : 'p', `Train times measured on ${linesReady} of ${lines18.length} lines`],
-      [gaps ? 'y' : 'n', gaps ? `Waiting times measured at ${num(gaps)} platform-hours, and used to pick routes` : 'Waiting times not measured yet'],
-      ['y', 'Arrive-by: the app says when to leave. Live in the app'],
+    card('Train times', [
+      [linesReady === lines18.length && linesReady ? 'y' : 'p', `Measured on ${linesReady} of ${lines18.length} lines`],
+      [gaps ? 'y' : 'n', gaps ? `Gaps between trains measured at ${num(gaps)} platform-hours` : 'Gaps between trains not measured yet'],
       scoreLine,
-      ['n', 'No odds yet. “9 times in 10” needs a few weeks of scores'],
-    ]],
-    ['3. Platform before the board', 'part', '“Platform 5, not the usual 12”', [
-      ['y', 'Train tab shows the usual platform and how late each train runs. Live in the app'],
+    ]),
+    card('Platforms', [
       platLine,
       ...(weakLine ? [weakLine] : []),
-      ...(lead ? [['p', `The boards give about ${Math.round(lead)} min of notice. That is the bar to beat`]] : []),
-      ['n', 'Not live yet, so no “not the usual platform” alert'],
-    ]],
-    ['4. Step-free you can trust', 'part', null, [
-      ['y', 'Broken lifts shown. Live in the app'],
-      ['n', 'Step-free unknown at 404 of 459 stations'],
-    ]],
-    ['5. Too full to board', 'no', '“Trains are bunching. Expect a queue”', [
-      [gaps ? 'p' : 'n', gaps ? 'Normal gap between trains is measured' : 'Normal gap between trains not measured yet'],
-      ['n', 'Not compared with the live gap yet'],
-    ]],
-    ['6. The story for the press', 'no', null, [
-      [beat ? 'p' : 'n', `Beating TfL to the news: ${beat} cases so far`],
-      ['n', 'Worst-lines table: totals still too high'],
-    ]],
+      ...(lead ? [['p', `The boards give about ${Math.round(lead)} min of notice`]] : []),
+    ]),
+    card('Delays', [
+      [delayLine[0], known.length ? `How long a delay lasts: known for ${known.length} of ${causes.length} causes` : delayLine[1]],
+    ]),
   ];
   const MARK = { y: '✓', p: '~', n: '✕' }, WORD = { yes: 'YES', part: 'PART', no: 'NO' };
   box.innerHTML = cards.map(([title, badge, quote, rows]) =>
     `<div class="pc"><div class="pc-h"><span class="pc-b ${badge}">${WORD[badge]}</span><span>${title}</span></div>`
     + (quote ? `<div class="pc-q">${quote}</div>` : '')
     + `<ul>${rows.map(([k, text]) => `<li class="${k}"><i>${MARK[k]}</i><span>${text}</span></li>`).join('')}</ul></div>`).join('');
-  document.getElementById('asof').textContent = 'One card per promise. Data as of '
+  document.getElementById('asof').textContent = 'One card per kind of data. Data as of '
     + new Date(d.generatedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-    + '. What the app does, as of ' + APP_AS_OF + '.';
+    + '.';
 })();
 
 function showPane(w){
