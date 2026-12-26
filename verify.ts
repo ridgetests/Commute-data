@@ -4,6 +4,7 @@ import { toStates, diff, classifyCause, extractSegments, type LineState } from '
 import { RunTracker, type Prediction } from './src/runtimes';
 import { parseLifts, diffLifts, type LiftOutage } from './src/lifts';
 import { watches, recovery } from './src/recovery';
+import { ArrivalLog, type Arrival } from './src/arrivals';
 import { emptyModel, mergeObservations } from './src/model';
 import { emptyScore, scoreRuns, SCORE_KEEP_DAYS } from './src/scoreRuns';
 
@@ -110,6 +111,34 @@ const mk = (minutes: number, ended: boolean) => ({ minutes, ended, event: { t: '
 ok('median, all seen', recovery([10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((m) => mk(m, true))).medianMin === 50);
 ok('too few left to call the worst case', recovery([10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((m) => mk(m, true))).p90Min === null);
 ok('no ends seen = no answer', recovery([mk(50, false), mk(60, false)]).medianMin === null);
+
+console.log('\nThe arrivals log (a flickering feed must not break trains)');
+{
+  // 40 trains, 2 min apart, 12 stops, 2 min a hop. The feed drops 5% of its
+  // predictions for one poll each, and the whole line for one poll.
+  const T0 = Date.parse('2026-12-01T08:00:00Z');
+  const due = (v: number, s: number) => T0 + (v * 2 + s * 2 + 1) * 60_000 + 17_000;
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const log = new ArrivalLog(), got: Arrival[] = [];
+  let now = T0;
+  for (; now < T0 + 110 * 60_000; now += 60_000) {
+    const preds: Prediction[] = [];
+    if (now !== T0 + 40 * 60_000) for (let v = 0; v < 40; v++) for (let s = 0; s < 12; s++) {
+      if (due(v, s) > now && due(v, s) < now + 30 * 60_000 && rnd() >= 0.05) {
+        preds.push({ vehicleId: `v${v}`, naptanId: `S${s}`, lineId: 'x', expectedArrival: new Date(due(v, s)).toISOString() });
+      }
+    }
+    got.push(...log.ingest(preds, now));
+  }
+  got.push(...log.flush(now));
+  const keys = new Set(got.map((a) => `${a.v}|${a.station}`));
+  ok('every train at every stop, once', got.length === 480 && keys.size === 480, [got.length, keys.size]);
+  ok('every time right', got.every((a) => Date.parse(a.t) === due(+a.v.slice(1), +a.station.slice(1))));
+  ok('less certain ones are marked', got.some((a) => a.early) && got.filter((a) => a.early).length < 60, got.filter((a) => a.early).length);
+  const end = new ArrivalLog();
+  end.ingest([{ vehicleId: 'v', naptanId: 'S', lineId: 'x', expectedArrival: new Date(T0 + 600_000).toISOString() }], T0);
+  ok('a train still due when the run ends is not filed', end.flush(T0 + 60_000).length === 0);
+}
 
 console.log('\nScoring the run times');
 {
