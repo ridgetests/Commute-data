@@ -35,7 +35,7 @@ DAY = 1440
 CODES = {
     "WAT": ["WATRLMN"], "CLJ": ["CLPHMJM", "CLPHMJC", "CLPHMJW", "CLPHMJ1", "CLPHMJ2"], "VXH": ["VAUXHLM", "VAUXHLW"],
     "WIM": ["WDON", "WIMBLDN"], "SUR": ["SURBITN"], "RMD": ["RICHMND", "RICHNLL"], "EAD": ["ERLFLD"], "PUT": ["PUTNEY"],
-    "AON": ["ALTON"], "VIC": ["VICTRIC", "VICTRIE"], "LBG": ["LNDNBDE", "LNDNBDC"], "CHX": ["CHRX"], "CST": ["CANONST"],
+    "AON": ["ALTON"], "FNH": ["FARNHAM"], "VIC": ["VICTRIC", "VICTRIE"], "LBG": ["LNDNBDE", "LNDNBDC"], "CHX": ["CHRX"], "CST": ["CANONST"],
     "BFR": ["BLFR"], "ECR": ["ECROYDN"], "STP": ["STPX", "STPXBOX", "STPADOM", "STPANCI"], "KGX": ["KNGX"], "EUS": ["EUSTON"],
     "PAD": ["PADTON", "PADTLL"], "MYB": ["MARYLBN"], "LST": ["LIVST", "LIVSTLL"], "FST": ["FENCHRS"], "SRA": ["STFD"],
 }

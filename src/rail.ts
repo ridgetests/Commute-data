@@ -45,6 +45,8 @@ export const DEFAULT_CRS = [
   // AON (Alton): the far end of the Waterloo–Alton line, so the trains INTO
   // London are recorded too. Not ALT, which is Altrincham.
   'AON',
+  // FNH (Farnham): asked for by a traveller who starts there.
+  'FNH',
 ];
 
 export interface Service {
