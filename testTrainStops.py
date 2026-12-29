@@ -89,6 +89,8 @@ with tempfile.NamedTemporaryFile(suffix=".gz") as f:
         g.write(json.dumps(train("A1", UP), separators=(",", ":")) + "\n")
     ts.build(ts.read(f.name, TUE, TUE), NAMES, ["WAT", "CLJ"], TUE, 1, ins, cs)
 ok("trains in: big stations have their letters even when the feed gives none", cs["London Waterloo"] == "WAT" and cs["Clapham Junction"] == "CLJ")
+loop = [stop("WATRLMN", None, "0700"), stop("CLPHMJC", "0707", "0708"), stop("WOKING", "0730", "0731"), stop("CLPHMJC", "0752", "0753"), stop("WATRLMN", "0800", None)]
+ok("trains in: a loop train is not a ride all the way round", [r[2] for r in board(train("A1", loop), crs="CLJ", into=True)] == [[("London Waterloo", 7)], [("Woking", 21)]])
 ok("trains in: a cancelled day", board(train("A1", UP), train("A1", None, "C", "0100000", "2026-12-29", "2026-12-29"), into=True)[0][1] == 2)
 j = board(split("M1", "U1", "WOKING", cat="JJ"), train("U1", up), train("M1", main), into=True)
 ok("trains in: one that joins another counts from its own start", sorted(r[2][0] for r in j) == [("Alton", 75), ("Basingstoke", 60)])

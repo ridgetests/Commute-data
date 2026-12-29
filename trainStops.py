@@ -197,8 +197,10 @@ def build(feed, names, stations, start, ndays, into=None, codes=None):
                     if not 0 <= k < ndays:
                         continue
                     own = name(t)
+                    # A loop train comes here twice. Only what it has called at since last time.
+                    since = max((q + 1 for q, x in enumerate(calls[:i]) if name(x[0]) == own), default=0)
                     stops = tuple((name(t2), arr - dep) for q, (t2, _, dep, _) in enumerate(calls[:i])
-                                  if dep is not None and q != cut and name(t2) != own)   # where it divides, this portion's own row has its real time
+                                  if q >= since and dep is not None and q != cut)   # where it divides, this portion's own row has its real time
                     if not stops:
                         continue
                     end = calls[-1]
