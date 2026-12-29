@@ -7,6 +7,11 @@ the final destination, so the stops come from the timetable.
 
   python3 trainStops.py toc-full.gz docs/stops WAT,CLJ,... 2026-12-29 8
 
+With a folder for arrivals and the London stations to do it for, also writes the
+trains INTO each of those, with every earlier stop, so a trip can start anywhere:
+
+  python3 trainStops.py toc-full.gz docs/stops WAT,CLJ,... 2026-12-29 8 docs/stops-in WAT,CLJ,...
+
 Writes one small file per station. Purely schedule-derived (Network Rail CIF, Open
 Government Licence v3.0); each file carries the attribution. No Darwin data.
 
@@ -104,7 +109,8 @@ def on(cands, d):
     return None if best is None or best[0] == STP_PRECEDENCE["C"] else best
 
 
-def build(feed, names, stations, start, ndays):
+def build(feed, names, stations, start, ndays, into=None, codes=None):
+    """`into` {station: {}} is filled with the trains that arrive there; `codes` {} with each name's three letters."""
     crs_of, tps, plans, splits = feed
     days = [start + timedelta(days=i) for i in range(ndays)]
     at = {t: c for t, c in crs_of.items() if c in stations}
@@ -120,6 +126,8 @@ def build(feed, names, stations, start, ndays):
         if not n:
             unnamed.add(t)
             n = tps.get(t, t).title()
+        if codes is not None and (at.get(t) or crs_of.get(t)):     # ours first: the feed gives Waterloo none
+            codes.setdefault(n, at.get(t) or crs_of[t])
         return n
 
     parts, joins = defaultdict(list), defaultdict(list)
@@ -129,8 +137,10 @@ def build(feed, names, stations, start, ndays):
 
     found = {c: defaultdict(int) for c in stations}
     split_rows = 0
+    ours = {uid for uid, cands in plans.items() if any(t in at for c in cands for t, *_ in c[4])}
     for uid, cands in plans.items():
-        if not any(t in at for c in cands for t, *_ in c[4]):
+        # Or it is coupled to, or gives off, a train that comes here.
+        if uid not in ours and not (into is not None and any(o in ours for o, *_ in joins.get(uid, []) + parts.get(uid, []))):
             continue
         for d in [start - timedelta(days=1)] + days:
             p = on(cands, d)
@@ -177,10 +187,52 @@ def build(feed, names, stations, start, ndays):
                     row = (f"{m // 60:02d}:{m % 60:02d}", plat, tuple(stops), p[5], None if cut is None else name(calls[cut][0]))
                     split_rows += cut is not None
                     found[c][row] |= 1 << k
+                if into is None:
+                    continue
+                for i, (t, arr, _, _) in enumerate(calls):
+                    c = at.get(t)
+                    if c not in into or arr is None or not i or (cut is not None and i <= cut):
+                        continue          # up to the divide, the front portion's row already says it
+                    k = (d + timedelta(days=arr // DAY) - start).days
+                    if not 0 <= k < ndays:
+                        continue
+                    own = name(t)
+                    # A loop train comes here twice. Only what it has called at since last time.
+                    since = max((q + 1 for q, x in enumerate(calls[:i]) if name(x[0]) == own), default=0)
+                    stops = tuple((name(t2), arr - dep) for q, (t2, _, dep, _) in enumerate(calls[:i])
+                                  if q >= since and dep is not None and q != cut)   # where it divides, this portion's own row has its real time
+                    if not stops:
+                        continue
+                    end = calls[-1]
+                    on_to = (name(end[0]), end[1] - arr) if i < len(calls) - 1 and end[1] is not None else None
+                    m = arr % DAY
+                    into[c][(f"{m // 60:02d}:{m % 60:02d}", stops, p[5], None if cut is None else name(calls[cut][0]), on_to)] |= 1 << k
     return days, found, unnamed, split_rows
 
 
-def document(crs, days, rows, now):
+def arrivals(crs, days, rows, now, codes):
+    order = {}
+    ix = lambda n: order.setdefault(n, len(order))
+    trains = []
+    for (t, stops, bus, cut, on_to), mask in sorted(rows.items(), key=lambda x: (x[0][0], x[0][1], str(x[0][4]), x[1])):
+        r = {"t": t, "d": mask, "s": [v for n, m in stops for v in (ix(n), m)]}
+        if on_to:
+            r["e"] = [ix(on_to[0]), on_to[1]]
+        if bus:
+            r["bus"] = 1
+        if cut:
+            r["cut"] = ix(cut)
+        trains.append(r)
+    return {
+        "generatedAt": now, "source": "Network Rail SCHEDULE feed (CIF)", "licence": "OGL-3.0", "licenceUrl": LICENCE_URL,
+        "attribution": ATTRIBUTION + ". Station names: Powered by TfL Open Data",
+        "note": "Trains INTO this station. t: arrives (London). d: bit n = arrives on days[n]. s: pairs of earlier stop (index into names), "
+                "minutes before arrival that it leaves there. e: where it goes on to finish, minutes after. bus: replacement bus. "
+                "cut: where this portion joined from a train that divides. codes: three letters for each name. Booked, not live.",
+        "crs": crs, "days": [d.isoformat() for d in days], "names": list(order), "codes": [codes.get(n, "") for n in order], "trains": trains}
+
+
+def document(crs, days, rows, now, codes=None):
     order = {}
     ix = lambda n: order.setdefault(n, len(order))
     trains = []
@@ -199,7 +251,8 @@ def document(crs, days, rows, now):
         "note": "t: departs (London). d: bit n = runs on days[n]. s: pairs of stop (index into names), minutes after departure; "
                 "the last is where it finishes. p: booked platform. bus: replacement bus. cut: this row is the portion that leaves the "
                 "train where it divides. Booked, not live.",
-        "crs": crs, "days": [d.isoformat() for d in days], "names": list(order), "trains": trains}
+        "crs": crs, "days": [d.isoformat() for d in days], "names": list(order),
+        **({"codes": [codes.get(n, "") for n in order]} if codes else {}), "trains": trains}
 
 
 def main():
@@ -208,7 +261,11 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     names = json.load(open(os.path.join(here, "data/reference/station-names.json")))["names"]
     feed = read(path, start, start + timedelta(days=ndays))
-    days, found, unnamed, split_rows = build(feed, names, stations, start, ndays)
+    folder, hubs = (sys.argv[6], sys.argv[7].upper().split(",")) if len(sys.argv) > 7 else (None, [])
+    if set(hubs) - set(stations):
+        sys.exit(f"arrivals asked for at stations we do not read: {sorted(set(hubs) - set(stations))}")
+    into, codes = {c: defaultdict(int) for c in hubs}, {}
+    days, found, unnamed, split_rows = build(feed, names, stations, start, ndays, into, codes)
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     empty = [c for c in stations if not found[c]]
     os.makedirs(out, exist_ok=True)
@@ -216,12 +273,24 @@ def main():
     for c in stations:
         if c in empty:
             continue                  # keep yesterday's file rather than publish an empty one
-        doc = document(c, days, found[c], now)
+        doc = document(c, days, found[c], now, codes)
         text = json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n"
         with open(os.path.join(out, f"{c}.json"), "w") as f:
             f.write(text)
         print(f"| {c} | {sum(1 for t in doc['trains'] if t['d'] & 1)} | {len(doc['trains'])} | {len(doc['names'])} | {len(text) // 1024} |")
     print(f"\nPortions of dividing trains: {split_rows} (train-days). Names not in our list: {len(unnamed)} {sorted(unnamed)[:20]}")
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+        print("\n| trains into | rows | stations you can start from | KB |\n|---|---|---|---|")
+        for c in hubs:
+            if not into[c]:
+                empty.append(f"into {c}")
+                continue
+            doc = arrivals(c, days, into[c], now, codes)
+            text = json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n"
+            with open(os.path.join(folder, f"{c}.json"), "w") as f:
+                f.write(text)
+            print(f"| {c} | {len(doc['trains'])} | {len(doc['names'])} | {len(text) // 1024} |")
     if empty:
         sys.exit(f"no trains at all for {empty}: the timetable codes are wrong, or the feed is")
 
