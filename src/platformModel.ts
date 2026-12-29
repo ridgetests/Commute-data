@@ -200,11 +200,23 @@ export interface Prediction {
   confidence: number;     // 0..1
   n: number;
   darwinLeadMin: number | null;   // how early DARWIN says it — the benchmark
+  last?: [number, number];        // [days on this platform, days seen], the latest few
+}
+
+// `n` counts announcements and fades with age, so it is NOT a number of days. This
+// is: the last few separate days we saw the train, and how many used `platform`.
+// If a platform changed during the day, the final one is the one that counts.
+export function lastDays(recent: string[] | undefined, platform: string): [number, number] {
+  const byDay = new Map((recent ?? []).map((r) => r.split(':') as [string, string]));
+  return [[...byDay.values()].filter((p) => p === platform).length, byDay.size];
 }
 
 // The artefact the app ships: the most likely platform, with honest confidence.
 // Below minN we say nothing at all rather than guess — a wrong platform, stated
 // confidently, is the single worst thing this app could do.
+// `n` counts announcements, and one train can be announced many times in a day, so
+// it could clear the bar on a single day. A habit needs separate days as well.
+const MIN_DAYS = 3;
 export function predictions(model: PlatformModel, minN = 5): Prediction[] {
   const out: Prediction[] = [];
   for (const [key, cell] of Object.entries(model.cells)) {
@@ -213,6 +225,8 @@ export function predictions(model: PlatformModel, minN = 5): Prediction[] {
     const [platform, count] = Object.entries(cell.p)
       .sort((a, b) => b[1] - a[1])[0] ?? [];
     if (!platform) continue;
+    const last = lastDays(cell.recent, platform);
+    if (last[1] < MIN_DAYS) continue;
 
     // DRIFT GUARD. If the last two days both used a different platform from the
     // historical favourite, something has changed — a timetable, a closure, an
@@ -228,6 +242,7 @@ export function predictions(model: PlatformModel, minN = 5): Prediction[] {
       darwinLeadMin: cell.darwinLeadN
         ? Number((cell.darwinLeadSum / cell.darwinLeadN).toFixed(1))
         : null,
+      last,
     });
   }
   return out.sort((a, b) => b.confidence - a.confidence);
