@@ -126,8 +126,8 @@ def build(feed, names, stations, start, ndays, into=None, codes=None):
         if not n:
             unnamed.add(t)
             n = tps.get(t, t).title()
-        if codes is not None and t in crs_of:
-            codes.setdefault(n, crs_of[t])
+        if codes is not None and (at.get(t) or crs_of.get(t)):     # ours first: the feed gives Waterloo none
+            codes.setdefault(n, at.get(t) or crs_of[t])
         return n
 
     parts, joins = defaultdict(list), defaultdict(list)

@@ -83,6 +83,12 @@ ok("trains in: every earlier stop, minutes before arrival", board(train("A1", UP
 ok("trains in: says where it goes on to", board(train("A1", UP), crs="CLJ", into=True)[0][2:4] == ([("Alton", 62), ("Farnham", 53)], ("London Waterloo", 8)))
 ok("trains in: arriving after midnight belongs to the day it arrives", board(train("N1", night, days="1000000"), into=True)[0][:2] == ("00:14", 1))
 ok("trains in: a set-down-only stop is not offered as a start", "Farnham" not in [s for s, _ in board(train("A1", [UP[0], stop("FARNHAM", "0608", None), *UP[2:]]), into=True)[0][2]])
+ins, cs = {"WAT": ts.defaultdict(int)}, {}
+with tempfile.NamedTemporaryFile(suffix=".gz") as f:
+    with gzip.open(f.name, "wt") as g:
+        g.write(json.dumps(train("A1", UP), separators=(",", ":")) + "\n")
+    ts.build(ts.read(f.name, TUE, TUE), NAMES, ["WAT", "CLJ"], TUE, 1, ins, cs)
+ok("trains in: big stations have their letters even when the feed gives none", cs["London Waterloo"] == "WAT" and cs["Clapham Junction"] == "CLJ")
 ok("trains in: a cancelled day", board(train("A1", UP), train("A1", None, "C", "0100000", "2026-12-29", "2026-12-29"), into=True)[0][1] == 2)
 j = board(split("M1", "U1", "WOKING", cat="JJ"), train("U1", up), train("M1", main), into=True)
 ok("trains in: one that joins another counts from its own start", sorted(r[2][0] for r in j) == [("Alton", 75), ("Basingstoke", 60)])
