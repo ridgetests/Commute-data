@@ -15,6 +15,8 @@ What the timetable needs care with:
     even when it no longer calls at the station, or has no stops at all.
   - Trains that divide. The rear portion is a separate train from the split onwards,
     so it is listed as its own row, with where it divides.
+  - Trains that join. The Alton train on a Sunday is coupled to another at Woking and
+    goes on to Waterloo, though its own record ends at Woking. You can stay on.
   - After midnight. A record belongs to the day the train sets off; a call at 00:10
     belongs to the next day.
   - Set-down-only calls have no public departure, pick-up-only no public arrival.
@@ -120,9 +122,10 @@ def build(feed, names, stations, start, ndays):
             n = tps.get(t, t).title()
         return n
 
-    parts = defaultdict(list)
+    parts, joins = defaultdict(list), defaultdict(list)
     for (main, other, where), recs in splits.items():
         parts[main].append((other, where, recs))
+        joins[other].append((main, where, recs))
 
     found = {c: defaultdict(int) for c in stations}
     split_rows = 0
@@ -133,7 +136,18 @@ def build(feed, names, stations, start, ndays):
             p = on(cands, d)
             if not p or not p[4]:
                 continue
-            runs = [(p[4], None)]
+            whole = p[4]
+            for main, where, recs in joins.get(uid, []):
+                if whole[-1][0] != where:
+                    continue
+                for ind, back in (("S", 0), ("N", 1), ("P", -1)):
+                    r, m = on(recs, d - timedelta(days=back)), on(plans.get(main, []), d - timedelta(days=back))
+                    if not r or r[4] != "JJ" or (r[5] or "S") != ind or not m:
+                        continue
+                    i = next((k for k, c in enumerate(m[4]) if c[0] == where), None)
+                    if i is not None and i < len(m[4]) - 1 and whole is p[4]:
+                        whole = p[4] + [(t, a if a is None else a - DAY * back, b if b is None else b - DAY * back, f) for t, a, b, f in m[4][i + 1:]]
+            runs = [(whole, None)]
             for other, where, recs in parts.get(uid, []):
                 r = on(recs, d)
                 i = next((k for k, c in enumerate(p[4]) if c[0] == where), None)

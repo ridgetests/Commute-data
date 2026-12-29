@@ -63,6 +63,13 @@ both = board(split("A1", "B1", "WOKING"), train("A1", ALTON), train("B1", rear))
 ok("a train that divides shows both ends", sorted((r[2][-1][0], r[2][-1][1], r[5]) for r in both) == [("Alton", 68, None), ("Basingstoke", 55, "Woking")])
 ok("a cancelled divide is not shown", len(board(split("A1", "B1", "WOKING"), split("A1", "B1", "WOKING", "C"), train("A1", ALTON), train("B1", rear))) == 1)
 ok("trains that join are not trains that divide", len(board(split("A1", "B1", "WOKING", cat="JJ"), train("A1", ALTON), train("B1", rear))) == 1)
+up = [stop("ALTON", None, "0815"), stop("FARNHAM", "0823", "0824"), stop("WOKING", "0850", None)]
+main = [stop("BSNGSTK", None, "0830"), stop("WOKING", "0855", "0900"), stop("WATRLMN", "0930", None)]
+ts.CODES["CLJ"].append("ALTON")   # borrow a watched station for Alton
+j = board(split("M1", "U1", "WOKING", cat="JJ"), train("U1", up), train("M1", main), crs="CLJ")
+ok("a train that joins another carries on with it", [r[2] for r in j] == [[("Farnham", 8), ("Woking", 35), ("London Waterloo", 75)]])
+ok("unless the join is cancelled", board(split("M1", "U1", "WOKING", cat="JJ"), split("M1", "U1", "WOKING", "C"), train("U1", up), train("M1", main), crs="CLJ")[0][2][-1][0] == "Woking")
+ts.CODES["CLJ"].remove("ALTON")
 ok("every set of platforms at a big station counts", len(board(train("A1", [stop("WATRLMN", None, "0720"), stop("CLPHMJM", None, "0727"), stop("ALTON", "0828", None)]), crs="CLJ")) == 1)
 ok("a replacement bus is marked", board(train("A1", ALTON, status="5"))[0][4] == 1)
 print("FAIL" if bad else "PASS")
