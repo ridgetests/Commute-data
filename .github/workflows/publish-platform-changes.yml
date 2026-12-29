@@ -103,7 +103,7 @@ jobs:
           set -o pipefail
           python3 testTrainStops.py
           python3 trainStops.py toc-full.gz docs/stops \
-            WAT,CLJ,VXH,WIM,SUR,RMD,EAD,PUT,AON,VIC,LBG,CHX,CST,BFR,ECR,STP,KGX,EUS,PAD,MYB,LST,FST,SRA \
+            WAT,CLJ,VXH,WIM,SUR,RMD,EAD,PUT,AON,FNH,VIC,LBG,CHX,CST,BFR,ECR,STP,KGX,EUS,PAD,MYB,LST,FST,SRA \
             "$(date -u +%F)" 8 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Commit the stops (schedule-derived, OGL, attribution in each file)

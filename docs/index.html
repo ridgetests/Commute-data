@@ -362,7 +362,7 @@ function render(d){
   // ---- RAIL PUNCTUALITY — who actually runs late, from our own log. ----
   // Full station names, because CRS codes are for machines. HSP keeps monthly
   // averages; nobody keeps peak-observed lateness per service. We do now.
-  const CRS_NAMES={WAT:'Waterloo',VIC:'Victoria',LST:'Liverpool Street',PAD:'Paddington',KGX:"King's Cross",EUS:'Euston',STP:'St Pancras',CHX:'Charing Cross',CST:'Cannon Street',FST:'Fenchurch Street',LBG:'London Bridge',MYB:'Marylebone',BFR:'Blackfriars',CLJ:'Clapham Junction',ECR:'East Croydon',SRA:'Stratford',WIM:'Wimbledon',SUR:'Surbiton',RMD:'Richmond',VXH:'Vauxhall',EAD:'Earlsfield',PUT:'Putney',AON:'Alton'};
+  const CRS_NAMES={WAT:'Waterloo',VIC:'Victoria',LST:'Liverpool Street',PAD:'Paddington',KGX:"King's Cross",EUS:'Euston',STP:'St Pancras',CHX:'Charing Cross',CST:'Cannon Street',FST:'Fenchurch Street',LBG:'London Bridge',MYB:'Marylebone',BFR:'Blackfriars',CLJ:'Clapham Junction',ECR:'East Croydon',SRA:'Stratford',WIM:'Wimbledon',SUR:'Surbiton',RMD:'Richmond',VXH:'Vauxhall',EAD:'Earlsfield',PUT:'Putney',AON:'Alton',FNH:'Farnham'};
   const rel = d.railReliability;
   $('punct').innerHTML = (rel && rel.worst && rel.worst.length)
     ? `<h2 style="margin-top:28px">Punctuality — who actually runs late</h2>
@@ -522,7 +522,7 @@ function render(d){
   const NAMES = { WAT: 'Waterloo', VIC: 'Victoria', LST: 'Liverpool Street', PAD: 'Paddington', KGX: "King's Cross",
     EUS: 'Euston', STP: 'St Pancras', CHX: 'Charing Cross', MYB: 'Marylebone', LBG: 'London Bridge', CST: 'Cannon Street',
     FST: 'Fenchurch Street', BFR: 'Blackfriars', CLJ: 'Clapham Junction', SRA: 'Stratford', VXH: 'Vauxhall',
-    ECR: 'East Croydon', WIM: 'Wimbledon', SUR: 'Surbiton', RMD: 'Richmond', EAD: 'Earlsfield', PUT: 'Putney', AON: 'Alton' };
+    ECR: 'East Croydon', WIM: 'Wimbledon', SUR: 'Surbiton', RMD: 'Richmond', EAD: 'Earlsfield', PUT: 'Putney', AON: 'Alton', FNH: 'Farnham' };
 
   // -- Data coming in: the last full day, and how stale the newest record is.
   const feed = (name, c) => {
