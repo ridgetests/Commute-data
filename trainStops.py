@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""
+trainStops.py: every stop of every booked train at the stations we watch.
+
+People know their own stop, not where the train finishes. The archive records only
+the final destination, so the stops come from the timetable.
+
+  python3 trainStops.py toc-full.gz docs/stops WAT,CLJ,... 2026-12-29 8
+
+Writes one small file per station. Purely schedule-derived (Network Rail CIF, Open
+Government Licence v3.0); each file carries the attribution. No Darwin data.
+
+What the timetable needs care with:
+  - A cancelled or diverted day. The short-term record wins over the permanent one,
+    even when it no longer calls at the station, or has no stops at all.
+  - Trains that divide. The rear portion is a separate train from the split onwards,
+    so it is listed as its own row, with where it divides.
+  - After midnight. A record belongs to the day the train sets off; a call at 00:10
+    belongs to the next day.
+  - Set-down-only calls have no public departure, pick-up-only no public arrival.
+"""
+import gzip, json, os, sys
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+
+from extractPlatforms import CRS_OVERRIDES, STP_PRECEDENCE
+from publishPlatformChanges import ATTRIBUTION, LICENCE_URL
+
+BUS = {"B", "5"}      # CIF_train status: bus, short-term bus
+DAY = 1440
+
+
+def minutes(t):
+    return int(t[:2]) * 60 + int(t[2:4]) if t else None
+
+
+def calls_of(locs):
+    """[(tiploc, arrive, depart, platform)] at public stops, in minutes from midnight on the day it sets off."""
+    out, prev = [], None
+    for l in locs:
+        first = l.get("public_arrival") or l.get("arrival") or l.get("pass") or l.get("public_departure") or l.get("departure")
+        if not first:
+            continue
+        t = minutes(first)
+        # Public times can sit a minute before working ones, so only a big step back is midnight.
+        while prev is not None and t < prev - 120:
+            t += DAY
+        prev = t
+        a, d = minutes(l.get("public_arrival")), minutes(l.get("public_departure"))
+        if a is None and d is None:
+            continue
+        near = lambda x: None if x is None else x + DAY * round((t - x) / DAY)
+        out.append((l["tiploc_code"], near(a), near(d), l.get("platform")))
+    return out
+
+
+def read(path, start, end):
+    """Everything in the feed that can touch start..end."""
+    crs_of, tps, plans, splits = {}, {}, defaultdict(list), defaultdict(list)
+    lo, hi = (start - timedelta(days=1)).isoformat(), end.isoformat()
+    with gzip.open(path, "rt") as f:
+        for line in f:
+            if line.startswith('{"JsonScheduleV1"'):
+                s = json.loads(line)["JsonScheduleV1"]
+                if s.get("transaction_type") == "Delete":
+                    continue
+                a, b = s["schedule_start_date"][:10], s["schedule_end_date"][:10]
+                if b < lo or a > hi:
+                    continue
+                locs = (s.get("schedule_segment") or {}).get("schedule_location") or []
+                plans[s["CIF_train_uid"].strip()].append((STP_PRECEDENCE.get(s["CIF_stp_indicator"], 9), a, b,
+                                                 s["schedule_days_runs"], calls_of(locs), s.get("train_status") in BUS))
+            elif line.startswith('{"TiplocV1"'):
+                t = json.loads(line)["TiplocV1"]
+                tps[t["tiploc_code"]] = t.get("tps_description") or t["tiploc_code"]
+                if t.get("crs_code"):
+                    crs_of[t["tiploc_code"]] = t["crs_code"]
+            elif line.startswith('{"JsonAssociationV1"'):
+                s = json.loads(line)["JsonAssociationV1"]
+                a, b = s["assoc_start_date"][:10], s["assoc_end_date"][:10]
+                if s.get("transaction_type") == "Delete" or b < lo or a > hi:
+                    continue
+                splits[(s["main_train_uid"].strip(), s["assoc_train_uid"].strip(), s["location"])].append(
+                    (STP_PRECEDENCE.get(s["CIF_stp_indicator"], 9), a, b, s["assoc_days"], s.get("category"), s.get("date_indicator")))
+    return crs_of, tps, plans, splits
+
+
+def on(cands, d):
+    """The one record that applies on day d, or None. Lowest number wins."""
+    iso, wd = d.isoformat(), d.weekday()
+    live = [c for c in cands if c[1] <= iso <= c[2] and c[3][wd] == "1"]
+    best = min(live, key=lambda c: c[0], default=None)
+    return None if best is None or best[0] == STP_PRECEDENCE["C"] else best
+
+
+def build(feed, names, stations, start, ndays):
+    crs_of, tps, plans, splits = feed
+    days = [start + timedelta(days=i) for i in range(ndays)]
+    at = {t: c for t, c in crs_of.items() if c in stations}
+    at.update({t: c for c, t in CRS_OVERRIDES.items() if c in stations})
+    by_crs = {}
+    for t, n in names.items():
+        if t in crs_of:
+            by_crs.setdefault(crs_of[t], n)
+    unnamed = set()
+
+    def name(t):
+        n = names.get(t) or by_crs.get(crs_of.get(t))
+        if not n:
+            unnamed.add(t)
+            n = tps.get(t, t).title()
+        return n
+
+    parts = defaultdict(list)
+    for (main, other, where), recs in splits.items():
+        parts[main].append((other, where, recs))
+
+    found = {c: defaultdict(int) for c in stations}
+    split_rows = 0
+    for uid, cands in plans.items():
+        if not any(t in at for c in cands for t, *_ in c[4]):
+            continue
+        for d in [start - timedelta(days=1)] + days:
+            p = on(cands, d)
+            if not p or not p[4]:
+                continue
+            runs = [(p[4], None)]
+            for other, where, recs in parts.get(uid, []):
+                r = on(recs, d)
+                i = next((k for k, c in enumerate(p[4]) if c[0] == where), None)
+                if not r or r[4] != "VV" or i is None:
+                    continue
+                q = on(plans.get(other, []), d + timedelta(days={"N": 1, "P": -1}.get(r[5], 0)))
+                if q and q[4] and q[4][0][0] == where:
+                    shift = DAY if r[5] == "N" else -DAY if r[5] == "P" else 0
+                    rear = [(t, a if a is None else a + shift, b if b is None else b + shift, f) for t, a, b, f in q[4][1:]]
+                    runs.append((p[4][:i + 1] + rear, i))
+            for calls, cut in runs:
+                for i, (t, _, dep, plat) in enumerate(calls):
+                    c = at.get(t)
+                    if not c or dep is None or i == len(calls) - 1 or (cut is not None and i >= cut):
+                        continue
+                    k = (d + timedelta(days=dep // DAY) - start).days
+                    if not 0 <= k < ndays:
+                        continue
+                    own, stops = name(t), []
+                    for t2, arr, _, _ in calls[i + 1:]:
+                        n = name(t2)
+                        if arr is not None and n != own:
+                            stops.append((n, arr - dep))
+                    if not stops:
+                        continue
+                    m = dep % DAY
+                    row = (f"{m // 60:02d}:{m % 60:02d}", plat, tuple(stops), p[5], None if cut is None else name(calls[cut][0]))
+                    split_rows += cut is not None
+                    found[c][row] |= 1 << k
+    return days, found, unnamed, split_rows
+
+
+def document(crs, days, rows, now):
+    order = {}
+    ix = lambda n: order.setdefault(n, len(order))
+    trains = []
+    for (t, plat, stops, bus, cut), mask in sorted(rows.items(), key=lambda x: (x[0][0], x[0][2][-1][0], x[1])):
+        r = {"t": t, "d": mask, "s": [v for n, m in stops for v in (ix(n), m)]}
+        if plat:
+            r["p"] = plat
+        if bus:
+            r["bus"] = 1
+        if cut:
+            r["cut"] = ix(cut)
+        trains.append(r)
+    return {
+        "generatedAt": now, "source": "Network Rail SCHEDULE feed (CIF)", "licence": "OGL-3.0", "licenceUrl": LICENCE_URL,
+        "attribution": ATTRIBUTION + ". Station names: Powered by TfL Open Data",
+        "note": "t: departs (London). d: bit n = runs on days[n]. s: pairs of stop (index into names), minutes after departure; "
+                "the last is where it finishes. p: booked platform. bus: replacement bus. cut: this row is the portion that leaves the "
+                "train where it divides. Booked, not live.",
+        "crs": crs, "days": [d.isoformat() for d in days], "names": list(order), "trains": trains}
+
+
+def main():
+    path, out, stations = sys.argv[1], sys.argv[2], [s for s in sys.argv[3].upper().split(",") if s]
+    start, ndays = date.fromisoformat(sys.argv[4]), int(sys.argv[5])
+    here = os.path.dirname(os.path.abspath(__file__))
+    names = json.load(open(os.path.join(here, "data/reference/station-names.json")))["names"]
+    feed = read(path, start, start + timedelta(days=ndays))
+    days, found, unnamed, split_rows = build(feed, names, stations, start, ndays)
+    now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    empty = [c for c in stations if not found[c]]
+    os.makedirs(out, exist_ok=True)
+    print("| station | trains, first day | rows | stops you can pick | KB |\n|---|---|---|---|---|")
+    for c in stations:
+        if c in empty:
+            continue                  # keep yesterday's file rather than publish an empty one
+        doc = document(c, days, found[c], now)
+        text = json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n"
+        with open(os.path.join(out, f"{c}.json"), "w") as f:
+            f.write(text)
+        print(f"| {c} | {sum(1 for t in doc['trains'] if t['d'] & 1)} | {len(doc['trains'])} | {len(doc['names'])} | {len(text) // 1024} |")
+    print(f"\nPortions of dividing trains: {split_rows} (train-days). Names not in our list: {len(unnamed)} {sorted(unnamed)[:20]}")
+    if empty:
+        sys.exit(f"no trains at all for {empty}: the timetable codes are wrong, or the feed is")
+
+
+if __name__ == "__main__":
+    main()
