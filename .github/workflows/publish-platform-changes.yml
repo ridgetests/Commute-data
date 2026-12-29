@@ -96,7 +96,8 @@ jobs:
             git rebase --abort 2>/dev/null || true
           done
 
-      # Every stop of every booked train, one small file per station (docs/stops/).
+      # Every stop of every booked train, one small file per station (docs/stops/),
+      # and the trains into each London station, for trips that start elsewhere (docs/stops-in/).
       # After the commit above, so a fault here never holds back platform changes.
       - name: Build docs/stops
         run: |
@@ -104,12 +105,14 @@ jobs:
           python3 testTrainStops.py
           python3 trainStops.py toc-full.gz docs/stops \
             WAT,CLJ,VXH,WIM,SUR,RMD,EAD,PUT,AON,FNH,VIC,LBG,CHX,CST,BFR,ECR,STP,KGX,EUS,PAD,MYB,LST,FST,SRA \
-            "$(date -u +%F)" 8 | tee -a "$GITHUB_STEP_SUMMARY"
+            "$(date -u +%F)" 8 \
+            docs/stops-in WAT,CLJ,VXH,WIM,RMD,VIC,LBG,CHX,CST,BFR,STP,KGX,EUS,PAD,MYB,LST,SRA,FST | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Commit the stops (schedule-derived, OGL, attribution in each file)
         if: ${{ !cancelled() }}
         run: |
           git add docs/stops
+          if [ -d docs/stops-in ]; then git add docs/stops-in; fi
           git commit -m "train stops $(date -u +%FT%TZ) [skip ci]" || { echo "nothing changed"; exit 0; }
           for i in 1 2 3; do
             git pull --rebase -X theirs && git push && break

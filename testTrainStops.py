@@ -30,14 +30,20 @@ def split(main, other, where, stp="P", cat="VV"):
             "transaction_type": "Create", "date_indicator": "S", "assoc_days": "1111111", "assoc_start_date": "2026-12-01T00:00:00Z", "assoc_end_date": "2027-01-31T00:00:00Z"}}
 
 
-def board(*recs, crs="WAT", n=2):
+def board(*recs, crs="WAT", n=2, into=False):
     tip = [{"TiplocV1": {"tiploc_code": "CLPHMJC", "crs_code": "CLJ", "tps_description": "CLAPHAM JN"}}]
     f = tempfile.NamedTemporaryFile(suffix=".gz", delete=False)
     with gzip.open(f.name, "wt") as g:
         for r in tip + list(recs):
             g.write(json.dumps(r, separators=(",", ":")) + "\n")
-    days, found, _, _ = ts.build(ts.read(f.name, TUE, date(2026, 12, 31)), NAMES, ["WAT", "CLJ"], TUE, n)
+    ins, codes = {crs: ts.defaultdict(int)}, {}
+    days, found, _, _ = ts.build(ts.read(f.name, TUE, date(2026, 12, 31)), NAMES, ["WAT", "CLJ"], TUE, n, ins, codes)
     os.unlink(f.name)
+    if into:
+        doc = ts.arrivals(crs, days, ins[crs], "now", codes)
+        nm = doc["names"]
+        return [(r["t"], r["d"], [(nm[r["s"][i]], r["s"][i + 1]) for i in range(0, len(r["s"]), 2)], (nm[r["e"][0]], r["e"][1]) if "e" in r else None,
+                 r.get("bus"), nm[r["cut"]] if "cut" in r else None) for r in doc["trains"]]
     doc = ts.document(crs, days, found[crs], "now")
     nm = doc["names"]
     return [(r["t"], r["d"], [(nm[r["s"][i]], r["s"][i + 1]) for i in range(0, len(r["s"]), 2)], r.get("p"), r.get("bus"), nm[r["cut"]] if "cut" in r else None) for r in doc["trains"]]
@@ -72,5 +78,16 @@ ok("unless the join is cancelled", board(split("M1", "U1", "WOKING", cat="JJ"), 
 ts.CODES["CLJ"].remove("ALTON")
 ok("every set of platforms at a big station counts", len(board(train("A1", [stop("WATRLMN", None, "0720"), stop("CLPHMJM", None, "0727"), stop("ALTON", "0828", None)]), crs="CLJ")) == 1)
 ok("a replacement bus is marked", board(train("A1", ALTON, status="5"))[0][4] == 1)
+UP = [stop("ALTON", None, "0600"), stop("FARNHAM", "0608", "0609"), stop("CLPHMJC", "0702", "0703"), stop("WATRLMN", "0710", None)]
+ok("trains in: every earlier stop, minutes before arrival", board(train("A1", UP), into=True) == [("07:10", 3, [("Alton", 70), ("Farnham", 61), ("Clapham Junction", 7)], None, None, None)])
+ok("trains in: says where it goes on to", board(train("A1", UP), crs="CLJ", into=True)[0][2:4] == ([("Alton", 62), ("Farnham", 53)], ("London Waterloo", 8)))
+ok("trains in: arriving after midnight belongs to the day it arrives", board(train("N1", night, days="1000000"), into=True)[0][:2] == ("00:14", 1))
+ok("trains in: a set-down-only stop is not offered as a start", "Farnham" not in [s for s, _ in board(train("A1", [UP[0], stop("FARNHAM", "0608", None), *UP[2:]]), into=True)[0][2]])
+ok("trains in: a cancelled day", board(train("A1", UP), train("A1", None, "C", "0100000", "2026-12-29", "2026-12-29"), into=True)[0][1] == 2)
+j = board(split("M1", "U1", "WOKING", cat="JJ"), train("U1", up), train("M1", main), into=True)
+ok("trains in: one that joins another counts from its own start", sorted(r[2][0] for r in j) == [("Alton", 75), ("Basingstoke", 60)])
+down = [stop("CLPHMJC", None, "0700"), stop("WOKING", "0720", "0725"), stop("ALTON", "0800", None)]
+v = board(split("D1", "E1", "WOKING"), train("D1", down), train("E1", [stop("WOKING", None, "0730"), stop("WATRLMN", "0815", None)]), into=True)
+ok("trains in: the portion that divides off and comes here", v == [("08:15", 3, [("Clapham Junction", 75)], None, None, "Woking"), ("08:15", 3, [("Woking", 45)], None, None, None)])
 print("FAIL" if bad else "PASS")
 raise SystemExit(bad)
