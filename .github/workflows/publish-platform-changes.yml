@@ -100,6 +100,7 @@ jobs:
       # After the commit above, so a fault here never holds back platform changes.
       - name: Build docs/stops
         run: |
+          set -o pipefail
           python3 testTrainStops.py
           python3 trainStops.py toc-full.gz docs/stops \
             WAT,CLJ,VXH,WIM,SUR,RMD,EAD,PUT,AON,VIC,LBG,CHX,CST,BFR,ECR,STP,KGX,EUS,PAD,MYB,LST,FST,SRA \

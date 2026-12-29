@@ -23,11 +23,20 @@ import gzip, json, os, sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
-from extractPlatforms import CRS_OVERRIDES, STP_PRECEDENCE
+from extractPlatforms import STP_PRECEDENCE
 from publishPlatformChanges import ATTRIBUTION, LICENCE_URL
 
 BUS = {"B", "5"}      # CIF_train status: bus, short-term bus
 DAY = 1440
+# Big stations have a code for each set of platforms, and the feed's own list links
+# few of them. Read from the service ids of trains we recorded (data/rail).
+CODES = {
+    "WAT": ["WATRLMN"], "CLJ": ["CLPHMJM", "CLPHMJC", "CLPHMJW", "CLPHMJ1", "CLPHMJ2"], "VXH": ["VAUXHLM", "VAUXHLW"],
+    "WIM": ["WDON", "WIMBLDN"], "SUR": ["SURBITN"], "RMD": ["RICHMND", "RICHNLL"], "EAD": ["ERLFLD"], "PUT": ["PUTNEY"],
+    "AON": ["ALTON"], "VIC": ["VICTRIC", "VICTRIE"], "LBG": ["LNDNBDE", "LNDNBDC"], "CHX": ["CHRX"], "CST": ["CANONST"],
+    "BFR": ["BLFR"], "ECR": ["ECROYDN"], "STP": ["STPX", "STPXBOX", "STPADOM", "STPANCI"], "KGX": ["KNGX"], "EUS": ["EUSTON"],
+    "PAD": ["PADTON", "PADTLL"], "MYB": ["MARYLBN"], "LST": ["LIVST", "LIVSTLL"], "FST": ["FENCHRS"], "SRA": ["STFD"],
+}
 
 
 def minutes(t):
@@ -97,7 +106,7 @@ def build(feed, names, stations, start, ndays):
     crs_of, tps, plans, splits = feed
     days = [start + timedelta(days=i) for i in range(ndays)]
     at = {t: c for t, c in crs_of.items() if c in stations}
-    at.update({t: c for c, t in CRS_OVERRIDES.items() if c in stations})
+    at.update({t: c for c in stations for t in CODES.get(c, [])})
     by_crs = {}
     for t, n in names.items():
         if t in crs_of:
