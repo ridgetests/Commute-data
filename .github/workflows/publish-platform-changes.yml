@@ -108,13 +108,13 @@ jobs:
             "$(date -u +%F)" 8 \
             docs/stops-in WAT,CLJ,VXH,WIM,RMD,VIC,LBG,CHX,CST,BFR,STP,KGX,EUS,PAD,MYB,LST,SRA,FST | tee -a "$GITHUB_STEP_SUMMARY"
 
-      # Every train round here in one file, for trips that change trains (docs/trains.json).
+      # Every booked train in one file, for trips that change trains (docs/trains.json).
       - name: Build docs/trains.json
         if: ${{ !cancelled() }}
         run: |
           set -o pipefail
           python3 testAllTrains.py
-          python3 allTrains.py toc-full.gz docs/trains.json "$(date -u +%F)" 8 150 60 90 120 9999 | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 allTrains.py toc-full.gz docs/trains.json "$(date -u +%F)" 8 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Commit the stops (schedule-derived, OGL, attribution in each file)
         if: ${{ !cancelled() }}

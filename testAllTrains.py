@@ -17,7 +17,7 @@ def ok(label, cond):
     print(("✓ " if cond else "✗ ") + label)
 
 
-def doc(*recs, most=9999, n=2):
+def doc(*recs, n=2):
     f = tempfile.NamedTemporaryFile(suffix=".gz", delete=False)
     with gzip.open(f.name, "wt") as g:
         for r in [{"TiplocV1": {"tiploc_code": "CLPHMJC", "crs_code": "CLJ", "tps_description": "CLAPHAM JN"}}] + list(recs):
@@ -25,7 +25,7 @@ def doc(*recs, most=9999, n=2):
     codes = {}
     found = at.gather(ts.read(f.name, TUE, date(2026, 12, 31)), NAMES, TUE, n, codes, set())
     os.unlink(f.name)
-    return at.document(found, at.within(found, ["London Waterloo", "Clapham Junction"], most), TUE, n, codes, "now")
+    return at.document(found, TUE, n, codes, "now")
 
 
 def rows(d):
@@ -39,7 +39,7 @@ def rows(d):
             at_ += gap
             calls.append((d["names"][n], None if stand == -1 else at_, None if stand == -2 else at_ + max(0, stand)))
             at_ += max(0, stand)
-        out.append((t, mask, calls, d["names"][d["ends"][s]], s in d["bus"], cut.get(s)))
+        out.append((t, mask, calls, d["names"][sh[-3]], s in d["bus"], cut.get(s)))
     return out
 
 
@@ -56,10 +56,6 @@ FRONT = [stop("WATRLMN", None, "0700"), stop("WOKING", "0726", "0730"), stop("BS
 REAR = [stop("WOKING", None, "0734"), stop("FARNHAM", "0800", "0801"), stop("ALTON", "0815", None)]
 r = [x for x in rows(doc(train("F1", FRONT), train("R1", REAR), split("F1", "R1", "WOKING"))) if x[5]]
 ok("a dividing train: the portion that leaves it, and where", len(r) == 1 and r[0][5] == 2 and r[0][2][2] == ("Farnham", 480, 481) and r[0][3] == "Alton")
-FAR = [stop("WATRLMN", None, "0700"), stop("WOKING", "0726", "0727"), stop("ALTON", "0900", None)]
-f = rows(doc(train("X1", FAR), most=60))[0]
-ok("beyond the limit: the stop goes, the name of the end stays", [c[0] for c in f[2]] == ["London Waterloo", "Woking"] and f[3] == "Alton" and f[2][-1][2] == 447)
-ok("a train wholly outside is left out", rows(doc(train("A1", ALTON), train("Z1", [stop("BSNGSTK", None, "0900"), stop("ZZZ", "0930", None)])))[-1][0] == 440)
 ok("letters for each name", d["codes"][:2] == ["WAT", "CLJ"])
 print("PASS" if not bad else f"FAIL {bad}")
 sys.exit(bool(bad))
