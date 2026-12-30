@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-29T23:14:11.969Z",
+  "generatedAt": "2026-12-30T04:38:21.057Z",
   "rail": {
-    "servicesTracked": 48845,
-    "modelled": 9274,
-    "confident": 8041,
-    "darwinLeadMin": 10.9,
+    "servicesTracked": 49844,
+    "modelled": 9696,
+    "confident": 8358,
+    "darwinLeadMin": 11,
     "samples": [
       {
         "crs": "LST",
@@ -114,36 +114,6 @@
       "serviceHours": 16,
       "coveredFloor": 20,
       "days": [
-        {
-          "date": "2026-12-16",
-          "counts": [
-            0,
-            0,
-            35,
-            145,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            0,
-            1223
-          ],
-          "covered": 0
-        },
         {
           "date": "2026-12-17",
           "counts": [
@@ -530,13 +500,43 @@
             1416,
             1390,
             1259,
-            202
+            1052
           ],
           "covered": 16
+        },
+        {
+          "date": "2026-12-30",
+          "counts": [
+            415,
+            46,
+            29,
+            158,
+            98,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "covered": 0
         }
       ],
-      "lastRecord": "2026-12-29T17:43:50.072Z",
-      "minutesSinceLast": 330
+      "lastRecord": "2026-12-30T04:37:15.642Z",
+      "minutesSinceLast": 1
     },
     "tfl": {
       "tz": "UTC",
@@ -968,8 +968,8 @@
           "covered": 16
         }
       ],
-      "lastRecord": "2026-12-29T23:08:49.015Z",
-      "minutesSinceLast": 5
+      "lastRecord": "2026-12-29T17:41:55.194Z",
+      "minutesSinceLast": 656
     }
   },
   "headway": {
@@ -1337,19 +1337,19 @@
   },
   "windows": {
     "today": {
-      "incidents": 5,
-      "unplanned": 5,
-      "minorMin": 789,
-      "severeMin": 281,
-      "suspendedMin": 4,
-      "worstLine": "Central"
+      "incidents": 0,
+      "unplanned": 0,
+      "minorMin": 0,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstLine": null
     },
     "week": {
-      "incidents": 34,
-      "unplanned": 33,
-      "minorMin": 7598,
-      "severeMin": 2000,
-      "suspendedMin": 661,
+      "incidents": 32,
+      "unplanned": 31,
+      "minorMin": 7381,
+      "severeMin": 1766,
+      "suspendedMin": 657,
       "worstLine": "Central"
     },
     "all": {
@@ -2606,10 +2606,10 @@
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-29T11:05:14.391Z",
+    "generatedAt": "2026-12-29T21:52:19.253Z",
     "days": 159,
-    "servicesSeen": 730133,
-    "cellsReady": 9134,
+    "servicesSeen": 737259,
+    "cellsReady": 10605,
     "worst": [
       {
         "crs": "RMD",
@@ -2671,7 +2671,7 @@
         "std": "18:03",
         "destination": "Skipton",
         "dayType": "wd",
-        "n": 5.6,
+        "n": 6.6,
         "p50Late": 0,
         "p90Late": 83,
         "cancelPct": 0,
@@ -2685,6 +2685,39 @@
         "n": 6,
         "p50Late": 0,
         "p90Late": 81,
+        "cancelPct": 2,
+        "unknownPct": 0
+      },
+      {
+        "crs": "STP",
+        "std": "17:04",
+        "destination": "Brussels Midi",
+        "dayType": "wd",
+        "n": 3.9,
+        "p50Late": 0,
+        "p90Late": 76,
+        "cancelPct": 0,
+        "unknownPct": 0
+      },
+      {
+        "crs": "PAD",
+        "std": "14:34",
+        "destination": "Abbey Wood",
+        "dayType": "wd",
+        "n": 3.9,
+        "p50Late": 0,
+        "p90Late": 75,
+        "cancelPct": 0,
+        "unknownPct": 0
+      },
+      {
+        "crs": "LST",
+        "std": "14:45",
+        "destination": "Abbey Wood",
+        "dayType": "wd",
+        "n": 3.5,
+        "p50Late": 0,
+        "p90Late": 75,
         "cancelPct": 2,
         "unknownPct": 0
       },
@@ -2704,44 +2737,11 @@
         "std": "15:15",
         "destination": "Abbey Wood",
         "dayType": "wd",
-        "n": 3.8,
-        "p50Late": 4,
+        "n": 4.8,
+        "p50Late": 0,
         "p90Late": 70,
         "cancelPct": 0,
         "unknownPct": 0
-      },
-      {
-        "crs": "PAD",
-        "std": "15:04",
-        "destination": "Abbey Wood",
-        "dayType": "wd",
-        "n": 3.5,
-        "p50Late": 3,
-        "p90Late": 69,
-        "cancelPct": 0,
-        "unknownPct": 0
-      },
-      {
-        "crs": "VIC",
-        "std": "23:57",
-        "destination": "Orpington",
-        "dayType": "wd",
-        "n": 6.1,
-        "p50Late": 0,
-        "p90Late": 69,
-        "cancelPct": 2,
-        "unknownPct": 0
-      },
-      {
-        "crs": "STP",
-        "std": "23:12",
-        "destination": "Sutton (London)",
-        "dayType": "wd",
-        "n": 3.6,
-        "p50Late": 0,
-        "p90Late": 63,
-        "cancelPct": 1,
-        "unknownPct": 1
       }
     ]
   }
