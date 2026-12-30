@@ -108,11 +108,20 @@ jobs:
             "$(date -u +%F)" 8 \
             docs/stops-in WAT,CLJ,VXH,WIM,RMD,VIC,LBG,CHX,CST,BFR,STP,KGX,EUS,PAD,MYB,LST,SRA,FST | tee -a "$GITHUB_STEP_SUMMARY"
 
+      # Every booked train in one file, for trips that change trains (docs/trains.json).
+      - name: Build docs/trains.json
+        if: ${{ !cancelled() }}
+        run: |
+          set -o pipefail
+          python3 testAllTrains.py
+          python3 allTrains.py toc-full.gz docs/trains.json "$(date -u +%F)" 8 | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Commit the stops (schedule-derived, OGL, attribution in each file)
         if: ${{ !cancelled() }}
         run: |
           git add docs/stops
           if [ -d docs/stops-in ]; then git add docs/stops-in; fi
+          if [ -f docs/trains.json ]; then git add docs/trains.json; fi
           git commit -m "train stops $(date -u +%FT%TZ) [skip ci]" || { echo "nothing changed"; exit 0; }
           for i in 1 2 3; do
             git pull --rebase -X theirs && git push && break
