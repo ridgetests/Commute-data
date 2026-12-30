@@ -97,5 +97,6 @@ ok("trains in: one that joins another counts from its own start", sorted(r[2][0]
 down = [stop("CLPHMJC", None, "0700"), stop("WOKING", "0720", "0725"), stop("ALTON", "0800", None)]
 v = board(split("D1", "E1", "WOKING"), train("D1", down), train("E1", [stop("WOKING", None, "0730"), stop("WATRLMN", "0815", None)]), into=True)
 ok("trains in: the portion that divides off and comes here", v == [("08:15", 3, [("Clapham Junction", 75)], None, None, "Woking"), ("08:15", 3, [("Woking", 45)], None, None, None)])
-print("FAIL" if bad else "PASS")
-raise SystemExit(bad)
+if __name__ == "__main__":
+    print("FAIL" if bad else "PASS")
+    raise SystemExit(bad)

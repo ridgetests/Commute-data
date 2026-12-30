@@ -109,17 +109,57 @@ def on(cands, d):
     return None if best is None or best[0] == STP_PRECEDENCE["C"] else best
 
 
-def build(feed, names, stations, start, ndays, into=None, codes=None):
-    """`into` {station: {}} is filled with the trains that arrive there; `codes` {} with each name's three letters."""
-    crs_of, tps, plans, splits = feed
-    days = [start + timedelta(days=i) for i in range(ndays)]
+def coupled(splits):
+    """What each train gives off, and what each is coupled to."""
+    parts, joins = defaultdict(list), defaultdict(list)
+    for (main, other, where), recs in splits.items():
+        parts[main].append((other, where, recs))
+        joins[other].append((main, where, recs))
+    return parts, joins
+
+
+def running(plans, parts, joins, uid, d):
+    """(bus?, [(calls, where it divides or None)]) for one train setting off on day d."""
+    p = on(plans[uid], d)
+    if not p or not p[4]:
+        return False, []
+    whole = p[4]
+    for main, where, recs in joins.get(uid, []):
+        if whole[-1][0] != where:
+            continue
+        for ind, back in (("S", 0), ("N", 1), ("P", -1)):
+            r, m = on(recs, d - timedelta(days=back)), on(plans.get(main, []), d - timedelta(days=back))
+            if not r or r[4] != "JJ" or (r[5] or "S") != ind or not m:
+                continue
+            i = next((k for k, c in enumerate(m[4]) if c[0] == where), None)
+            if i is not None and i < len(m[4]) - 1 and whole is p[4]:
+                whole = p[4] + [(t, a if a is None else a - DAY * back, b if b is None else b - DAY * back, f) for t, a, b, f in m[4][i + 1:]]
+    runs = [(whole, None)]
+    for other, where, recs in parts.get(uid, []):
+        r = on(recs, d)
+        i = next((k for k, c in enumerate(p[4]) if c[0] == where), None)
+        if not r or r[4] != "VV" or i is None:
+            continue
+        q = on(plans.get(other, []), d + timedelta(days={"N": 1, "P": -1}.get(r[5], 0)))
+        if q and q[4] and q[4][0][0] == where:
+            shift = DAY if r[5] == "N" else -DAY if r[5] == "P" else 0
+            rear = [(t, a if a is None else a + shift, b if b is None else b + shift, f) for t, a, b, f in q[4][1:]]
+            runs.append((p[4][:i + 1] + rear, i))
+    return p[5], runs
+
+
+def codes_at(crs_of, stations):
     at = {t: c for t, c in crs_of.items() if c in stations}
     at.update({t: c for c in stations for t in CODES.get(c, [])})
+    return at
+
+
+def namer(names, crs_of, tps, at, codes, unnamed):
+    """Timetable code to the name people use. Fills `codes` with each name's three letters."""
     by_crs = {}
     for t, n in names.items():
         if t in crs_of:
             by_crs.setdefault(crs_of[t], n)
-    unnamed = set()
 
     def name(t):
         n = names.get(t) or by_crs.get(crs_of.get(t))
@@ -129,11 +169,16 @@ def build(feed, names, stations, start, ndays, into=None, codes=None):
         if codes is not None and (at.get(t) or crs_of.get(t)):     # ours first: the feed gives Waterloo none
             codes.setdefault(n, at.get(t) or crs_of[t])
         return n
+    return name
 
-    parts, joins = defaultdict(list), defaultdict(list)
-    for (main, other, where), recs in splits.items():
-        parts[main].append((other, where, recs))
-        joins[other].append((main, where, recs))
+
+def build(feed, names, stations, start, ndays, into=None, codes=None):
+    """`into` {station: {}} is filled with the trains that arrive there; `codes` {} with each name's three letters."""
+    crs_of, tps, plans, splits = feed
+    days = [start + timedelta(days=i) for i in range(ndays)]
+    at, unnamed = codes_at(crs_of, stations), set()
+    name = namer(names, crs_of, tps, at, codes, unnamed)
+    parts, joins = coupled(splits)
 
     found = {c: defaultdict(int) for c in stations}
     split_rows = 0
@@ -143,31 +188,7 @@ def build(feed, names, stations, start, ndays, into=None, codes=None):
         if uid not in ours and not (into is not None and any(o in ours for o, *_ in joins.get(uid, []) + parts.get(uid, []))):
             continue
         for d in [start - timedelta(days=1)] + days:
-            p = on(cands, d)
-            if not p or not p[4]:
-                continue
-            whole = p[4]
-            for main, where, recs in joins.get(uid, []):
-                if whole[-1][0] != where:
-                    continue
-                for ind, back in (("S", 0), ("N", 1), ("P", -1)):
-                    r, m = on(recs, d - timedelta(days=back)), on(plans.get(main, []), d - timedelta(days=back))
-                    if not r or r[4] != "JJ" or (r[5] or "S") != ind or not m:
-                        continue
-                    i = next((k for k, c in enumerate(m[4]) if c[0] == where), None)
-                    if i is not None and i < len(m[4]) - 1 and whole is p[4]:
-                        whole = p[4] + [(t, a if a is None else a - DAY * back, b if b is None else b - DAY * back, f) for t, a, b, f in m[4][i + 1:]]
-            runs = [(whole, None)]
-            for other, where, recs in parts.get(uid, []):
-                r = on(recs, d)
-                i = next((k for k, c in enumerate(p[4]) if c[0] == where), None)
-                if not r or r[4] != "VV" or i is None:
-                    continue
-                q = on(plans.get(other, []), d + timedelta(days={"N": 1, "P": -1}.get(r[5], 0)))
-                if q and q[4] and q[4][0][0] == where:
-                    shift = DAY if r[5] == "N" else -DAY if r[5] == "P" else 0
-                    rear = [(t, a if a is None else a + shift, b if b is None else b + shift, f) for t, a, b, f in q[4][1:]]
-                    runs.append((p[4][:i + 1] + rear, i))
+            bus, runs = running(plans, parts, joins, uid, d)
             for calls, cut in runs:
                 for i, (t, _, dep, plat) in enumerate(calls):
                     c = at.get(t)
@@ -184,7 +205,7 @@ def build(feed, names, stations, start, ndays, into=None, codes=None):
                     if not stops:
                         continue
                     m = dep % DAY
-                    row = (f"{m // 60:02d}:{m % 60:02d}", plat, tuple(stops), p[5], None if cut is None else name(calls[cut][0]))
+                    row = (f"{m // 60:02d}:{m % 60:02d}", plat, tuple(stops), bus, None if cut is None else name(calls[cut][0]))
                     split_rows += cut is not None
                     found[c][row] |= 1 << k
                 if into is None:
@@ -206,7 +227,7 @@ def build(feed, names, stations, start, ndays, into=None, codes=None):
                     end = calls[-1]
                     on_to = (name(end[0]), end[1] - arr) if i < len(calls) - 1 and end[1] is not None else None
                     m = arr % DAY
-                    into[c][(f"{m // 60:02d}:{m % 60:02d}", stops, p[5], None if cut is None else name(calls[cut][0]), on_to)] |= 1 << k
+                    into[c][(f"{m // 60:02d}:{m % 60:02d}", stops, bus, None if cut is None else name(calls[cut][0]), on_to)] |= 1 << k
     return days, found, unnamed, split_rows
 
 
