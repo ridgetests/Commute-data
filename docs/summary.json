@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-31T13:24:39.779Z",
+  "generatedAt": "2026-12-31T18:44:42.394Z",
   "rail": {
-    "servicesTracked": 49817,
-    "modelled": 10284,
-    "confident": 8838,
+    "servicesTracked": 50110,
+    "modelled": 11293,
+    "confident": 9640,
     "darwinLeadMin": 11.3,
     "samples": [
       {
@@ -520,23 +520,23 @@
             1317,
             1404,
             1440,
-            423,
-            0,
-            0,
-            0,
-            0,
-            0,
+            1602,
+            1459,
+            1311,
+            1520,
+            1908,
+            1308,
             0,
             0,
             0,
             0,
             0
           ],
-          "covered": 8
+          "covered": 13
         }
       ],
-      "lastRecord": "2026-12-31T07:50:08.671Z",
-      "minutesSinceLast": 335
+      "lastRecord": "2026-12-31T18:43:36.751Z",
+      "minutesSinceLast": 1
     },
     "tfl": {
       "tz": "UTC",
@@ -968,8 +968,8 @@
           "covered": 8
         }
       ],
-      "lastRecord": "2026-12-31T13:19:24.955Z",
-      "minutesSinceLast": 5
+      "lastRecord": "2026-12-31T07:56:57.207Z",
+      "minutesSinceLast": 648
     }
   },
   "headway": {
@@ -1345,9 +1345,9 @@
       "worstLine": "Metropolitan"
     },
     "week": {
-      "incidents": 37,
-      "unplanned": 35,
-      "minorMin": 6739,
+      "incidents": 31,
+      "unplanned": 30,
+      "minorMin": 5369,
       "severeMin": 651,
       "suspendedMin": 493,
       "worstLine": "Central"
@@ -2558,17 +2558,28 @@
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-30T21:27:22.744Z",
-    "days": 160,
-    "servicesSeen": 751231,
-    "cellsReady": 11804,
+    "generatedAt": "2026-12-31T11:02:41.187Z",
+    "days": 161,
+    "servicesSeen": 754506,
+    "cellsReady": 11724,
     "worst": [
+      {
+        "crs": "CHX",
+        "std": "23:04",
+        "destination": "Ramsgate",
+        "dayType": "wd",
+        "n": 3.4,
+        "p50Late": 4,
+        "p90Late": 87,
+        "cancelPct": 0,
+        "unknownPct": 0
+      },
       {
         "crs": "RMD",
         "std": "22:25",
         "destination": "Upminster Underground",
         "dayType": "wd",
-        "n": 4.6,
+        "n": 5.4,
         "p50Late": 0,
         "p90Late": 86,
         "cancelPct": 0,
@@ -2579,7 +2590,7 @@
         "std": "07:25",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 4.9,
+        "n": 4.7,
         "p50Late": 2,
         "p90Late": 86,
         "cancelPct": 14,
@@ -2590,7 +2601,7 @@
         "std": "07:34",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 4.3,
+        "n": 4.1,
         "p50Late": 0,
         "p90Late": 85,
         "cancelPct": 16,
@@ -2601,7 +2612,7 @@
         "std": "07:40",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 4,
+        "n": 3.8,
         "p50Late": 0,
         "p90Late": 85,
         "cancelPct": 16,
@@ -2612,7 +2623,7 @@
         "std": "07:54",
         "destination": "Three Bridges",
         "dayType": "wd",
-        "n": 3.7,
+        "n": 3.6,
         "p50Late": 0,
         "p90Late": 85,
         "cancelPct": 17,
@@ -2623,7 +2634,7 @@
         "std": "19:35",
         "destination": "Nottingham",
         "dayType": "wd",
-        "n": 8,
+        "n": 7.8,
         "p50Late": 0,
         "p90Late": 78,
         "cancelPct": 1,
@@ -2634,7 +2645,7 @@
         "std": "17:04",
         "destination": "Brussels Midi",
         "dayType": "wd",
-        "n": 4.8,
+        "n": 4.7,
         "p50Late": 0,
         "p90Late": 76,
         "cancelPct": 0,
@@ -2645,7 +2656,7 @@
         "std": "14:34",
         "destination": "Abbey Wood",
         "dayType": "wd",
-        "n": 4.7,
+        "n": 4.6,
         "p50Late": 0,
         "p90Late": 75,
         "cancelPct": 0,
@@ -2656,7 +2667,7 @@
         "std": "14:45",
         "destination": "Abbey Wood",
         "dayType": "wd",
-        "n": 4.4,
+        "n": 4.3,
         "p50Late": 0,
         "p90Late": 75,
         "cancelPct": 1,
@@ -2667,7 +2678,7 @@
         "std": "17:35",
         "destination": "Nottingham",
         "dayType": "wd",
-        "n": 5.8,
+        "n": 5.6,
         "p50Late": 0,
         "p90Late": 74,
         "cancelPct": 0,
@@ -2678,22 +2689,11 @@
         "std": "18:04",
         "destination": "Amsterdam CS",
         "dayType": "wd",
-        "n": 6.9,
+        "n": 6.7,
         "p50Late": 0,
         "p90Late": 74,
         "cancelPct": 0,
         "unknownPct": 3
-      },
-      {
-        "crs": "LST",
-        "std": "15:15",
-        "destination": "Abbey Wood",
-        "dayType": "wd",
-        "n": 5.7,
-        "p50Late": 0,
-        "p90Late": 70,
-        "cancelPct": 0,
-        "unknownPct": 0
       }
     ]
   }
