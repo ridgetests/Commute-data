@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-31T02:30:22.928Z",
+  "generatedAt": "2026-12-31T07:51:15.133Z",
   "rail": {
-    "servicesTracked": 49886,
-    "modelled": 10179,
-    "confident": 8759,
-    "darwinLeadMin": 11.2,
+    "servicesTracked": 49817,
+    "modelled": 10284,
+    "confident": 8838,
+    "darwinLeadMin": 11.3,
     "samples": [
       {
         "crs": "LST",
@@ -12,7 +12,7 @@
         "destination": "London Paddington",
         "platform": "B",
         "confidence": 1,
-        "n": 8
+        "n": 7.7
       },
       {
         "crs": "PAD",
@@ -20,7 +20,7 @@
         "destination": "Abbey Wood",
         "platform": "A",
         "confidence": 1,
-        "n": 5.9
+        "n": 5.7
       },
       {
         "crs": "PAD",
@@ -28,7 +28,7 @@
         "destination": "Abbey Wood",
         "platform": "A",
         "confidence": 1,
-        "n": 11.2
+        "n": 10.9
       },
       {
         "crs": "STP",
@@ -36,7 +36,7 @@
         "destination": "Sutton (London)",
         "platform": "A",
         "confidence": 1,
-        "n": 11.6
+        "n": 11.3
       },
       {
         "crs": "STP",
@@ -44,7 +44,7 @@
         "destination": "Cambridge",
         "platform": "B",
         "confidence": 1,
-        "n": 20.5
+        "n": 19.8
       },
       {
         "crs": "STP",
@@ -52,7 +52,7 @@
         "destination": "Gillingham (Kent)",
         "platform": "A",
         "confidence": 1,
-        "n": 19.2
+        "n": 18.6
       },
       {
         "crs": "STP",
@@ -60,7 +60,7 @@
         "destination": "Three Bridges",
         "platform": "A",
         "confidence": 1,
-        "n": 9.2
+        "n": 8.9
       },
       {
         "crs": "STP",
@@ -68,7 +68,7 @@
         "destination": "Bedford",
         "platform": "B",
         "confidence": 1,
-        "n": 6.5
+        "n": 6.3
       },
       {
         "crs": "STP",
@@ -76,7 +76,7 @@
         "destination": "Sutton (London)",
         "platform": "A",
         "confidence": 1,
-        "n": 11.4
+        "n": 11
       },
       {
         "crs": "STP",
@@ -84,7 +84,7 @@
         "destination": "Kentish Town",
         "platform": "B",
         "confidence": 1,
-        "n": 7.8
+        "n": 7.5
       },
       {
         "crs": "FST",
@@ -92,7 +92,7 @@
         "destination": "Shoeburyness",
         "platform": "1",
         "confidence": 1,
-        "n": 6.4
+        "n": 6.2
       },
       {
         "crs": "LBG",
@@ -100,7 +100,7 @@
         "destination": "London Cannon Street",
         "platform": "3",
         "confidence": 1,
-        "n": 6.8
+        "n": 6.6
       }
     ]
   },
@@ -509,12 +509,12 @@
           "counts": [
             182,
             28,
-            11,
-            0,
-            0,
-            0,
-            0,
-            0,
+            40,
+            169,
+            155,
+            512,
+            1026,
+            1104,
             0,
             0,
             0,
@@ -532,11 +532,11 @@
             0,
             0
           ],
-          "covered": 0
+          "covered": 2
         }
       ],
-      "lastRecord": "2026-12-30T20:56:43.314Z",
-      "minutesSinceLast": 334
+      "lastRecord": "2026-12-31T07:50:08.671Z",
+      "minutesSinceLast": 1
     },
     "tfl": {
       "tz": "UTC",
@@ -968,8 +968,8 @@
           "covered": 0
         }
       ],
-      "lastRecord": "2026-12-31T02:25:04.447Z",
-      "minutesSinceLast": 5
+      "lastRecord": "2026-12-30T20:58:53.775Z",
+      "minutesSinceLast": 652
     }
   },
   "headway": {
@@ -1345,11 +1345,11 @@
       "worstLine": null
     },
     "week": {
-      "incidents": 35,
-      "unplanned": 34,
-      "minorMin": 6725,
-      "severeMin": 1665,
-      "suspendedMin": 792,
+      "incidents": 29,
+      "unplanned": 28,
+      "minorMin": 6130,
+      "severeMin": 651,
+      "suspendedMin": 248,
       "worstLine": "Central"
     },
     "all": {
@@ -2578,10 +2578,10 @@
     }
   ],
   "railReliability": {
-    "generatedAt": "2026-12-30T10:50:18.317Z",
+    "generatedAt": "2026-12-30T21:27:22.744Z",
     "days": 160,
-    "servicesSeen": 744071,
-    "cellsReady": 10739,
+    "servicesSeen": 751231,
+    "cellsReady": 11804,
     "worst": [
       {
         "crs": "RMD",
@@ -2639,25 +2639,14 @@
         "unknownPct": 0
       },
       {
-        "crs": "KGX",
-        "std": "18:03",
-        "destination": "Skipton",
-        "dayType": "wd",
-        "n": 6.4,
-        "p50Late": 0,
-        "p90Late": 83,
-        "cancelPct": 0,
-        "unknownPct": 0
-      },
-      {
         "crs": "STP",
         "std": "19:35",
         "destination": "Nottingham",
         "dayType": "wd",
-        "n": 7,
+        "n": 8,
         "p50Late": 0,
         "p90Late": 78,
-        "cancelPct": 2,
+        "cancelPct": 1,
         "unknownPct": 0
       },
       {
@@ -2665,7 +2654,7 @@
         "std": "17:04",
         "destination": "Brussels Midi",
         "dayType": "wd",
-        "n": 3.8,
+        "n": 4.8,
         "p50Late": 0,
         "p90Late": 76,
         "cancelPct": 0,
@@ -2676,7 +2665,7 @@
         "std": "14:34",
         "destination": "Abbey Wood",
         "dayType": "wd",
-        "n": 3.7,
+        "n": 4.7,
         "p50Late": 0,
         "p90Late": 75,
         "cancelPct": 0,
@@ -2687,10 +2676,10 @@
         "std": "14:45",
         "destination": "Abbey Wood",
         "dayType": "wd",
-        "n": 3.4,
+        "n": 4.4,
         "p50Late": 0,
         "p90Late": 75,
-        "cancelPct": 2,
+        "cancelPct": 1,
         "unknownPct": 0
       },
       {
@@ -2698,7 +2687,7 @@
         "std": "17:35",
         "destination": "Nottingham",
         "dayType": "wd",
-        "n": 4.8,
+        "n": 5.8,
         "p50Late": 0,
         "p90Late": 74,
         "cancelPct": 0,
@@ -2709,11 +2698,22 @@
         "std": "18:04",
         "destination": "Amsterdam CS",
         "dayType": "wd",
-        "n": 5.9,
+        "n": 6.9,
         "p50Late": 0,
         "p90Late": 74,
         "cancelPct": 0,
-        "unknownPct": 4
+        "unknownPct": 3
+      },
+      {
+        "crs": "LST",
+        "std": "15:15",
+        "destination": "Abbey Wood",
+        "dayType": "wd",
+        "n": 5.7,
+        "p50Late": 0,
+        "p90Late": 70,
+        "cancelPct": 0,
+        "unknownPct": 0
       }
     ]
   }
