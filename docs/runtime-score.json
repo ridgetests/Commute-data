@@ -1,6 +1,6 @@
 {
  "note": "Each run time is checked against the model as it stood BEFORE that run time was added. n = run times checked; in50 / in90 = how many were at or under the typical / bad-day time; over = seconds beyond the bad-day time, summed; absErr = seconds from the typical time, summed. A sound model has in90/n near 0.9 and in50/n near 0.5 (a little above, as times are in 15 s steps).",
- "updatedAt": "2027-01-01T16:38:43.873Z",
+ "updatedAt": "2027-01-01T22:04:42.434Z",
  "minObservations": 20,
  "days": {
   "2026-12-26": {
@@ -533,11 +533,32 @@
   },
   "2027-01-01": {
    "elizabeth": {
-    "n": 4,
-    "in50": 0,
-    "in90": 2,
+    "n": 13,
+    "in50": 9,
+    "in90": 11,
     "over": 82,
-    "absErr": 533
+    "absErr": 658
+   },
+   "northern": {
+    "n": 10,
+    "in50": 6,
+    "in90": 10,
+    "over": 0,
+    "absErr": 210
+   },
+   "windrush": {
+    "n": 59,
+    "in50": 41,
+    "in90": 51,
+    "over": 103,
+    "absErr": 822
+   },
+   "jubilee": {
+    "n": 7,
+    "in50": 3,
+    "in90": 6,
+    "over": 27,
+    "absErr": 141
    }
   }
  }
