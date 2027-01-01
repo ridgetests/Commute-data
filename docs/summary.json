@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2027-01-01T00:10:50.246Z",
+  "generatedAt": "2027-01-01T00:18:27.561Z",
   "rail": {
-    "servicesTracked": 50394,
-    "modelled": 11689,
-    "confident": 9955,
+    "servicesTracked": 50110,
+    "modelled": 11293,
+    "confident": 9640,
     "darwinLeadMin": 11.3,
     "samples": [
       {
@@ -535,8 +535,8 @@
           "covered": 0
         }
       ],
-      "lastRecord": "2027-01-01T00:09:45.976Z",
-      "minutesSinceLast": 1
+      "lastRecord": "2026-12-31T18:43:36.751Z",
+      "minutesSinceLast": 335
     },
     "tfl": {
       "tz": "UTC",
@@ -547,36 +547,6 @@
       "serviceHours": 16,
       "coveredFloor": 20,
       "days": [
-        {
-          "date": "2026-12-18",
-          "counts": [
-            216,
-            0,
-            0,
-            0,
-            108,
-            216,
-            18,
-            0,
-            0,
-            0,
-            0,
-            0,
-            180,
-            180,
-            0,
-            0,
-            0,
-            0,
-            72,
-            215,
-            72,
-            0,
-            0,
-            126
-          ],
-          "covered": 5
-        },
         {
           "date": "2026-12-19",
           "counts": [
@@ -958,30 +928,60 @@
             216,
             216,
             216,
-            180,
+            198,
+            216,
+            216,
+            216,
+            216,
+            216
+          ],
+          "covered": 16
+        },
+        {
+          "date": "2027-01-01",
+          "counts": [
+            54,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
             0,
             0,
             0,
             0,
             0
           ],
-          "covered": 13
+          "covered": 0
         }
       ],
-      "lastRecord": "2026-12-31T13:19:24.955Z",
-      "minutesSinceLast": 651
+      "lastRecord": "2027-01-01T00:13:17.344Z",
+      "minutesSinceLast": 5
     }
   },
   "headway": {
-    "cells": 67303,
-    "usable": 13298,
+    "cells": 68247,
+    "usable": 13515,
     "ready": true,
     "examples": [
       {
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-20",
-        "n": 72,
+        "n": 79,
         "p50": 263,
         "p90": 578
       },
@@ -989,7 +989,7 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-21",
-        "n": 77,
+        "n": 86,
         "p50": 233,
         "p90": 563
       },
@@ -997,16 +997,16 @@
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-22",
-        "n": 82,
+        "n": 86,
         "p50": 218,
-        "p90": 488
+        "p90": 503
       },
       {
         "line": "northern",
         "station": "940GZZLUGDG",
         "band": "wd-23",
-        "n": 66,
-        "p50": 278,
+        "n": 71,
+        "p50": 263,
         "p90": 548
       },
       {
@@ -1021,36 +1021,36 @@
         "line": "piccadilly",
         "station": "940GZZLUCAR",
         "band": "wd-21",
-        "n": 35,
+        "n": 42,
         "p50": 308,
-        "p90": 653
+        "p90": 593
       }
     ]
   },
   "coverage": {
     "days": 173,
     "firstEvent": "2026-07-12T10:30:30.915Z",
-    "lastEvent": "2026-12-31T18:28:16.319Z",
-    "events": 21753,
-    "incidents": 2267,
-    "unplanned": 2193,
+    "lastEvent": "2026-12-31T23:30:59.018Z",
+    "events": 21778,
+    "incidents": 2270,
+    "unplanned": 2196,
     "planned": 74,
-    "runObservations": 1542941,
-    "modelCells": 380159
+    "runObservations": 1582895,
+    "modelCells": 390157
   },
   "storage": {
-    "eventsBytes": 8531356,
+    "eventsBytes": 8537915,
     "runtimesBytes": 2959483,
     "platformsBytes": 0,
-    "crowdingBytes": 49614808,
-    "perDayBytes": 353212
+    "crowdingBytes": 49798803,
+    "perDayBytes": 354313
   },
   "readiness": [
     {
       "cause": "train-fault",
       "feature": "Broken-down train — “how long will this last?”",
       "have": 213,
-      "logged": 1003,
+      "logged": 1005,
       "need": 20,
       "perDay": 1.23,
       "ready": true,
@@ -1079,8 +1079,8 @@
     {
       "cause": "other",
       "feature": "Unclassified disruption",
-      "have": 93,
-      "logged": 338,
+      "have": 94,
+      "logged": 339,
       "need": 20,
       "perDay": 0.54,
       "ready": true,
@@ -1239,92 +1239,92 @@
   "runReadiness": [
     {
       "line": "northern",
-      "n": 244760,
+      "n": 250914,
       "ready": true
     },
     {
       "line": "piccadilly",
-      "n": 170805,
+      "n": 175926,
       "ready": true
     },
     {
       "line": "central",
-      "n": 170197,
+      "n": 175654,
       "ready": true
     },
     {
       "line": "jubilee",
-      "n": 158472,
+      "n": 162071,
       "ready": true
     },
     {
       "line": "district",
-      "n": 133434,
+      "n": 137227,
       "ready": true
     },
     {
       "line": "elizabeth",
-      "n": 93925,
+      "n": 95395,
       "ready": true
     },
     {
       "line": "windrush",
-      "n": 88404,
+      "n": 90528,
       "ready": true
     },
     {
       "line": "metropolitan",
-      "n": 80422,
+      "n": 82396,
       "ready": true
     },
     {
       "line": "hammersmith-city",
-      "n": 75116,
+      "n": 76915,
       "ready": true
     },
     {
       "line": "victoria",
-      "n": 71916,
+      "n": 73996,
       "ready": true
     },
     {
       "line": "bakerloo",
-      "n": 69615,
+      "n": 71484,
       "ready": true
     },
     {
       "line": "mildmay",
-      "n": 66295,
+      "n": 67821,
       "ready": true
     },
     {
       "line": "circle",
-      "n": 41117,
+      "n": 42060,
       "ready": true
     },
     {
       "line": "weaver",
-      "n": 36136,
+      "n": 37026,
       "ready": true
     },
     {
       "line": "lioness",
-      "n": 26850,
+      "n": 27556,
       "ready": true
     },
     {
       "line": "suffragette",
-      "n": 14128,
+      "n": 14548,
       "ready": true
     },
     {
       "line": "waterloo-city",
-      "n": 760,
+      "n": 770,
       "ready": false
     },
     {
       "line": "liberty",
-      "n": 591,
+      "n": 610,
       "ready": false
     }
   ],
@@ -1345,17 +1345,17 @@
       "worstLine": null
     },
     "week": {
-      "incidents": 34,
-      "unplanned": 32,
-      "minorMin": 5804,
-      "severeMin": 405,
+      "incidents": 39,
+      "unplanned": 37,
+      "minorMin": 6938,
+      "severeMin": 475,
       "suspendedMin": 491,
       "worstLine": "Central"
     },
     "all": {
-      "incidents": 2267,
-      "unplanned": 2193,
-      "minorMin": 421090,
+      "incidents": 2270,
+      "unplanned": 2196,
+      "minorMin": 421749,
       "severeMin": 195206,
       "suspendedMin": 64860,
       "worstLine": "Central"
@@ -1415,11 +1415,11 @@
     {
       "line": "Mildmay (Overground · Richmond/Clapham Jn–Stratford)",
       "lineId": "mildmay",
-      "incidents": 140,
-      "minorMin": 25232,
+      "incidents": 141,
+      "minorMin": 25297,
       "severeMin": 15576,
       "suspendedMin": 5358,
-      "seenToEnd": 22,
+      "seenToEnd": 23,
       "medianMin": 77
     },
     {
@@ -1445,8 +1445,8 @@
     {
       "line": "Bakerloo",
       "lineId": "bakerloo",
-      "incidents": 123,
-      "minorMin": 20472,
+      "incidents": 124,
+      "minorMin": 20658,
       "severeMin": 14542,
       "suspendedMin": 3943,
       "seenToEnd": 31,
@@ -1475,8 +1475,8 @@
     {
       "line": "Hammersmith & City",
       "lineId": "hammersmith-city",
-      "incidents": 145,
-      "minorMin": 22209,
+      "incidents": 146,
+      "minorMin": 22617,
       "severeMin": 10875,
       "suspendedMin": 1231,
       "seenToEnd": 32,
@@ -1554,6 +1554,123 @@
     }
   ],
   "recent": [
+    {
+      "line": "mildmay",
+      "lineName": "Mildmay (Overground · Richmond/Clapham Jn–Stratford)",
+      "cause": "other",
+      "planned": false,
+      "start": "2026-12-31T22:25:56.233Z",
+      "end": "2026-12-31T23:30:59.018Z",
+      "minutes": 65,
+      "minorMin": 65,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 7,
+      "peakAfterMin": 0,
+      "reason": "MILDMAY LINE: Tuesday 29, Wednesday 30 and Thursday 31 December, the 2229 train from Stratford to Richmond will terminate at Camden Road at 2249",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-31T22:25:56.233Z",
+          "sev": 7
+        },
+        {
+          "t": "2026-12-31T23:30:59.018Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Stratford (London) → Richmond (London)",
+        "Stratford (London) → Clapham Junction"
+      ]
+    },
+    {
+      "line": "bakerloo",
+      "lineName": "Bakerloo",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-31T18:28:16.319Z",
+      "end": "2026-12-31T21:33:54.765Z",
+      "minutes": 186,
+      "minorMin": 186,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Bakerloo Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-31T18:28:16.319Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-31T18:57:47.938Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-31T21:33:54.765Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Harrow & Wealdstone → Elephant & Castle",
+        "Elephant & Castle → Harrow & Wealdstone"
+      ]
+    },
+    {
+      "line": "hammersmith-city",
+      "lineName": "Hammersmith & City",
+      "cause": "train-fault",
+      "planned": false,
+      "start": "2026-12-31T13:17:03.967Z",
+      "end": "2026-12-31T20:04:50.034Z",
+      "minutes": 408,
+      "minorMin": 408,
+      "severeMin": 0,
+      "suspendedMin": 0,
+      "worstSev": 9,
+      "peakAfterMin": 0,
+      "reason": "Hammersmith and City Line: Minor delays due to train cancellations. ",
+      "impact": {
+        "during": 0,
+        "expected": null,
+        "pctLost": null,
+        "baselineDays": 0
+      },
+      "trace": [
+        {
+          "t": "2026-12-31T13:17:03.967Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-31T13:31:04.001Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-31T18:57:47.938Z",
+          "sev": 9
+        },
+        {
+          "t": "2026-12-31T20:04:50.034Z",
+          "sev": 10
+        }
+      ],
+      "segments": [
+        "Barking → Hammersmith (H&C Line)",
+        "Hammersmith (H&C Line) → Barking"
+      ]
+    },
     {
       "line": "victoria",
       "lineName": "Victoria",
@@ -2438,137 +2555,6 @@
         "High Barnet → Morden",
         "Edgware → Morden",
         "Mill Hill East → Morden"
-      ]
-    },
-    {
-      "line": "central",
-      "lineName": "Central",
-      "cause": "other",
-      "planned": false,
-      "start": "2026-12-28T08:17:18.941Z",
-      "end": "2026-12-28T08:35:19.486Z",
-      "minutes": 18,
-      "minorMin": 18,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Central Line: Minor delays between Leytonstone and Hainault while we fix a track fault in the Hainault area. GOOD SERVICE on the rest of the line.  ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-28T08:17:18.941Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-28T08:35:19.486Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Hainault → West Ruislip",
-        "West Ruislip → Hainault",
-        "Hainault → Ealing Broadway"
-      ]
-    },
-    {
-      "line": "windrush",
-      "lineName": "Windrush (Overground · Highbury–New Cross/Croydon/Crystal Palace)",
-      "cause": "other",
-      "planned": false,
-      "start": "2026-12-27T04:30:51.997Z",
-      "end": "2026-12-28T01:30:32.048Z",
-      "minutes": 1260,
-      "minorMin": 1260,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 7,
-      "peakAfterMin": 0,
-      "reason": "WINDRUSH LINE: Sunday 27 December, a reduced service will run between New Cross Gate and Crystal Palace. Trains will run every 30 minutes.",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-27T04:30:51.997Z",
-          "sev": 7
-        },
-        {
-          "t": "2026-12-27T06:00:25.535Z",
-          "sev": 7
-        },
-        {
-          "t": "2026-12-27T11:26:25.294Z",
-          "sev": 7
-        },
-        {
-          "t": "2026-12-27T16:51:57.131Z",
-          "sev": 7
-        },
-        {
-          "t": "2026-12-27T22:18:01.909Z",
-          "sev": 7
-        },
-        {
-          "t": "2026-12-28T01:30:32.048Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "West Croydon → Highbury & Islington",
-        "Highbury & Islington → West Croydon",
-        "Crystal Palace → Highbury & Islington"
-      ]
-    },
-    {
-      "line": "bakerloo",
-      "lineName": "Bakerloo",
-      "cause": "train-fault",
-      "planned": false,
-      "start": "2026-12-27T15:19:33.355Z",
-      "end": "2026-12-28T00:42:14.568Z",
-      "minutes": 563,
-      "minorMin": 563,
-      "severeMin": 0,
-      "suspendedMin": 0,
-      "worstSev": 9,
-      "peakAfterMin": 0,
-      "reason": "Bakerloo Line:  Minor delays due to train cancellations ",
-      "impact": {
-        "during": 0,
-        "expected": null,
-        "pctLost": null,
-        "baselineDays": 0
-      },
-      "trace": [
-        {
-          "t": "2026-12-27T15:19:33.355Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-27T16:51:57.131Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-27T22:18:01.909Z",
-          "sev": 9
-        },
-        {
-          "t": "2026-12-28T00:42:14.568Z",
-          "sev": 10
-        }
-      ],
-      "segments": [
-        "Harrow & Wealdstone → Elephant & Castle",
-        "Elephant & Castle → Harrow & Wealdstone"
       ]
     }
   ],
