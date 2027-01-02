@@ -1,6 +1,6 @@
 {
  "note": "Each run time is checked against the model as it stood BEFORE that run time was added. n = run times checked; in50 / in90 = how many were at or under the typical / bad-day time; over = seconds beyond the bad-day time, summed; absErr = seconds from the typical time, summed. A sound model has in90/n near 0.9 and in50/n near 0.5 (a little above, as times are in 15 s steps).",
- "updatedAt": "2027-01-02T03:31:59.828Z",
+ "updatedAt": "2027-01-02T08:59:29.250Z",
  "minObservations": 20,
  "days": {
   "2026-12-26": {
@@ -563,11 +563,11 @@
   },
   "2027-01-02": {
    "piccadilly": {
-    "n": 99,
-    "in50": 67,
-    "in90": 93,
-    "over": 181,
-    "absErr": 2974
+    "n": 374,
+    "in50": 239,
+    "in90": 347,
+    "over": 765,
+    "absErr": 10186
    },
    "bakerloo": {
     "n": 28,
@@ -577,53 +577,67 @@
     "absErr": 676
    },
    "central": {
-    "n": 141,
-    "in50": 87,
-    "in90": 138,
-    "over": 457,
-    "absErr": 3449
+    "n": 325,
+    "in50": 218,
+    "in90": 311,
+    "over": 657,
+    "absErr": 7091
    },
    "northern": {
-    "n": 353,
-    "in50": 241,
-    "in90": 333,
-    "over": 869,
-    "absErr": 7021
+    "n": 999,
+    "in50": 649,
+    "in90": 907,
+    "over": 3045,
+    "absErr": 22088
    },
    "jubilee": {
-    "n": 198,
-    "in50": 131,
-    "in90": 190,
-    "over": 332,
-    "absErr": 4577
+    "n": 650,
+    "in50": 421,
+    "in90": 611,
+    "over": 1389,
+    "absErr": 14887
    },
    "metropolitan": {
-    "n": 32,
-    "in50": 21,
-    "in90": 30,
-    "over": 73,
-    "absErr": 1815
+    "n": 184,
+    "in50": 106,
+    "in90": 165,
+    "over": 941,
+    "absErr": 10037
    },
    "district": {
-    "n": 221,
-    "in50": 152,
-    "in90": 210,
+    "n": 222,
+    "in50": 153,
+    "in90": 211,
     "over": 423,
-    "absErr": 5416
+    "absErr": 5423
    },
    "hammersmith-city": {
-    "n": 61,
-    "in50": 38,
-    "in90": 59,
+    "n": 65,
+    "in50": 41,
+    "in90": 63,
     "over": 77,
-    "absErr": 1503
+    "absErr": 1606
    },
    "windrush": {
-    "n": 29,
-    "in50": 22,
-    "in90": 28,
-    "over": 66,
-    "absErr": 470
+    "n": 166,
+    "in50": 136,
+    "in90": 161,
+    "over": 244,
+    "absErr": 2334
+   },
+   "victoria": {
+    "n": 45,
+    "in50": 34,
+    "in90": 43,
+    "over": 184,
+    "absErr": 1529
+   },
+   "circle": {
+    "n": 2,
+    "in50": 1,
+    "in90": 2,
+    "over": 0,
+    "absErr": 51
    }
   }
  }
