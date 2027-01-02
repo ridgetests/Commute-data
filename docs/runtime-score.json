@@ -1,6 +1,6 @@
 {
  "note": "Each run time is checked against the model as it stood BEFORE that run time was added. n = run times checked; in50 / in90 = how many were at or under the typical / bad-day time; over = seconds beyond the bad-day time, summed; absErr = seconds from the typical time, summed. A sound model has in90/n near 0.9 and in50/n near 0.5 (a little above, as times are in 15 s steps).",
- "updatedAt": "2027-01-01T22:04:42.434Z",
+ "updatedAt": "2027-01-02T03:31:59.828Z",
  "minObservations": 20,
  "days": {
   "2026-12-26": {
@@ -559,6 +559,71 @@
     "in90": 6,
     "over": 27,
     "absErr": 141
+   }
+  },
+  "2027-01-02": {
+   "piccadilly": {
+    "n": 99,
+    "in50": 67,
+    "in90": 93,
+    "over": 181,
+    "absErr": 2974
+   },
+   "bakerloo": {
+    "n": 28,
+    "in50": 22,
+    "in90": 26,
+    "over": 72,
+    "absErr": 676
+   },
+   "central": {
+    "n": 141,
+    "in50": 87,
+    "in90": 138,
+    "over": 457,
+    "absErr": 3449
+   },
+   "northern": {
+    "n": 353,
+    "in50": 241,
+    "in90": 333,
+    "over": 869,
+    "absErr": 7021
+   },
+   "jubilee": {
+    "n": 198,
+    "in50": 131,
+    "in90": 190,
+    "over": 332,
+    "absErr": 4577
+   },
+   "metropolitan": {
+    "n": 32,
+    "in50": 21,
+    "in90": 30,
+    "over": 73,
+    "absErr": 1815
+   },
+   "district": {
+    "n": 221,
+    "in50": 152,
+    "in90": 210,
+    "over": 423,
+    "absErr": 5416
+   },
+   "hammersmith-city": {
+    "n": 61,
+    "in50": 38,
+    "in90": 59,
+    "over": 77,
+    "absErr": 1503
+   },
+   "windrush": {
+    "n": 29,
+    "in50": 22,
+    "in90": 28,
+    "over": 66,
+    "absErr": 470
    }
   }
  }
